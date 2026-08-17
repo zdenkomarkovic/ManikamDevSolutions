@@ -73,7 +73,8 @@
       "Bash(netstat -ano)",
       "Bash(tasklist //FI \"PID eq 16896\")",
       "Bash(tasklist //FI \"PID eq 21452\")",
-      "Bash(taskkill *)"
+      "Bash(taskkill *)",
+      "Bash(npx eslint *)"
     ],
     "deny": [],
     "ask": []

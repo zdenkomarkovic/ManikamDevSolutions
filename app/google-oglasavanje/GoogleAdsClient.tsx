@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import GoogleAdsHero from "@/components/google-ads/GoogleAdsHero";
+import GoogleAdsTrust from "@/components/google-ads/GoogleAdsTrust";
 import GoogleAdsIntro from "@/components/google-ads/GoogleAdsIntro";
 import GoogleAdsServices from "@/components/google-ads/GoogleAdsServices";
 import GoogleAdsPackages from "@/components/google-ads/GoogleAdsPackages";
@@ -96,6 +97,16 @@ export default function GoogleAdsClient({ locale, messages }: Props) {
 
         {/* Main content section */}
         <div className="container mx-auto space-y-8 md:space-y-16 px-3 md:px-16 pb-16">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
+            variants={fadeInUp}
+            style={{ willChange: 'transform, opacity' }}
+          >
+            <GoogleAdsTrust />
+          </motion.div>
+
           <motion.div
             initial="hidden"
             whileInView="visible"

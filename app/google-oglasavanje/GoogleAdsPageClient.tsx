@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import GoogleAdsHero from "@/components/google-ads/GoogleAdsHero";
+import GoogleAdsTrust from "@/components/google-ads/GoogleAdsTrust";
 import GoogleAdsIntro from "@/components/google-ads/GoogleAdsIntro";
 import GoogleAdsFeatures from "@/components/google-ads/GoogleAdsFeatures";
 import GoogleAdsServices from "@/components/google-ads/GoogleAdsServices";
@@ -72,6 +73,10 @@ export default function GoogleAdsPageClient() {
           initial="hidden"
           animate="visible"
         >
+          <motion.div variants={itemVariants} style={{ willChange: 'transform, opacity' }}>
+            <GoogleAdsTrust />
+          </motion.div>
+
           <motion.div variants={itemVariants} style={{ willChange: 'transform, opacity' }}>
             <GoogleAdsIntro />
           </motion.div>

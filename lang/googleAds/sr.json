@@ -11,6 +11,12 @@
       "badge2": "Maksimalan ROI",
       "badge3": "Dokazani Rezultati"
     },
+    "trust": {
+      "title": "Zvanični Google Partner",
+      "subtitle": "Manikam Web Solutions je zvanični Google Partner za Google Ads oglašavanje.",
+      "subtitle2": "<strong>Google Partner status dodeljuje se agencijama koje ispunjavaju Google-ove kriterijume u oblasti stručnosti, iskustva i uspešnog upravljanja Google Ads kampanjama.</strong>",
+      "note": "Klikom na Google Partner bedž možete proveriti naš status i posetiti naš profil na Google-u."
+    },
     "intro": {
       "title": "Vaš Partner za Uspešno Google Oglašavanje",
       "content": "Sa <strong>višegodišnjim iskustvom u digitalnom marketingu</strong>, naš tim stručnjaka za Google Ads pomaže kompanijama svih veličina da ostvare svoje poslovne ciljeve kroz precizno targetirane i optimizovane oglasne kampanje. Specijalizujemo se za kreiranje Google Ads strategija koje maksimizuju povrat ulaganja i donose merljive rezultate."
