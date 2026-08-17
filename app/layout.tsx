@@ -83,6 +83,9 @@ export default async function RootLayout({
   const message = intl.formatMessage({ id: "footer.message" });
   const rights = intl.formatMessage({ id: "footer.rights" });
   const instagram = intl.formatMessage({ id: "instagram" });
+  const googlePartner = intl.formatMessage({ id: "footer.googlePartner" });
+  const footerLinksLabel = intl.formatMessage({ id: "footer.links" });
+  const footerContactLabel = intl.formatMessage({ id: "footer.contact" });
 
   return (
     <html lang={locale} dir="ltr">
@@ -169,6 +172,9 @@ export default async function RootLayout({
             rights={rights}
             message={message}
             instagram={instagram}
+            googlePartner={googlePartner}
+            linksLabel={footerLinksLabel}
+            contactLabel={footerContactLabel}
           />
       </body>
     </html>
