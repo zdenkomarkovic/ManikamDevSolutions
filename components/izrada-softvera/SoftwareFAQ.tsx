@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { useMessages } from "@/lib/MessagesContext";
 
-const FAQ_KEYS = ["faq1", "faq2", "faq4", "faq5", "faq6", "faq7", "faq8", "faq9"];
+const FAQ_KEYS = ["faq1", "faq10", "faq2", "faq4", "faq5", "faq6", "faq7", "faq8", "faq9", "faq10"];
 
 export default function SoftwareFAQ() {
   const intl = useMessages();

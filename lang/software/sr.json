@@ -68,25 +68,6 @@
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
-    "features": {
-      "title": "Na čemu gradimo svaki softver",
-      "security": {
-        "title": "Sigurnost i Privatnost",
-        "description": "Enkripcija podataka, kontrola pristupa, usklađenost sa GDPR-om i redovna bezbednosna ažuriranja."
-      },
-      "performance": {
-        "title": "Visoke Performanse",
-        "description": "Optimizovan kod, keširanje i CDN za brzo učitavanje i stabilan rad."
-      },
-      "scalability": {
-        "title": "Skalabilnost",
-        "description": "Arhitektura spremna za rast: lako dodajete korisnike, podatke i funkcionalnosti."
-      },
-      "integrations": {
-        "title": "Integracije",
-        "description": "Povezivanje sa postojećim sistemima, API-jima i servisima trećih strana."
-      }
-    },
     "process": {
       "title": "Kako izgleda razvoj softvera",
       "step1": {
@@ -208,6 +189,10 @@
       "faq9": {
         "question": "Šta se dešava ako nisam zadovoljan tokom razvoja?",
         "answer": "Plaćanje se dogovara po fazama (milestone), a svaku fazu pregledate pre sledeće uplate. Zbog redovnih pregleda greške i nesporazumi se uočavaju rano, a nedostatke u dogovorenom obimu ispravljamo bez dodatne naplate."
+      },
+      "faq10": {
+        "question": "Da li pravite i mobilne aplikacije za iOS i Android?",
+        "answer": "Da. Mobilne aplikacije za iOS i Android razvijamo kao cross-platform rešenje (React Native), što znači jedna osnovna kodna baza za oba sistema, pa je razvoj obično brži i jeftiniji nego pravljenje dve zasebne aplikacije. Ako projekat to zahteva, možemo da razmotrimo i native pristup. Aplikaciju povezujemo sa vašim web sistemom ili API-jem, tako da podaci ostaju na jednom mestu."
       }
     }
   }

@@ -68,25 +68,6 @@
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
-    "features": {
-      "title": "What every project is built on",
-      "security": {
-        "title": "Security and Privacy",
-        "description": "Data encryption, access control, GDPR compliance and regular security updates."
-      },
-      "performance": {
-        "title": "High Performance",
-        "description": "Optimized code, caching and a CDN for fast loading and stable operation."
-      },
-      "scalability": {
-        "title": "Scalability",
-        "description": "An architecture ready for growth: easily add users, data and features."
-      },
-      "integrations": {
-        "title": "Integrations",
-        "description": "Connections to your existing systems, APIs and third-party services."
-      }
-    },
     "process": {
       "title": "How software development works",
       "step1": {
@@ -208,6 +189,10 @@
       "faq9": {
         "question": "What happens if I'm not satisfied during development?",
         "answer": "Payment is agreed in phases (milestones), and you review each phase before the next payment. Thanks to regular reviews, mistakes and misunderstandings surface early, and we fix defects within the agreed scope at no extra charge."
+      },
+      "faq10": {
+        "question": "Do you build mobile apps for iOS and Android?",
+        "answer": "Yes. We build iOS and Android apps as a cross-platform solution (React Native), meaning one core codebase for both systems, so development is usually faster and cheaper than building two separate apps. If your project requires it, we can also consider a native approach. We connect the app to your web system or API so your data stays in one place."
       }
     }
   }
