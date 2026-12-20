@@ -6,286 +6,235 @@
     },
     "hero": {
       "title": "Social Media Management",
-      "subtitle": "Professional management of your Facebook and Instagram profiles. We create content that attracts, advertise your brand, and build a loyal community around your business. Increase engagement, reach, and sales through social media.",
-      "badge1": "Facebook Marketing",
-      "badge2": "Instagram Marketing",
-      "badge3": "Increased Engagement"
+      "subtitle": "We manage Facebook and Instagram profiles: we create content, run ads and build a community around your brand, with monthly reports.",
+      "badge1": "Facebook",
+      "badge2": "Instagram",
+      "badge3": "Content and ads",
+      "cta": "Request a quote"
     },
     "intro": {
-      "title": "Why is social media essential for your business?",
-      "paragraph1": "In 2024, <strong>over 4.9 billion people use social media</strong> - that's more than half of the world's population! Facebook and Instagram aren't just platforms for entertainment - they're powerful tools for growing a business, communicating with customers, and building a brand.",
-      "paragraph2": "<strong>Facebook</strong> and <strong>Instagram</strong> let you communicate directly with your target audience, build trust and loyalty, and turn followers into customers. Over 80% of Instagram users follow at least one business profile, while Facebook remains the most-used social network for B2C marketing.",
-      "paragraph3": "<strong>Professional social media management isn't a luxury - it's a necessity.</strong> Facebook's and Instagram's algorithms are constantly changing, and competition is fierce. You need a strategy that combines quality content, precise targeting, paid advertising, and continuous analytics to stand out and get results."
+      "title": "Why social media matters for your business",
+      "p1": "Your customers already spend time on <strong>Facebook and Instagram</strong>. A well-run profile lets you talk to your audience directly, build trust and turn followers into customers.",
+      "p2": "Algorithms keep changing and competition is strong. That is why you need a <strong>strategy</strong>: quality content, precise targeting, paid advertising and regular analytics.",
+      "local": "We are an agency based in Niš, Serbia, managing social media for businesses in Serbia and abroad.",
+      "related": {
+        "lead": "See also:",
+        "ads": "Google Ads",
+        "seo": "SEO optimization",
+        "website": "Website development"
+      }
     },
     "services": {
-      "title": "Our Social Media Management Services",
+      "title": "Our social media management services",
       "service1": {
-        "title": "Content Creation",
-        "description": "Professional copy, graphics, and video content tailored to your audience."
+        "title": "Content creation",
+        "description": "Copy, graphics and video tailored to your audience."
       },
       "service2": {
-        "title": "Planning and Publishing",
-        "description": "Strategic content planning and regular publishing at optimal times."
+        "title": "Planning and posting",
+        "description": "A content calendar and regular posting at the best times."
       },
       "service3": {
-        "title": "Facebook and Instagram Advertising",
-        "description": "Targeted ad campaigns that deliver measurable results and ROI."
+        "title": "Facebook and Instagram ads",
+        "description": "Targeted campaigns with measurable results."
       },
       "service4": {
-        "title": "Analytics and Reports",
-        "description": "Performance tracking, data analysis, and detailed monthly reports."
+        "title": "Analytics and reports",
+        "description": "Performance tracking and monthly reports."
       },
       "service5": {
-        "title": "Follower Growth",
-        "description": "Strategies for organic and paid growth of quality followers."
+        "title": "Follower growth",
+        "description": "Organic and paid growth of quality followers."
       },
       "service6": {
-        "title": "Community Management",
-        "description": "Responding to comments and messages, and building an engaged community."
+        "title": "Community management",
+        "description": "Replying to comments and messages, caring for your community."
       },
       "service7": {
         "title": "Stories and Reels",
-        "description": "Creating dynamic visual content for Stories and Instagram Reels."
+        "description": "Dynamic visual content for Stories and Reels."
       },
       "service8": {
-        "title": "Hashtag Strategy",
-        "description": "Researching and applying the optimal hashtags for greater reach."
+        "title": "Hashtag strategy",
+        "description": "Hashtag research and use for greater reach."
+      }
+    },
+    "platforms": {
+      "title": "Facebook and Instagram: what we do on each",
+      "facebook": {
+        "title": "Facebook",
+        "description": "Great for building a community, talking to customers and precisely targeting different groups.",
+        "items": {
+          "0": "Creating and optimizing your Facebook Business page",
+          "1": "Regular posts: text, images, video",
+          "2": "Facebook Ads campaigns (Lead, Conversion, Traffic, Engagement)",
+          "3": "Replying to comments, messages and reviews",
+          "4": "Stories and live video"
+        },
+        "idealFor": "Ideal for: B2C businesses, local companies, e-commerce, events and lead generation."
+      },
+      "instagram": {
+        "title": "Instagram",
+        "description": "A visual platform for brands built on aesthetics and visual storytelling.",
+        "items": {
+          "0": "Profile and bio optimization",
+          "1": "A feed with consistent aesthetics",
+          "2": "Stories with interactive stickers (polls, quizzes, questions)",
+          "3": "Reels: short-form video",
+          "4": "Instagram Ads (Feed, Stories, Reels)",
+          "5": "Hashtag strategy for organic reach"
+        },
+        "idealFor": "Ideal for: fashion, beauty, fitness, food and drink, travel, e-commerce and creative industries."
       }
     },
     "packages": {
-      "highlightLabel": "MOST POPULAR",
+      "title": "Social media management packages",
+      "subtitle": "Choose a package based on the content and advertising volume you need",
+      "cta": "Request a quote",
+      "popular": "MOST POPULAR",
       "starter": {
-        "name": "Starter Package",
-        "description": "Ideal for small businesses starting out on social media",
-        "feature1": "Posts - 3 per week",
-        "feature2": "Stories - 2 per week",
-        "feature3": "Reel - 1 per week",
+        "name": "Starter package",
+        "description": "For small businesses starting out on social media",
+        "feature1": "3 posts per week",
+        "feature2": "2 Stories per week",
+        "feature3": "1 Reel per week",
         "feature4": "Graphic design",
         "feature5": "Hashtag research",
         "feature6": "Content calendar planning"
       },
       "professional": {
-        "name": "Professional Package",
+        "name": "Professional package",
         "description": "A complete solution for serious online growth",
-        "feature1": "Posts - 3 per week",
-        "feature2": "Stories - 2 per week",
-        "feature3": "Reel - 1 per week",
+        "feature1": "3 posts per week",
+        "feature2": "2 Stories per week",
+        "feature3": "1 Reel per week",
         "feature4": "Graphic design",
         "feature5": "Hashtag research",
         "feature6": "Content calendar planning",
-        "feature7": "Paid ad management"
+        "feature7": "Paid ads management"
       },
       "premium": {
-        "name": "Premium Package",
-        "description": "Maximum growth with content and ads",
-        "feature1": "Posts - number of posts on client request",
-        "feature2": "Stories - number of posts on client request",
-        "feature3": "Reel - number of posts on client request",
-        "feature4": "Hashtag research",
-        "feature5": "Content calendar planning",
-        "feature6": "Paid ad management",
-        "feature7": "Responding to messages and comments",
-        "feature8": "Additional services on client request"
+        "name": "Premium package",
+        "description": "Maximum growth with tailor-made content and ads",
+        "feature1": "Number of posts, Stories and Reels as agreed",
+        "feature2": "Hashtag research",
+        "feature3": "Content calendar planning",
+        "feature4": "Paid ads management",
+        "feature5": "Replying to messages and comments",
+        "feature6": "Additional services as agreed"
       }
     },
     "ads": {
-      "title": "Facebook and Instagram Advertising",
-      "subtitle": "Paid social media advertising lets you reach exactly the audience that's interested in your product or service.",
+      "title": "Facebook and Instagram advertising",
+      "subtitle": "Paid advertising reaches exactly the audience interested in your product or service.",
       "features": {
-        "targeting": {
-          "title": "Precise Targeting",
-          "description": "Target by demographics, interests, behavior, location, and custom audiences."
+        "0": {
+          "title": "Precise targeting",
+          "description": "By demographics, interests, behavior, location and custom audiences."
         },
-        "budget": {
-          "title": "Budget Control",
-          "description": "Set a daily or monthly budget. You only pay for the results you want."
+        "1": {
+          "title": "Budget control",
+          "description": "A daily or monthly budget that suits you."
         },
-        "results": {
-          "title": "Measurable Results",
-          "description": "Detailed analytics - you know exactly what you spent and what you got."
+        "2": {
+          "title": "Measurable results",
+          "description": "You know exactly what you spent and what you got."
         },
-        "retargeting": {
+        "3": {
           "title": "Retargeting",
-          "description": "Re-reach website visitors or people who have already engaged with your content."
+          "description": "Reach site visitors and engaged followers again."
         }
       },
-      "campaignTypesTitle": "Types of Ad Campaigns",
-      "facebookCampaigns": {
-        "title": "Facebook Ads Campaigns",
-        "campaign1": "<strong>Lead Generation Ads</strong> - collecting email and contact information",
-        "campaign2": "<strong>Traffic Ads</strong> - sending visitors to your website or landing page",
-        "campaign3": "<strong>Engagement Ads</strong> - increasing likes, comments, and shares",
-        "campaign4": "<strong>Conversion Ads</strong> - direct sales of products or services",
-        "campaign5": "<strong>Video Views Ads</strong> - promoting video content",
-        "campaign6": "<strong>Page Likes Ads</strong> - growing your page's follower count"
+      "facebook": {
+        "title": "Facebook campaigns",
+        "items": {
+          "0": "Lead Generation: collecting contacts",
+          "1": "Traffic: visitors to your website",
+          "2": "Engagement: likes, comments, shares",
+          "3": "Conversion: direct sales"
+        }
       },
-      "instagramCampaigns": {
-        "title": "Instagram Ads Campaigns",
-        "campaign1": "<strong>Feed Ads</strong> - ads in the main Instagram feed",
-        "campaign2": "<strong>Stories Ads</strong> - full-screen vertical ads between Stories",
-        "campaign3": "<strong>Reels Ads</strong> - ads in Instagram Reels (viral video format)",
-        "campaign4": "<strong>Explore Ads</strong> - ads in the Explore section",
-        "campaign5": "<strong>Shopping Ads</strong> - direct product sales through Instagram",
-        "campaign6": "<strong>Carousel Ads</strong> - multiple images/videos in a single ad"
-      },
-      "adviceTitle": "Tip for successful campaigns:",
-      "adviceText": "The best results come from combining organic content with paid advertising. Post quality content regularly, build an engaged audience, and then use ads to amplify reach and target new potential customers."
+      "instagram": {
+        "title": "Instagram campaigns",
+        "items": {
+          "0": "Feed: ads in the main feed",
+          "1": "Stories: full-screen vertical ads",
+          "2": "Reels: ads in video format",
+          "3": "Shopping: sell products directly through Instagram"
+        }
+      }
     },
     "cta": {
-      "title": "Ready to Grow Your Online Presence?",
-      "resultsTitle": "Results you can expect",
-      "result1": "Growth in followers and engagement",
-      "result2": "A professional brand image",
-      "result3": "More leads and sales",
-      "result4": "A loyal online community",
-      "contactTitle": "Contact us for a free consultation",
+      "title": "Ready to strengthen your online presence?",
+      "subtitle": "Contact us for a free consultation",
+      "resultsTitle": "What you get",
+      "result1": "A plan and strategy for Facebook and Instagram",
+      "result2": "Regular, professional content",
+      "result3": "Ads focused on leads and sales",
+      "result4": "Monthly results reports",
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
-    "content": {
-      "title": "Creating Content That Engages",
-      "subtitle": "Quality content is the heart of successful social media marketing. We create diverse content tailored to your audience and platform, with a focus on engagement and conversions.",
-      "graphicDesign": {
-        "title": "Graphic Design",
-        "item1": "Professional graphics for posts",
-        "item2": "Infographics with statistics and data",
-        "item3": "Quote graphics and motivational content",
-        "item4": "Carousel posts (multi-image swipe posts)",
-        "item5": "Cover photos and branding elements",
-        "item6": "Thumbnail design for video content"
-      },
-      "videoContent": {
-        "title": "Video Content",
-        "item1": "Instagram Reels (15-90 seconds)",
-        "item2": "Facebook video posts",
-        "item3": "Stories video content with animations",
-        "item4": "Tutorial and how-to videos",
-        "item5": "Product showcases and unboxings",
-        "item6": "Behind-the-scenes content"
-      },
-      "copywriting": {
-        "title": "Copywriting",
-        "item1": "Engaging caption copy",
-        "item2": "Call-to-action (CTA) optimization",
-        "item3": "A storytelling approach",
-        "item4": "SEO-optimized descriptions",
-        "item5": "Hashtag strategy and research",
-        "item6": "Emoji marketing and visual text organization"
-      },
-      "contentStrategy": {
-        "title": "Content Strategy",
-        "item1": "Content calendar planning (30-90 days ahead)",
-        "item2": "A mix of educational, entertaining, and promotional content",
-        "item3": "Trends and seasonal content",
-        "item4": "User-generated content campaigns",
-        "item5": "Competitor content analysis",
-        "item6": "A/B testing of different formats"
-      },
-      "whyImportantTitle": "Why is quality content essential?",
-      "reason1": {
-        "title": "Increases Engagement",
-        "description": "Engaging content drives likes, comments, shares, and saves, which the Facebook and Instagram algorithms reward with greater reach."
-      },
-      "reason2": {
-        "title": "Builds Your Brand",
-        "description": "Consistent, quality content positions you as an industry expert and builds brand recognition with your audience."
-      },
-      "reason3": {
-        "title": "Converts Followers",
-        "description": "Well-crafted content with a clear CTA turns followers into leads and customers, directly impacting your sales."
-      }
-    },
     "process": {
-      "title": "Our Social Media Management Process",
+      "title": "How social media management works",
       "step1": {
-        "title": "Analysis and Research",
-        "description": "We analyze your industry, competitors, target audience, and current social media presence."
+        "title": "Analysis and research",
+        "description": "We analyze your industry, competitors, target audience and the current state of your profiles."
       },
       "step2": {
-        "title": "Strategy and Planning",
-        "description": "We build a personalized strategy with goals, content types, and a posting plan."
+        "title": "Strategy and planning",
+        "description": "We build a strategy with goals, content types and a posting plan."
       },
       "step3": {
-        "title": "Content Creation",
-        "description": "We design graphics, write copy, and create video content according to the content calendar."
+        "title": "Content creation",
+        "description": "We design graphics, write copy and produce video following the content calendar."
       },
       "step4": {
-        "title": "Publishing and Advertising",
-        "description": "We publish content regularly and launch targeted ad campaigns."
+        "title": "Posting and advertising",
+        "description": "We post regularly and launch targeted ads."
       },
       "step5": {
-        "title": "Tracking and Analysis",
-        "description": "We track performance, engagement, reach, and conversions through detailed analytics."
+        "title": "Tracking and analysis",
+        "description": "We track reach, engagement and conversions."
       },
       "step6": {
         "title": "Optimization",
-        "description": "We continuously test, learn, and optimize the strategy for the best results."
-      }
-    },
-    "platforms": {
-      "facebook": {
-        "title": "Facebook",
-        "description": "Facebook is the most-used social network, with <strong>over 3 billion active users</strong>. It's an ideal platform for building community, communicating with customers, and precisely targeting different demographic groups.",
-        "whatWeDoTitle": "What we do on Facebook:",
-        "item1": "Creating and optimizing your Facebook Business page",
-        "item2": "Regularly publishing engaging content (posts, images, video)",
-        "item3": "Facebook Ads campaigns (Lead Ads, Conversion, Traffic, Engagement)",
-        "item4": "Facebook Groups management and moderation",
-        "item5": "Facebook Stories and live video streaming",
-        "item6": "Responding to comments, messages, and reviews",
-        "item7": "Messenger chatbot integration for automation",
-        "idealForTitle": "Facebook is ideal for:",
-        "idealForDescription": "B2C businesses, local companies, e-commerce, event marketing, community building, customer service, and lead generation."
-      },
-      "instagram": {
-        "title": "Instagram",
-        "description": "Instagram is a visual platform with <strong>over 2 billion active users</strong>, dominant among younger audiences (18-34 years old). It's ideal for brands built around aesthetics, lifestyle products, and visual storytelling.",
-        "whatWeDoTitle": "What we do on Instagram:",
-        "item1": "Optimizing your Instagram Business profile and bio",
-        "item2": "Creating a professional feed with a consistent aesthetic",
-        "item3": "Instagram Stories with interactive stickers (polls, quizzes, Q&A)",
-        "item4": "Instagram Reels - short viral video content",
-        "item5": "Instagram Ads campaigns (Feed, Stories, Reels, Explore)",
-        "item6": "Hashtag research and strategy for organic reach",
-        "item7": "Influencer marketing and partnerships",
-        "item8": "Instagram Shopping and product tagging",
-        "idealForTitle": "Instagram is ideal for:",
-        "idealForDescription": "Fashion, beauty, fitness, food & beverage, travel, and lifestyle brands, e-commerce, creative industries, and visually driven businesses."
+        "description": "We keep testing and improving the strategy."
       }
     },
     "faq": {
-      "title": "Frequently Asked Questions",
+      "title": "Frequently asked questions about social media management",
       "faq1": {
-        "question": "How often should I post content on Facebook and Instagram?",
-        "answer": "We recommend a minimum of 3-5 times a week on Facebook and 4-7 times a week on Instagram (including Stories). Consistency is key - it's better to regularly post quality content than to sporadically post a large volume. Instagram Reels and Stories can be used more often since they have a shorter lifespan."
+        "question": "How often should I post on Facebook and Instagram?",
+        "answer": "Roughly 3-5 times a week on Facebook and 4-7 times a week on Instagram (including Stories). Consistency matters more than volume: regular quality posts beat occasional bursts."
       },
       "faq2": {
-        "question": "How long does it take to see results on social media?",
-        "answer": "The first visible results (follower growth, increased engagement) usually appear after 1-3 months of consistent work. More significant results, such as increased conversions and sales, come after 3-6 months. Social media marketing is a marathon, not a sprint - it takes time to build an engaged community and establish a brand."
+        "question": "How long until results show?",
+        "answer": "The first changes (follower and engagement growth) usually come after 1-3 months of consistent work, and bigger results in leads and sales after 3-6 months. Building a community takes time."
       },
       "faq3": {
-        "question": "Do I need a budget for paid advertising?",
-        "answer": "While it's possible to get results with organic content alone, paid advertising significantly speeds up growth. Organic reach on Facebook and Instagram has dropped dramatically (typically 1-6% of your followers see an organic post). We recommend a monthly ad budget of at least €100-200 for small businesses, €300-500 for medium-sized ones, and €500+ for large businesses."
+        "question": "Do I need an ad budget?",
+        "answer": "Organic results are possible, but paid advertising speeds growth up considerably because organic reach is small. Roughly, we recommend around 100-200 EUR per month for ads for small businesses, 300-500 EUR for mid-sized and more for larger ones."
       },
       "faq4": {
-        "question": "What's the difference between organic and paid content?",
-        "answer": "Organic content is anything you post without paying - it's visible to your followers and can appear in the Explore/Discover sections. Paid content (ads) lets you target a specific audience that may not follow your profile but matches your buyer persona. The best results come from combining both approaches."
+        "question": "What is the difference between organic and paid content?",
+        "answer": "Organic content is posted without paying and is mostly seen by your followers. Paid content (ads) targets people who may not follow you but fit your customers. A combination works best."
       },
       "faq5": {
-        "question": "Can I manage my own social media?",
-        "answer": "You can, but professional management requires significant time, creative skills (design, copywriting, video editing), knowledge of algorithms and advertising platforms, analytics tools, and constant tracking of trends. Most business owners don't have the time or resources to manage social media well on top of running their business. We have a team of specialists and tools that guarantee results."
+        "question": "Can I manage my social media myself?",
+        "answer": "You can, but quality management takes time, design, writing, video, knowledge of algorithms and ad tools, and keeping up with trends. For most business owners it takes time away from the core business."
       },
       "faq6": {
         "question": "How do you measure success on social media?",
-        "answer": "We track multiple metrics: follower growth, engagement rate (likes, comments, shares, saves), reach and impressions, click-through rate (CTR), website traffic from social media, lead generation, conversions, and ROI on ad campaigns. We focus on the metrics that directly impact your business, not just vanity metrics."
+        "answer": "We track follower growth, engagement, reach, clicks, website visits from social networks, leads and conversions. The focus is on metrics that affect your business, not just likes."
       },
       "faq7": {
         "question": "Do you work with platforms other than Facebook and Instagram?",
-        "answer": "Our primary focus is Facebook and Instagram, since they're the most-used platforms in Serbia and the region, with the greatest potential for most businesses. These two platforms cover a wide range of demographics and industries. For specific needs, we can consider other platforms in agreement with the client."
+        "answer": "Our main specialization is Facebook and Instagram, as they are the most used in Serbia and the region. For special needs we can consider other platforms by agreement."
       },
       "faq8": {
-        "question": "What if I'm not satisfied with the content?",
-        "answer": "We send you every piece of content for approval before it's posted. You can request changes and adjustments until you're fully satisfied. We make revisions until the content is perfect. Also, after the first month of working together, we get to know your brand and tone of voice, which results in content that fully matches your vision."
+        "question": "What if I am not happy with the content?",
+        "answer": "We send content for your approval before posting and make changes until you are satisfied. After the first month we know your brand and tone of voice much better."
       }
     }
   }

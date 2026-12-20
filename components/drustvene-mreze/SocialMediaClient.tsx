@@ -1,208 +1,157 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { MessagesProvider } from "@/lib/MessagesContext";
+import React from "react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaHeart,
+  FaPenFancy,
+  FaCalendarAlt,
+  FaBullhorn,
+  FaChartPie,
+  FaUsers,
+  FaComments,
+  FaVideo,
+  FaHashtag,
+  FaBullseye,
+  FaWallet,
+  FaChartLine,
+  FaRedo,
+} from "react-icons/fa";
+import { MessagesProvider, useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
-import SocialMediaHero from "./SocialMediaHero";
-import SocialMediaIntro from "./SocialMediaIntro";
-import SocialMediaServices from "./SocialMediaServices";
-import SocialMediaPackages from "./SocialMediaPackages";
-import SocialMediaCTA from "./SocialMediaCTA";
+import {
+  DarkShell,
+  DarkHero,
+  Reveal,
+  IntroBlock,
+  SectionHeading,
+  CardGrid,
+  PackageCards,
+  CtaPanel,
+  FaqList,
+} from "@/components/dark/DarkKit";
 import SocialMediaProcess from "./SocialMediaProcess";
-import SocialMediaPlatforms from "./SocialMediaPlatforms";
-import SocialMediaFAQ from "./SocialMediaFAQ";
-import { motion } from "framer-motion";
-import SocialMediaAds from "./SocialMediaAds";
-import SocialMediaContent from "./SocialMediaContent";
 
-// Type for the message structure
 type MessageValue = string | { [key: string]: MessageValue };
 type Messages = Record<string, MessageValue>;
+type Props = { locale: Locale; messages: Messages };
 
-type Props = {
-  locale: Locale;
-  messages: Messages;
-};
+const NS = "socialMedia";
+const SERVICE_ICONS = [FaPenFancy, FaCalendarAlt, FaBullhorn, FaChartPie, FaUsers, FaComments, FaVideo, FaHashtag];
+const AD_ICONS = [FaBullseye, FaWallet, FaChartLine, FaRedo];
 
-// Detektuj da li je mobilni uređaj
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
+function Content() {
+  const intl = useMessages();
+  const locale = useCurrentLocale();
+  const m = (k: string) => intl.formatMessage({ id: `${NS}.${k}` });
+  const list = (prefix: string, n: number) => Array.from({ length: n }, (_, i) => m(`${prefix}.${i}`));
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+  const links =
+    locale === "en"
+      ? { ads: "/en/google-ads", seo: "/en/seo-optimization", website: "/en/website-development" }
+      : { ads: "/google-oglasavanje", seo: "/seo-optimizacija", website: "/izrada-sajta" };
 
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  return isMobile;
-};
-
-// Optimizovane animacije - GPU ubrzane, kraće duration za mobile
-const createFadeInUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 20 : 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createScaleUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 15 : 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createHeroVariants = (isMobile: boolean) => ({
-  hidden: {
-    opacity: 0,
-    y: isMobile ? 20 : 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.4 : 0.6,
-      ease: "easeOut",
-    },
-  },
-});
-
-export default function SocialMediaClient({ locale, messages }: Props) {
-  const isMobile = useIsMobile();
-
-  // Kreiraj varijante na osnovu device type-a
-  const fadeInUp = createFadeInUp(isMobile);
-  const scaleUp = createScaleUp(isMobile);
-  const heroVariants = createHeroVariants(isMobile);
-
-  // Viewport threshold - viši za mobilne uređaje
-  const viewportAmount = 0.01;
-  const viewportMargin = isMobile ? "-80px" : "-120px";
+  const pkg = (id: string, n: number, popular = false) => ({
+    name: m(`packages.${id}.name`),
+    tagline: m(`packages.${id}.description`),
+    features: Array.from({ length: n }, (_, i) => m(`packages.${id}.feature${i + 1}`)),
+    cta: m("packages.cta"),
+    popular,
+    badge: popular ? m("packages.popular") : undefined,
+  });
 
   return (
-    <MessagesProvider locale={locale} messages={messages}>
-      <div className="bg-gray-900/90">
-        {/* Hero sekcija */}
-        <section className="pt-24 pb-6 md:pb-16 px-4">
-          <motion.div
-            variants={heroVariants}
-            initial="hidden"
-            animate="visible"
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SocialMediaHero />
-          </motion.div>
-        </section>
-
-        {/* Glavna sekcija sa sadržajem */}
-        <div className="container mx-auto px-3 md:px-16 pb-16">
-          <div className="space-y-8 md:space-y-16 mb-8">
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaIntro />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaServices />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaPackages />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaAds />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={scaleUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaCTA />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaContent />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaProcess />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaPlatforms />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-              variants={fadeInUp}
-              style={{ willChange: 'transform, opacity' }}
-            >
-              <SocialMediaFAQ />
-            </motion.div>
+    <DarkShell hero={<DarkHero ns={NS} icons={[FaFacebookF, FaInstagram, FaHeart]} />}>
+      <Reveal>
+        <IntroBlock
+          title={m("intro.title")}
+          paragraphs={[{ html: true, text: m("intro.p1") }, { html: true, text: m("intro.p2") }, { text: m("intro.local") }]}
+          relatedLead={m("intro.related.lead")}
+          related={[
+            { label: m("intro.related.ads"), href: links.ads },
+            { label: m("intro.related.seo"), href: links.seo },
+            { label: m("intro.related.website"), href: links.website },
+          ]}
+        />
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("services.title")} />
+          <CardGrid
+            cols={4}
+            items={SERVICE_ICONS.map((Icon, i) => ({
+              Icon,
+              title: m(`services.service${i + 1}.title`),
+              text: m(`services.service${i + 1}.description`),
+            }))}
+          />
+        </div>
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("platforms.title")} />
+          <CardGrid
+            cols={2}
+            items={[
+              { Icon: FaFacebookF, title: m("platforms.facebook.title"), text: `${m("platforms.facebook.description")} ${m("platforms.facebook.idealFor")}`, bullets: list("platforms.facebook.items", 5) },
+              { Icon: FaInstagram, title: m("platforms.instagram.title"), text: `${m("platforms.instagram.description")} ${m("platforms.instagram.idealFor")}`, bullets: list("platforms.instagram.items", 6) },
+            ]}
+          />
+        </div>
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("packages.title")} subtitle={m("packages.subtitle")} />
+          <PackageCards items={[pkg("starter", 6), pkg("professional", 7, true), pkg("premium", 6)]} />
+        </div>
+      </Reveal>
+      <Reveal>
+        <CtaPanel
+          ns={NS}
+          title={m("cta.title")}
+          subtitle={m("cta.subtitle")}
+          listTitle={m("cta.resultsTitle")}
+          items={[1, 2, 3, 4].map((n) => m(`cta.result${n}`))}
+        />
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("ads.title")} subtitle={m("ads.subtitle")} />
+          <CardGrid
+            cols={4}
+            items={AD_ICONS.map((Icon, i) => ({
+              Icon,
+              title: m(`ads.features.${i}.title`),
+              text: m(`ads.features.${i}.description`),
+            }))}
+          />
+          <div className="mt-6">
+            <CardGrid
+              cols={2}
+              items={[
+                { Icon: FaFacebookF, title: m("ads.facebook.title"), bullets: list("ads.facebook.items", 4) },
+                { Icon: FaInstagram, title: m("ads.instagram.title"), bullets: list("ads.instagram.items", 4) },
+              ]}
+            />
           </div>
         </div>
-      </div>
+      </Reveal>
+      <SocialMediaProcess />
+      <Reveal>
+        <FaqList
+          title={m("faq.title")}
+          items={Array.from({ length: 8 }, (_, i) => ({ q: m(`faq.faq${i + 1}.question`), a: m(`faq.faq${i + 1}.answer`) }))}
+        />
+      </Reveal>
+    </DarkShell>
+  );
+}
+
+export default function SocialMediaClient({ locale, messages }: Props) {
+  return (
+    <MessagesProvider locale={locale} messages={messages}>
+      <Content />
     </MessagesProvider>
   );
 }
