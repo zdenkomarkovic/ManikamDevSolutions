@@ -4,7 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import type { IconType } from "react-icons";
-import { FaCheck, FaPhone, FaEnvelope } from "react-icons/fa";
+import { FaCheck, FaPhone, FaEnvelope, FaWhatsapp } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { contactHref } from "@/locales/localeLinks";
 
@@ -304,12 +304,14 @@ export function CtaPanel({
   listTitle,
   items,
   subtitle,
+  whatsappLabel,
 }: {
   ns: string;
   title: string;
   listTitle: string;
   items: string[];
   subtitle?: string;
+  whatsappLabel?: string;
 }) {
   const intl = useMessages();
   const phone = intl.formatMessage({ id: `${ns}.cta.phone` });
@@ -365,6 +367,19 @@ export function CtaPanel({
             </span>
             <span className="break-all text-base md:text-xl font-semibold">{email}</span>
           </a>
+          {whatsappLabel && (
+            <a
+              href={`https://wa.me/${phone.replace(/\D/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.05] p-5 text-white backdrop-blur transition hover:-translate-y-1 hover:border-green-400/60"
+            >
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-green-500/20 text-2xl text-green-400">
+                <FaWhatsapp />
+              </span>
+              <span className="text-base md:text-xl font-semibold">{whatsappLabel}</span>
+            </a>
+          )}
         </div>
       </div>
     </div>

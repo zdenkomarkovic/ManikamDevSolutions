@@ -6,97 +6,158 @@
     },
     "hero": {
       "title": "Marketing Paket Full Service",
-      "subtitle": "Sve što vam je potrebno za uspešan online biznis u jednom paketu. Društvene mreže, Google Ads, profesionalno reklamiranje i BESPLATAN sajt!",
+      "subtitle": "Društvene mreže, oglašavanje na Facebook-u i Instagramu i Google Ads u jednom paketu, uz besplatan sajt ili redizajn uz ugovor na 4 meseca.",
       "badge1": "Društvene mreže",
       "badge2": "Google Ads",
-      "badge3": "Reklamiranje",
-      "badge4": "Besplatan sajt"
+      "badge3": "Besplatan sajt uz ugovor",
+      "cta": "Zatražite ponudu"
     },
     "intro": {
-      "title": "Zašto izabrati naš Full Service Marketing Paket?",
-      "paragraph1": "U digitalnom svetu, uspeh dolazi iz kombinacije pravih strategija. Ne možete se fokusirati samo na društvene mreže ili samo na Google Ads - potrebna vam je sveobuhvatna strategija koja pokriva sve aspekte digitalnog marketinga.",
-      "paragraph2": "Naš Full Service Marketing Paket nudi kompletno rešenje koje obuhvata sve što vam je potrebno: profesionalno održavanje društvenih mreža, efikasne reklamne kampanje na Facebooku i Instagramu, Google Ads oglašavanje koje donosi rezultate, i kao bonus - BESPLATAN sajt ili redizajn postojećeg uz ugovor na 4 meseca!"
+      "title": "Zašto jedan paket za ceo digitalni marketing?",
+      "p1": "Uspeh na internetu retko dolazi iz jednog kanala. <strong>Društvene mreže grade prepoznatljivost, a Google Ads hvata ljude koji već traže vašu uslugu</strong>, pa najbolje rade zajedno.",
+      "p2": "Full Service paket pokriva održavanje Facebook i Instagram profila, oglase na društvenim mrežama i Google Ads, a uz ugovor na 4 meseca dobijate i <strong>besplatan sajt ili redizajn postojećeg</strong>. Jedan tim, jedan plan, jedan izveštaj.",
+      "local": "Mi smo agencija iz Niša i radimo sa klijentima iz Srbije i inostranstva.",
+      "related": {
+        "lead": "Pogledajte i:",
+        "social": "Upravljanje društvenim mrežama",
+        "ads": "Google oglašavanje",
+        "website": "Izrada sajtova"
+      }
     },
     "package": {
-      "title": "Šta dobijate u Full Service paketu?",
+      "title": "Šta dobijate u Full Service paketu",
       "badge": "NAJPOPULARNIJI PAKET",
-      "name": "Marketing Paket - Full Service",
-      "price": "500€",
-      "period": "/mesečno",
-      "description": "Kompletno digitalno marketinško rešenje sa BESPLATNIM sajtom uz ugovor na 4 meseca",
-      "section1": {
-        "title": "Održavanje Facebook stranice",
-        "feature1": "12 profesionalnih postova mesečno",
-        "feature2": "Kreativni i angažujući sadržaj prilagođen vašoj publici",
-        "feature3": "Storytelling i vizuelno atraktivni dizajni",
-        "feature4": "Praćenje trendova i optimizacija sadržaja",
-        "feature5": "Odgovori na komentare i poruke (Community Management)",
-        "feature6": "Mesečni izveštaji o performansama",
-        "feature7": "Upotreba profesionalnih alata za dizajn (Canva Pro, Adobe Suite)",
-        "feature8": "Hashtagovi i SEO optimizacija za društvene mreže"
-      },
-      "section2": {
-        "title": "Održavanje Instagram profila",
-        "feature1": "12 kvalitetnih postova mesečno",
-        "feature2": "Instagram Stories (3-4 puta nedeljno)",
-        "feature3": "Reels kreiranje i optimizacija",
-        "feature4": "Vizualno koherentan feed koji privlači pažnju",
-        "feature5": "Upotreba influencer strategija i user-generated content",
-        "feature6": "Hashtag istraživanje i optimizacija za veći reach",
-        "feature7": "Angažovanje sa pratiocima (komentari, poruke, interakcije)",
-        "feature8": "Mesečni izveštaji sa analitikom profila"
-      },
-      "section3": {
-        "title": "Google Ads kampanje",
-        "feature1": "Kreiranje i optimizacija Google Ads kampanja",
-        "feature2": "Keyword istraživanje i analiza konkurencije",
-        "feature3": "Budžetiranje i strategija ponuda za najbolje rezultate",
-        "feature4": "A/B testiranje oglasa za maksimalnu efikasnost",
-        "feature5": "Mesečni izveštaji sa detaljnom analitikom"
-      },
-      "section4": {
-        "title": "Reklamiranje na društvenim mrežama",
-        "feature1": "Facebook i Instagram Ads kampanje",
-        "feature2": "Targetiranje po demografiji, interesovanjima i ponašanju",
-        "feature3": "Kreiranje i testiranje različitih oglasnih kreativa"
+      "name": "Marketing paket Full Service",
+      "price": "500 €",
+      "period": " mesečno",
+      "description": "Kompletno digitalno marketinško rešenje, uz besplatan sajt ili redizajn uz ugovor na 4 meseca.",
+      "cta": "Zatražite ponudu",
+      "sections": {
+        "0": {
+          "title": "Facebook stranica",
+          "items": {
+            "0": "12 profesionalnih postova mesečno",
+            "1": "Kreativan sadržaj prilagođen vašoj publici",
+            "2": "Odgovori na komentare i poruke",
+            "3": "Hashtag-ovi i optimizacija sadržaja",
+            "4": "Mesečni izveštaj o performansama"
+          }
+        },
+        "1": {
+          "title": "Instagram profil",
+          "items": {
+            "0": "12 postova mesečno",
+            "1": "Stories 3-4 puta nedeljno",
+            "2": "Kreiranje Reels-a",
+            "3": "Vizuelno koherentan feed",
+            "4": "Mesečni izveštaj sa analitikom"
+          }
+        },
+        "2": {
+          "title": "Google Ads kampanje",
+          "items": {
+            "0": "Postavljanje i optimizacija kampanja",
+            "1": "Istraživanje ključnih reči i analiza konkurencije",
+            "2": "Budžetiranje i strategija ponuda",
+            "3": "A/B testiranje oglasa"
+          }
+        },
+        "3": {
+          "title": "Oglasi na društvenim mrežama",
+          "items": {
+            "0": "Facebook i Instagram oglasi",
+            "1": "Targetiranje po demografiji, interesovanjima i ponašanju",
+            "2": "Kreiranje i testiranje oglasnih kreativa"
+          }
+        }
       },
       "bonus": {
-        "title": "BONUS uz ugovor na 4 meseca",
-        "feature1": "BESPLATAN profesionalni sajt (vrednost do 800€)",
-        "feature2": "BESPLATAN redizajn postojećeg sajta (vrednost do 600€)"
+        "title": "Bonus uz ugovor na 4 meseca",
+        "items": {
+          "0": "Besplatan profesionalni sajt (vrednost do 800 €)",
+          "1": "Ili besplatan redizajn postojećeg sajta (vrednost do 600 €)"
+        }
+      }
+    },
+    "timeline": {
+      "title": "Kako izgledaju prva 4 meseca saradnje",
+      "note": "Okvirni tok saradnje, prilagođava se vašem biznisu.",
+      "monthLabel": "Mesec",
+      "months": {
+        "0": {
+          "title": "Priprema i strategija",
+          "items": {
+            "0": "Sastanak i definisanje ciljeva",
+            "1": "Plan sadržaja i priprema profila",
+            "2": "Dogovor o sajtu: novi ili redizajn"
+          }
+        },
+        "1": {
+          "title": "Pokretanje",
+          "items": {
+            "0": "Redovne objave na Facebook-u i Instagramu",
+            "1": "Pokretanje oglasa na društvenim mrežama",
+            "2": "Pokretanje Google Ads kampanja"
+          }
+        },
+        "2": {
+          "title": "Praćenje i optimizacija",
+          "items": {
+            "0": "Analiza rezultata kampanja",
+            "1": "Testiranje oglasa i prilagođavanje budžeta",
+            "2": "Prilagođavanje sadržaja angažmanu"
+          }
+        },
+        "3": {
+          "title": "Rezultati i nastavak",
+          "items": {
+            "0": "Detaljan izveštaj o rezultatima",
+            "1": "Dogovor o nastavku saradnje",
+            "2": "Sajt ostaje vaše vlasništvo"
+          }
+        }
       }
     },
     "cta": {
-      "title": "Spremni ste da povećate svoj online uspeh?",
-      "subtitle": "Kontaktirajte nas danas i dobijte besplatnu konsultaciju za vaš biznis!",
+      "title": "Spremni da povećate online uspeh?",
+      "subtitle": "Kontaktirajte nas za besplatnu konsultaciju",
+      "resultsTitle": "Šta dobijate",
+      "result1": "Jedan tim za mreže, oglase i Google Ads",
+      "result2": "Plan sadržaja koji vi odobravate",
+      "result3": "Mesečne izveštaje o rezultatima",
+      "result4": "Besplatan sajt ili redizajn uz ugovor na 4 meseca",
       "whatsappButton": "Kontakt WhatsApp",
-      "emailButton": "Pošalji email"
+      "emailButton": "Pošalji email",
+      "phone": "+381641967267",
+      "email": "manikamwebsolutions@gmail.com"
     },
     "faq": {
-      "title": "Često postavljana pitanja",
-      "faq1": {
-        "question": "Kako funkcioniše bonus besplatnog sajta?",
-        "answer": "Uz potpis ugovora na 4 meseca za Marketing Paket Full Service, dobijate profesionalni sajt potpuno BESPLATNO (vrednost do 800€). Ako već imate sajt, možemo uraditi njegov redizajn (vrednost do 600€). Sajt ostaje vaše vlasništvo i nakon isteka ugovora."
-      },
-      "faq2": {
-        "question": "Šta se dešava nakon 4 meseca ugovora?",
-        "answer": "Nakon 4 meseca, možete nastaviti sa uslugama po istoj ceni, prilagoditi paket svojim potrebama, ili prekinuti ugovor. Sajt koji ste dobili ostaje u vašem vlasništvu bez obzira na vašu odluku."
-      },
-      "faq3": {
-        "question": "Koliki budžet treba da izdvojim za reklamiranje?",
-        "answer": "Budžet za oglašavanje zavisi od vaših ciljeva i industrije. Preporučujemo minimalni budžet od 200-300€ mesečno za kombinovane Facebook/Instagram i Google Ads kampanje. Mi ćemo vam pomoći da optimizujemo budžet za najbolje rezultate."
-      },
-      "faq4": {
-        "question": "Da li mogu da pratim rezultate kampanja?",
-        "answer": "Apsolutno! Dobijate mesečne detaljne izveštaje o svim aktivnostima - performanse postova, reach, engagement, statistike oglasa, konverzije i ROI (povraćaj investicije). Možete pratiti napredak u realnom vremenu."
-      },
-      "faq5": {
-        "question": "Kako izgleda proces saradnje?",
-        "answer": "Nakon potpisivanja ugovora, održavamo inicijalni sastanak gde definišemo strategiju, ciljeve i ton komunikacije. Zatim kreiramo sadržaj koji možete pregledati i odobriti pre objavljivanja. Redovno komuniciramo i prilagođavamo strategiju na osnovu rezultata."
-      },
-      "faq6": {
-        "question": "Mogu li da biram koji sadržaj ide na društvene mreže?",
-        "answer": "Naravno! Vi imate potpunu kontrolu i odobrenje nad svim sadržajem pre nego što bude objavljen. Radimo kao tim i ciljamo da kreiramo sadržaj koji najbolje predstavlja vaš brend."
+      "title": "Česta pitanja o marketing paketu",
+      "items": {
+        "0": {
+          "question": "Kako funkcioniše bonus besplatnog sajta?",
+          "answer": "Uz ugovor na 4 meseca za Marketing paket Full Service dobijate profesionalan sajt besplatno (vrednost do 800 €). Ako već imate sajt, možemo uraditi njegov redizajn (vrednost do 600 €). Sajt ostaje vaše vlasništvo i nakon isteka ugovora."
+        },
+        "1": {
+          "question": "Šta se dešava nakon 4 meseca ugovora?",
+          "answer": "Možete nastaviti sa uslugama po istoj ceni, prilagoditi paket svojim potrebama ili prekinuti saradnju. Sajt koji ste dobili ostaje vaš bez obzira na odluku."
+        },
+        "2": {
+          "question": "Koliki budžet treba da izdvojim za oglase?",
+          "answer": "Budžet za oglase zavisi od ciljeva i industrije. Okvirno preporučujemo 200-300 € mesečno za kombinaciju Facebook/Instagram i Google Ads kampanja, a budžet optimizujemo da da najbolje rezultate."
+        },
+        "3": {
+          "question": "Da li mogu da pratim rezultate kampanja?",
+          "answer": "Da. Mesečno dobijate izveštaje o aktivnostima: performanse postova, doseg, angažman, statistiku oglasa i konverzije."
+        },
+        "4": {
+          "question": "Kako izgleda proces saradnje?",
+          "answer": "Nakon potpisivanja ugovora imamo uvodni sastanak na kom definišemo strategiju, ciljeve i ton komunikacije. Zatim pravimo sadržaj koji pregledate i odobravate pre objave, a redovno komuniciramo i prilagođavamo strategiju rezultatima."
+        },
+        "5": {
+          "question": "Mogu li da biram koji sadržaj ide na mreže?",
+          "answer": "Da. Imate potpunu kontrolu i odobrenje nad sadržajem pre objave. Radimo zajedno da sadržaj najbolje predstavlja vaš brend."
+        }
       }
     }
   }
