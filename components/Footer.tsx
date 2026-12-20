@@ -1,12 +1,10 @@
 "use client";
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Facebook, Instagram } from "lucide-react";
-import { getNavList } from "@/locales/navUtils";
 import { privacyHref } from "@/locales/localeLinks";
 import { FaPhone } from "react-icons/fa6";
-import { FaViber, FaWhatsapp } from "react-icons/fa";
+import { FaViber, FaWhatsapp, FaMapMarkerAlt } from "react-icons/fa";
 import { TfiEmail } from "react-icons/tfi";
 
 // Declare gtag_report_conversion function type
@@ -15,6 +13,44 @@ declare global {
     gtag_report_conversion?: (url: string) => boolean;
   }
 }
+
+type FooterLink = { title: string; route: string };
+
+const SERVICES: Record<"sr" | "en", FooterLink[]> = {
+  sr: [
+    { title: "Izrada sajta", route: "/izrada-sajta" },
+    { title: "Izrada web shopa", route: "/izrada-web-shopa" },
+    { title: "Izrada softvera", route: "/izrada-softvera" },
+    { title: "SEO optimizacija", route: "/seo-optimizacija" },
+    { title: "Google oglašavanje", route: "/google-oglasavanje" },
+    { title: "Društvene mreže", route: "/drustvene-mreze" },
+    { title: "Redizajn i migracija", route: "/redizajn-migracija" },
+    { title: "Marketing paket", route: "/marketing-paket" },
+  ],
+  en: [
+    { title: "Website development", route: "/en/website-development" },
+    { title: "Webshop development", route: "/en/webshop-development" },
+    { title: "Software development", route: "/en/software-development" },
+    { title: "SEO optimization", route: "/en/seo-optimization" },
+    { title: "Google Ads", route: "/en/google-ads" },
+    { title: "Social media", route: "/en/social-media" },
+    { title: "Website redesign", route: "/en/website-redesign" },
+    { title: "Marketing package", route: "/en/marketing-package" },
+  ],
+};
+
+const COMPANY: Record<"sr" | "en", FooterLink[]> = {
+  sr: [
+    { title: "Naslovna", route: "/" },
+    { title: "Reference", route: "/#reference" },
+    { title: "Kontakt", route: "/contact" },
+  ],
+  en: [
+    { title: "Home", route: "/en" },
+    { title: "References", route: "/en#reference" },
+    { title: "Contact", route: "/en/contact" },
+  ],
+};
 
 export default function Footer({
   message,
@@ -33,72 +69,52 @@ export default function Footer({
 }) {
   const pathname = usePathname();
   const locale = pathname?.startsWith("/en") ? "en" : "sr";
-  const navList = getNavList(locale);
-  const footerMessage = locale === "en" ? "We create stories worth remembering." : message;
-  const footerRights = locale === "en" ? "All rights reserved." : rights;
-  const footerGooglePartner = locale === "en" ? "Official Google Partner" : googlePartner;
-  const footerLinksLabel = locale === "en" ? "Links" : linksLabel;
-  const footerContactLabel = locale === "en" ? "Contact" : contactLabel;
-  const footerLinks = navList.flatMap((item) =>
-    item.submenu ? item.submenu : item.route ? [{ title: item.title, route: item.route }] : []
-  );
+  const en = locale === "en";
+
+  const tagline = en
+    ? "Websites, web shops and software, SEO and digital marketing. Agency based in Niš, Serbia."
+    : message;
+  const footerRights = en ? "All rights reserved." : rights;
+  const footerGooglePartner = en ? "Official Google Partner" : googlePartner;
+  const servicesLabel = en ? "Services" : "Usluge";
+  const companyLabel = en ? "Company" : "Kompanija";
+  const footerContactLabel = en ? "Contact" : contactLabel;
+  void linksLabel;
 
   const contactRows = [
-    {
-      href: "tel:+381641967267",
-      icon: <FaPhone />,
-      iconClass: "text-orange-400",
-      label: "+381 64 196 7267",
-    },
-    {
-      href: "viber://chat?number=%2B381641967267",
-      icon: <FaViber />,
-      iconClass: "text-purple-400",
-      label: "+381 64 196 7267",
-    },
-    {
-      href: "https://wa.me/381641967267",
-      icon: <FaWhatsapp />,
-      iconClass: "text-green-400",
-      label: "+381 64 196 7267",
-      external: true,
-    },
-    {
-      href: "mailto:manikamwebsolutions@gmail.com",
-      icon: <TfiEmail />,
-      iconClass: "text-orange-400",
-      label: "manikamwebsolutions@gmail.com",
-    },
+    { href: "tel:+381641967267", icon: <FaPhone />, iconClass: "text-orange-400", label: "+381 64 196 7267" },
+    { href: "viber://chat?number=%2B381641967267", icon: <FaViber />, iconClass: "text-purple-400", label: "+381 64 196 7267" },
+    { href: "https://wa.me/381641967267", icon: <FaWhatsapp />, iconClass: "text-green-400", label: "+381 64 196 7267", external: true },
+    { href: "mailto:manikamwebsolutions@gmail.com", icon: <TfiEmail />, iconClass: "text-orange-400", label: "manikamwebsolutions@gmail.com" },
   ];
 
-  return (
-    <motion.footer
-      className="bg-gray-900 border-t border-white/10"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 0.5 }}
-    >
-      <div className="h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-orange-600" />
+  const headingClass = "mb-5 text-sm font-bold uppercase tracking-wider text-orange-500";
+  const linkClass = "text-gray-400 transition-colors hover:text-orange-400";
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-16 py-12 md:py-16 text-white">
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.3fr_1fr] gap-10 md:gap-8 text-center md:text-left">
-          {/* Brand */}
-          <div className="flex flex-col items-center md:items-start">
+  return (
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0d12]">
+      <div className="h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-orange-600" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-orange-600/10 blur-[120px]"
+      />
+
+      <div className="container relative mx-auto px-4 py-12 text-white sm:px-6 md:px-16 md:py-16">
+        <div className="grid grid-cols-1 gap-10 text-center sm:grid-cols-2 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
+          {/* Brend */}
+          <div className="flex flex-col items-center md:items-start sm:col-span-2 lg:col-span-1">
             <h3 className="text-xl font-bold">
               Manikam{" "}
-              <span className="bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-                Web
-              </span>{" "}
+              <span className="bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">Web</span>{" "}
               Solutions
             </h3>
-            <p className="mt-2 text-gray-400 max-w-xs">{footerMessage}</p>
-
+            <p className="mt-3 max-w-xs text-gray-400">{tagline}</p>
             <a
               href="https://www.google.com/partners/agency?id=4348297071"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Google Partner"
-              className="mt-6 inline-flex items-center gap-3 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-4 py-3 transition-colors"
+              className="mt-6 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition-colors hover:bg-white/10"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -107,36 +123,46 @@ export default function Footer({
                 width={56}
                 height={56}
               />
-              <span className="text-sm font-medium text-gray-300 text-left">
-                {footerGooglePartner}
-              </span>
+              <span className="text-left text-sm font-medium text-gray-300">{footerGooglePartner}</span>
             </a>
           </div>
 
-          {/* Links */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-orange-500 mb-5">
-              {footerLinksLabel}
-            </h4>
-            <ul className="space-y-3 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-3 md:space-y-0">
-              {footerLinks.map((item, i) => (
-                <li key={i}>
-                  <Link
-                    href={item.route}
-                    className="text-gray-400 hover:text-orange-400 transition-colors"
-                  >
+          {/* Usluge */}
+          <nav aria-label={servicesLabel}>
+            <h4 className={headingClass}>{servicesLabel}</h4>
+            <ul className="space-y-3">
+              {SERVICES[locale].map((item) => (
+                <li key={item.route}>
+                  <Link href={item.route} className={linkClass}>
                     {item.title}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact */}
+          {/* Kompanija */}
+          <nav aria-label={companyLabel}>
+            <h4 className={headingClass}>{companyLabel}</h4>
+            <ul className="space-y-3">
+              {COMPANY[locale].map((item) => (
+                <li key={item.route}>
+                  <Link href={item.route} className={linkClass}>
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href={privacyHref(locale)} className={linkClass}>
+                  {en ? "Privacy Policy" : "Politika privatnosti"}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
+          {/* Kontakt */}
           <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-orange-500 mb-5">
-              {footerContactLabel}
-            </h4>
+            <h4 className={headingClass}>{footerContactLabel}</h4>
             <ul className="space-y-3">
               {contactRows.map((row, i) => (
                 <li key={i} className="flex justify-center md:justify-start">
@@ -145,7 +171,7 @@ export default function Footer({
                     target={row.external ? "_blank" : undefined}
                     rel={row.external ? "noopener noreferrer" : undefined}
                     onClick={() => window.gtag_report_conversion?.(row.href)}
-                    className="flex items-center gap-3 text-gray-400 hover:text-orange-400 transition-colors"
+                    className={`flex items-center gap-3 ${linkClass}`}
                   >
                     <span className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/5 ${row.iconClass}`}>
                       {row.icon}
@@ -154,13 +180,21 @@ export default function Footer({
                   </a>
                 </li>
               ))}
+              <li className="flex items-center justify-center gap-3 text-gray-400 md:justify-start">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-orange-400">
+                  <FaMapMarkerAlt />
+                </span>
+                {en ? "Niš, Serbia" : "Niš, Srbija"}
+              </li>
             </ul>
 
-            <div className="flex gap-3 justify-center md:justify-start mt-6">
+            <div className="mt-6 flex justify-center gap-3 md:justify-start">
               <a
                 href="https://www.facebook.com/profile.php?id=61574784286298"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-gray-400 hover:bg-orange-500 hover:text-white transition-colors"
-                aria-label={locale === "en" ? "Manikam Web Solutions on Facebook" : "Manikam Web Solutions na Facebooku"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-gray-400 transition-colors hover:bg-orange-500 hover:text-white"
+                aria-label={en ? "Manikam Web Solutions on Facebook" : "Manikam Web Solutions na Facebooku"}
               >
                 <Facebook size={18} />
               </a>
@@ -168,8 +202,8 @@ export default function Footer({
                 href={instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-gray-400 hover:bg-orange-500 hover:text-white transition-colors"
-                aria-label={locale === "en" ? "Manikam Web Solutions on Instagram" : "Manikam Web Solutions na Instagramu"}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-gray-400 transition-colors hover:bg-orange-500 hover:text-white"
+                aria-label={en ? "Manikam Web Solutions on Instagram" : "Manikam Web Solutions na Instagramu"}
               >
                 <Instagram size={18} />
               </a>
@@ -177,15 +211,12 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col-reverse md:flex-row items-center justify-between gap-3 text-sm text-gray-500">
+        <div className="mt-12 flex flex-col items-center justify-center gap-3 border-t border-white/10 pt-6 text-sm text-gray-500 md:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} Manikam. {footerRights}
+            &copy; {new Date().getFullYear()} Manikam Web Solutions. {footerRights}
           </p>
-          <Link href={privacyHref(locale)} className="hover:text-orange-400 transition-colors">
-            {locale === "en" ? "Privacy Policy" : "Politika privatnosti"}
-          </Link>
         </div>
       </div>
-    </motion.footer>
+    </footer>
   );
 }
