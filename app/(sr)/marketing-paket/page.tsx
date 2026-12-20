@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import MarketingPaketClient from "./MarketingPaketClient";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function MarketingPaketPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <BreadcrumbJsonLd locale="sr" name={jsonLd.name} url={jsonLd.url} />
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <MarketingPaketClient locale={"sr"} messages={messages as any} />
     </>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { LocaleProvider } from "@/lib/LocaleContext";
 import RedesignPageClient from "@/app/(sr)/redizajn-migracija/RedesignPageClient";
 
@@ -47,6 +48,7 @@ export default async function WebsiteRedesignPage() {
   return (
     <LocaleProvider locale="en" translations={translations}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <BreadcrumbJsonLd locale="en" name={jsonLd.name} url={jsonLd.url} />
       <RedesignPageClient />
     </LocaleProvider>
   );

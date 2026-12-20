@@ -101,35 +101,73 @@ export default async function RootShell({
         <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
         <link rel="dns-prefetch" href="https://www.facebook.com" />
-        {/* JSON-LD Organization schema */}
+        {/* JSON-LD: Organization + WebSite */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "Manikam Web Solutions",
-              url: "https://www.manikamwebsolutions.com",
-              logo: "https://www.manikamwebsolutions.com/images/manikamlogo.png",
-              description: "Agencija za izradu softvera i sajtova, web shopova, SEO optimizaciju, Google oglašavanje i upravljanje društvenim mrežama.",
-              address: [
+              "@graph": [
                 {
-                  "@type": "PostalAddress",
-                  addressLocality: "Niš",
-                  addressCountry: "RS",
+                  "@type": ["Organization", "ProfessionalService"],
+                  "@id": "https://www.manikamwebsolutions.com/#organization",
+                  name: "Manikam Web Solutions",
+                  url: "https://www.manikamwebsolutions.com/",
+                  logo: "https://www.manikamwebsolutions.com/images/manikamlogo.png",
+                  image: "https://www.manikamwebsolutions.com/images/manikamlogo.png",
+                  description:
+                    locale === "en"
+                      ? "Software and website development agency: websites, web shops, SEO, Google Ads and social media management."
+                      : "Agencija za izradu softvera i sajtova, web shopova, SEO optimizaciju, Google oglašavanje i upravljanje društvenim mrežama.",
+                  email: "office@manikamwebsolutions.com",
+                  telephone: "+381641967267",
+                  address: [
+                    {
+                      "@type": "PostalAddress",
+                      addressLocality: "Niš",
+                      addressCountry: "RS",
+                    },
+                    {
+                      "@type": "PostalAddress",
+                      addressLocality: "Washington D.C.",
+                      addressCountry: "US",
+                    },
+                  ],
+                  areaServed: ["RS", "US"],
+                  contactPoint: [
+                    {
+                      "@type": "ContactPoint",
+                      contactType: "customer service",
+                      telephone: "+381641967267",
+                      email: "office@manikamwebsolutions.com",
+                      areaServed: "RS",
+                      availableLanguage: ["Serbian", "English"],
+                    },
+                    {
+                      "@type": "ContactPoint",
+                      contactType: "customer service",
+                      telephone: "+12408103730",
+                      email: "office@manikamwebsolutions.com",
+                      areaServed: "US",
+                      availableLanguage: ["English", "Serbian"],
+                    },
+                  ],
+                  sameAs: [
+                    "https://www.instagram.com/manikam.web.solutions/",
+                    "https://www.facebook.com/profile.php?id=61574784286298",
+                  ],
                 },
                 {
-                  "@type": "PostalAddress",
-                  addressLocality: "Washington D.C.",
-                  addressCountry: "US",
+                  "@type": "WebSite",
+                  "@id": "https://www.manikamwebsolutions.com/#website",
+                  url: "https://www.manikamwebsolutions.com/",
+                  name: "Manikam Web Solutions",
+                  inLanguage: locale === "en" ? "en" : "sr",
+                  publisher: {
+                    "@id": "https://www.manikamwebsolutions.com/#organization",
+                  },
                 },
               ],
-              contactPoint: {
-                "@type": "ContactPoint",
-                contactType: "customer service",
-                availableLanguage: ["Serbian", "English"],
-              },
-              sameAs: [],
             }),
           }}
         />

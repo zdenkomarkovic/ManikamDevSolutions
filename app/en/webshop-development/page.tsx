@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import IzradaWebShopaClient from "@/app/(sr)/izrada-web-shopa/IzradaWebShopaClient";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -47,6 +48,7 @@ export default async function Page() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <BreadcrumbJsonLd locale="en" name={jsonLd.name} url={jsonLd.url} />
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <IzradaWebShopaClient locale={"en"} messages={messages as any} />
     </>

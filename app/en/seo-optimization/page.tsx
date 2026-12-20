@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import SEOPageClient from "@/app/(sr)/seo-optimizacija/SEOPageClient";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function SEOOptimizationPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <BreadcrumbJsonLd locale="en" name={jsonLd.name} url={jsonLd.url} />
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
       <SEOPageClient locale={"en"} messages={messages as any} />
     </>
