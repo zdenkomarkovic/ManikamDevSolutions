@@ -2,23 +2,30 @@
   "software": {
     "page": {
       "title": "Izrada softvera i aplikacija po meri | Manikam",
-      "description": "Izrada custom softvera, web i mobilnih aplikacija, CRM i ERP rešenja. Automatizujte poslovanje skalabilnim rešenjima. Zatražite ponudu."
+      "description": "Izrada softvera po meri: web i mobilne aplikacije, CRM i ERP sistemi, automatizacija i integracije. Agencija iz Niša. Zatražite ponudu."
     },
     "hero": {
       "title": "Izrada Softvera po Meri",
-      "subtitle": "Razvijamo custom softverska rešenja koja automatizuju vaše poslovne procese, povećavaju efikasnost i omogućavaju rast. Od web i mobilnih aplikacija do kompleksnih ERP i CRM sistema - kreiramo softver koji radi za vas.",
-      "badge1": "Custom Software",
-      "badge2": "Web & Mobile Apps",
-      "badge3": "Automatizacija Procesa"
+      "subtitle": "Izrada web i mobilnih aplikacija, CRM i ERP sistema i alata za automatizaciju poslovanja, prilagođenih vašim procesima.",
+      "badge1": "Softver po meri",
+      "badge2": "Web i mobilne aplikacije",
+      "badge3": "Automatizacija procesa",
+      "cta": "Zatražite ponudu"
     },
     "intro": {
-      "title": "Zašto Vašem Biznisu Treba Custom Softver?",
-      "paragraph1": "Gotova softverska rešenja često ne pokrivaju specifične potrebe vašeg biznisa. Možda vam treba 80% funkcionalnosti, ali nemate potrebu za ostalih 20%, ili vam nedostaje ta ključna funkcija koja čini razliku. <strong>Custom softver je dizajniran tačno za vaše poslovne procese</strong> - dobijate ono što vam treba, bez nepotrebnih funkcija za koje plaćate skupu mesečnu pretplatu.",
-      "paragraph2": "U digitalnom dobu, <strong>automatizacija poslovnih procesa nije luksuz - to je neophodnost za konkurentnost</strong>. Svaki manuelni proces koji vaši zaposleni rade može biti automatizovan. Umesto da vaši ljudi troše vreme na ponavljajuće zadatke, custom softver radi za vas 24/7, bez greške, brže i jeftinije. Jedan dobar CRM sistem može zameniti 10 Excel tabela i smanjiti vreme obrade narudžbina sa 30 minuta na 30 sekundi.",
-      "paragraph3": "<strong>Prosečan povrat investicije (ROI) na custom softver je 300-500% u prve 2 godine.</strong> Nakon inicijalnog razvoja, trošite minimalno na održavanje, dok gotova rešenja naplaćuju mesečne/godišnje pretplate koje se gomilaju. Custom softver je vaše vlasništvo zauvek, možete ga integrisati sa bilo kojim sistemom i skalirati kako vaš biznis raste. Ne zavisete od spoljnih provajdera koji mogu povećati cene ili ugasiti servis."
+      "title": "Izrada softvera po meri: kada gotovo rešenje nije dovoljno",
+      "paragraph1": "Gotova softverska rešenja često pokrivaju samo deo vaših potreba: možda vam treba 80% funkcionalnosti, a nedostaje ona ključna. <strong>Softver po meri se pravi tačno prema vašim poslovnim procesima</strong>, bez nepotrebnih funkcija i bez stalnih pretplata po korisniku.",
+      "paragraph2": "Ručni, ponavljajući poslovi (Excel tabele, prepisivanje podataka, papirne evidencije) mogu se automatizovati. <strong>Umesto da zaposleni troše vreme na rutinu, softver je radi umesto njih</strong>, brže i sa manje grešaka. Dobar CRM može da zameni više rasutih tabela i da vam podatke o klijentima, ponudama i narudžbinama drži na jednom mestu.",
+      "local": "Mi smo agencija iz Niša i razvijamo softver po meri za klijente iz Srbije i inostranstva, od web i mobilnih aplikacija do CRM i ERP sistema.",
+      "related": {
+        "lead": "Pogledajte i:",
+        "website": "Izrada sajtova",
+        "webshop": "Izrada web shopa",
+        "seo": "SEO optimizacija"
+      }
     },
     "types": {
-      "title": "Tipovi Softvera Koje Razvijamo",
+      "title": "Koje vrste softvera razvijamo",
       "webApps": {
         "title": "Web Aplikacije",
         "description": "Kompleksne SaaS platforme, portali, dashboardi i business intelligence alati.",
@@ -51,8 +58,8 @@
       }
     },
     "cta": {
-      "title": "Spremni da Automatizujete Vaš Biznis?",
-      "consultationTitle": "Dobijte besplatnu konsultaciju",
+      "title": "Spremni da automatizujete poslovanje?",
+      "consultationTitle": "Besplatna konsultacija",
       "benefit1": "Analiza vaših potreba",
       "benefit2": "Procena troškova i vremena",
       "benefit3": "Tehnološke preporuke",
@@ -86,61 +93,53 @@
       }
     },
     "features": {
-      "title": "Karakteristike Našeg Softvera",
+      "title": "Na čemu gradimo svaki softver",
       "security": {
         "title": "Sigurnost i Privatnost",
-        "description": "Enterprise-level sigurnost, enkripcija podataka, GDPR compliance i redovni security audits."
+        "description": "Enkripcija podataka, kontrola pristupa, usklađenost sa GDPR-om i redovna bezbednosna ažuriranja."
       },
       "performance": {
         "title": "Visoke Performanse",
-        "description": "Optimizovan kod, caching strategije, load balancing i CDN za brzo učitavanje."
+        "description": "Optimizovan kod, keširanje i CDN za brzo učitavanje i stabilan rad."
       },
       "scalability": {
         "title": "Skalabilnost",
-        "description": "Arhitektura dizajnirana za rast - lako dodajete korisnike, podatke i funkcionalnosti."
-      },
-      "responsive": {
-        "title": "Responsive Design",
-        "description": "Savršeno funkcioniše na svim uređajima - desktop, tablet, mobilni telefon."
+        "description": "Arhitektura spremna za rast: lako dodajete korisnike, podatke i funkcionalnosti."
       },
       "integrations": {
         "title": "Integracije",
-        "description": "Povezivanje sa postojećim sistemima, API-jima i third-party servisima."
-      },
-      "userFriendly": {
-        "title": "User-Friendly",
-        "description": "Intuitivan UI/UX dizajn, easy onboarding i minimalna kriva učenja za korisnike."
+        "description": "Povezivanje sa postojećim sistemima, API-jima i servisima trećih strana."
       }
     },
     "process": {
-      "title": "Proces Razvoja Softvera",
+      "title": "Kako izgleda razvoj softvera",
       "step1": {
         "title": "Konsultacije i Analiza",
-        "description": "Razumemo vaše poslovne potrebe, procese i ciljeve. Definišemo requirements i scope projekta kroz detaljne razgovore. Analiziramo postojeća rešenja i konkurenciju kako bismo kreirali strategiju koja će vaš softver izdvojiti na tržištu."
+        "description": "Razumemo vaše procese i ciljeve, definišemo zahteve i obim projekta i procenjujemo vreme i troškove."
       },
       "step2": {
         "title": "Dizajn i Planiranje",
-        "description": "Kreiramo wireframes, mockups, arhitekturu sistema i projektni plan sa milestones. Dizajniramo user experience i tehničku arhitekturu. Usklađujemo sve detalje sa vama i vršimo potrebne korekcije dok ne budete potpuno zadovoljni."
+        "description": "Pravimo wireframe-ove, dizajn korisničkog interfejsa, arhitekturu sistema i plan isporuke po fazama."
       },
       "step3": {
         "title": "Development",
-        "description": "Agile development proces sa redovnim sprint-ovima i prikazima napretka. Koristimo najnovije tehnologije (Next.js, React.js, Node.js) za izradu brzog, sigurnog i skalabilnog softvera. Redovno vas ažuriramo o napretku projekta."
+        "description": "Razvijamo u kratkim ciklusima (sprintovima) uz redovne preglede napretka. Koristimo Next.js, React i Node.js."
       },
       "step4": {
         "title": "Testiranje i QA",
-        "description": "Rigorozno testiranje funkcionalnosti, performansi, sigurnosti i user experience-a. Testiramo na različitim platformama i uređajima. Proveravamo sve edge case-ove i optimizujemo za maksimalne performanse."
+        "description": "Testiramo funkcionalnost, performanse i bezbednost na različitim uređajima i pregledačima pre puštanja u rad."
       },
       "step5": {
         "title": "Deployment",
-        "description": "Postavljanje na production, migracija podataka, obuka korisnika i go-live. Podešavamo cloud infrastructure, CI/CD pipeline i monitoring. Osiguravamo glatku tranziciju i stabilno pokretanje sistema."
+        "description": "Postavljamo softver na server, selimo podatke, obučavamo korisnike i pratimo prvi period rada."
       },
       "step6": {
         "title": "Održavanje i Podrška",
-        "description": "Kontinuirana tehnička podrška, bugfixes, updates i nova funkcionalnost. Pratimo performanse sistema i predlažemo poboljšanja. Tu smo da vam pomognemo sa bilo kakvim pitanjima ili potrebnim izmenama."
+        "description": "Pružamo tehničku podršku, ispravke, ažuriranja i razvoj novih funkcija kako biznis raste."
       },
       "agile": {
-        "title": "Agile Metodologija",
-        "subtitle": "Koristimo <strong>Agile/Scrum metodologiju</strong> koja omogućava fleksibilnost, transparentnost i kontinuiranu isporuku vrednosti. Umesto da čekate mesecima na finalni proizvod, dobijate funkcionalne verzije softvera svakih 2-3 nedelje.",
+        "title": "Agile pristup",
+        "subtitle": "Radimo u kratkim ciklusima (sprintovima), pa <strong>radne verzije softvera dobijate na pregled u toku razvoja</strong>, a ne tek na kraju projekta.",
         "sprintPlanning": {
           "title": "Sprint Planning",
           "description": "Zajedno definišemo prioritete i funkcionalnosti za naredni sprint."
@@ -192,70 +191,60 @@
       }
     },
     "benefits": {
-      "title": "Prednosti Custom Softvera nad Gotovim Rešenjima",
+      "title": "Softver po meri ili gotovo rešenje (SaaS)?",
       "comparison": {
         "custom": {
           "title": "Custom Softver",
           "point1": "<strong>Tačno ono što vam treba</strong> - bez nepotrebnih funkcija",
-          "point2": "<strong>Jednokratna investicija</strong> - vaše je zauvek, bez mesečnih pretplata",
+          "point2": "<strong>Bez mesečnih pretplata po korisniku</strong> - plaćate razvoj i održavanje",
           "point3": "<strong>Puna kontrola i vlasništvo</strong> - source code je vaš",
           "point4": "<strong>Integracija sa postojećim sistemima</strong> - bez ograničenja",
-          "point5": "<strong>Skalabilnost</strong> - raste sa vašim biznisom",
-          "point6": "<strong>Konkurentska prednost</strong> - unique funkcionalnosti",
-          "point7": "<strong>Brži procesi</strong> - automatizirano prema vašim workflow-ima",
-          "point8": "<strong>Bolja sigurnost</strong> - prilagođena vašim security zahtevima"
+          "point5": "<strong>Skalabilnost</strong> - raste sa vašim biznisom"
         },
         "ready": {
-          "title": "Gotova Rešenja (SaaS)",
+          "title": "Gotova rešenja (SaaS)",
           "point1": "<strong>Generičke funkcije</strong> - mnogo toga vam ne treba",
           "point2": "<strong>Mesečne pretplate</strong> - troškovi se gomilaju godinama",
           "point3": "<strong>Nema vlasništva</strong> - zavisnost od provajdera",
           "point4": "<strong>Ograničene integracije</strong> - samo ono što oni podržavaju",
-          "point5": "<strong>Naplaćuje se po broju korisnika</strong> - skuplji sa rastom",
-          "point6": "<strong>Isti alat kao konkurencija</strong> - nema differentiation",
-          "point7": "<strong>Spori procesi</strong> - prilagođavate se njihovom workflow-u",
-          "point8": "<strong>Vaši podaci na njihovim serverima</strong> - privacy concerns"
+          "point5": "<strong>Naplaćuje se po broju korisnika</strong> - skuplji sa rastom"
         }
       },
-      "conclusion": "Custom softver je dugoročno neuporedivo isplativije rešenje koje vam donosi potpunu kontrolu, sigurnost i moć da oblikujete tehnologiju prema svom biznisu — ne obrnuto."
+      "conclusion": "Za firme sa specifičnim procesima softver po meri je dugoročno često isplativije rešenje: imate kontrolu nad podacima i funkcijama i oblikujete tehnologiju prema biznisu, a ne obrnuto."
     },
     "faq": {
-      "title": "Često Postavljana Pitanja",
+      "title": "Česta pitanja o izradi softvera",
       "faq1": {
         "question": "Koliko košta izrada custom softvera?",
-        "answer": "Cena zavisi od kompleksnosti projekta, broja funkcionalnosti i vremena razvoja. Jednostavnije web aplikacije počinju od 5,000-10,000€, srednje složeni sistemi (CRM, ERP) od 15,000-30,000€, dok kompleksni enterprise sistemi mogu koštati 50,000€+. Važno je napomenuti da je ovo jednokratna investicija - nakon toga plaćate samo održavanje (~10-15% godišnje od inicijalne cene). Za poređenje, SaaS rešenja vas koštaju 1,000-5,000€ godišnje i ti troškovi se gomilaju bez kraja."
+        "answer": "Cena zavisi od složenosti, broja funkcionalnosti i vremena razvoja. Okvirno, jednostavnije web aplikacije počinju od oko 5.000-10.000 €, srednje složeni sistemi (CRM, ERP) od oko 15.000-30.000 €, a kompleksni sistemi mogu preći 50.000 €. Tačnu cenu dajemo nakon analize zahteva, uz besplatnu konsultaciju. Posle razvoja plaćate samo održavanje i nove funkcije po potrebi."
       },
       "faq2": {
         "question": "Koliko dugo traje razvoj custom softvera?",
-        "answer": "Vreme zavisi od scope-a projekta. MVP (Minimum Viable Product) verzija može biti gotova za 2-3 meseca. Srednje složeni projekti traju 4-6 meseci, dok kompleksni enterprise sistemi mogu trajati 6-12+ meseci. Koristimo Agile metodologiju, tako da dobijate funkcionalne verzije svakih 2-3 nedelje umesto da čekate mesecima na finalni proizvod."
-      },
-      "faq3": {
-        "question": "Da li mogu da vidim napredak tokom razvoja?",
-        "answer": "Apsolutno! Radimo u sprint-ovima od 2-3 nedelje. Na kraju svakog sprint-a dobijate demo funkcionalne verzije softvera, možete da testirate, date feedback i zajedno definišemo prioritete za sledeći sprint. Imate pristup project management tool-u (Jira, Trello) gde pratite napredak u realnom vremenu. Takođe imamo redovne sastanke (weekly/bi-weekly) gde razgovaramo o napretku."
+        "answer": "Vreme zavisi od obima projekta. Okvirno, MVP (prva radna verzija) može biti gotov za 2-3 meseca, srednje složeni projekti traju 4-6 meseci, a složeni sistemi 6-12 meseci i duže. Radimo u kratkim ciklusima, pa radne verzije dobijate na pregled u toku razvoja."
       },
       "faq4": {
         "question": "Šta ako kasnije želim da dodam nove funkcionalnosti?",
-        "answer": "To je jedna od najvećih prednosti custom softvera! Kako vaš biznis raste i menja se, možete dodavati nove funkcionalnosti. Mi kreiramo softver sa modularnom arhitekturom koja omogućava lako proširivanje. Možete naručiti development po potrebi (hourly/daily rate) ili dogovoriti retainer za kontinuiranu podršku i razvoj. Niste ograničeni kao kod SaaS rešenja gde morate čekati da provajder doda funkciju (ako je ikad dodaju)."
+        "answer": "To je jedna od prednosti softvera po meri. Pravimo ga modularno, tako da se nove funkcije lako dodaju. Razvoj možete naručivati po potrebi ili dogovoriti stalnu podršku. Kod SaaS rešenja zavisite od toga da li provajder uopšte planira vašu funkciju."
       },
       "faq5": {
         "question": "Ko će biti vlasnik source code-a?",
-        "answer": "Vi! Nakon finalne uplate, kompletan source code postaje vaša intelektualna svojina. Dobijate potpuno vlasništvo nad softverom i možete raditi šta god želite - dati ga drugom developeru na održavanje, prodati, licencirati, itd. Ovo je velika razlika u odnosu na SaaS rešenja gde nikad ne posedujete softver."
+        "answer": "Vi. Nakon finalne uplate source code postaje vaše vlasništvo (što definišemo ugovorom). Možete ga dati drugom developeru na održavanje, nadograđivati ga ili prodati, što kod SaaS rešenja nije moguće."
       },
       "faq6": {
         "question": "Da li nudite održavanje i podršku nakon lansiranja?",
-        "answer": "Da. Nudimo različite support pakete - od basic support-a (bug fixes, security updates) do full-service paketa (bug fixes, updates, nove funkcionalnosti, 24/7 monitoring). Obično naplaćujemo 10-15% od inicijalne cene softvera godišnje za kontinuiranu podršku. Takođe možete da birate da li želite mesečni retainer ili pay-as-you-go model gde plaćate samo po potrebi."
+        "answer": "Da. Nudimo osnovnu podršku (ispravke grešaka i bezbednosna ažuriranja) i proširene pakete (nove funkcije i praćenje rada sistema). Možete birati mesečni dogovor ili plaćanje po potrebi."
       },
       "faq7": {
         "question": "Šta ako imam već postojeći sistem koji treba integrisati?",
-        "answer": "Specijalizujemo se za integracije! Možemo integrisati novi softver sa vašim postojećim sistemima - accounting softverom (QuickBooks, Xero), CRM-om, ERP-om, e-commerce platformama, payment gateway-ima, shipping API-jima, email servisima i bilo kojim sistemom koji ima API. Takođe možemo kreirati API za vaš novi softver da bi se drugi sistemi mogli povezati sa njim."
+        "answer": "Integracije su deo našeg posla. Novi softver povezujemo sa računovodstvenim programima, CRM-om, ERP-om, e-commerce platformama, sistemima za plaćanje, kurirskim servisima i svim sistemima koji imaju API. Po potrebi pravimo i API za vaš softver."
       },
       "faq8": {
         "question": "Da li mogu da vidim portfolio vaših projekata?",
-        "answer": "Zbog NDA sporazuma sa klijentima ne možemo javno prikazati sve projekte. Međutim, možemo organizovati call gde ćemo vam pokazati case studies sličnih projekata, dijeliti reference od zadovoljnih klijenata i demonstrirati našu ekspertizu. Mnogi naši klijenti su spremni da podele svoje iskustvo sa potencijalnim klijentima."
+        "answer": "Zbog ugovora o poverljivosti ne možemo javno prikazati sve projekte, ali na razgovoru možemo pokazati primere sličnih rešenja i objasniti kako bismo pristupili vašem projektu."
       },
       "faq9": {
         "question": "Šta se dešava ako nisam zadovoljan tokom razvoja?",
-        "answer": "Naš Agile pristup minimizuje ovaj rizik jer konstantno dobijate feedback i kontrolu nad projektom. Plaćanje radimo u milestone-ima (npr. 30% početak, 30% nakon MVP-a, 30% nakon beta verzije, 10% finalizacija), tako da plaćate tek kada vidite rezultate. Ako niste zadovoljni, radimo revizije dok ne budete. Imamo satisfaction guarantee - ako funkcionalnost ne radi kako je specifikovan, ispravljamo bez dodatne naplate."
+        "answer": "Plaćanje se dogovara po fazama (milestone), a svaku fazu pregledate pre sledeće uplate. Zbog redovnih pregleda greške i nesporazumi se uočavaju rano, a nedostatke u dogovorenom obimu ispravljamo bez dodatne naplate."
       }
     }
   }

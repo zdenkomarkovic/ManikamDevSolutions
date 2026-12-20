@@ -1,146 +1,57 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  FaLaptopCode,
-  FaMobileAlt,
-  FaCloud,
-  FaCogs,
-  FaDatabase,
-  FaChartLine,
-} from "react-icons/fa";
+import { FaLaptopCode, FaMobileAlt, FaCloud, FaCogs, FaDatabase, FaChartLine } from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
+
+const TYPES = [
+  { icon: FaLaptopCode, key: "webApps" },
+  { icon: FaMobileAlt, key: "mobileApps" },
+  { icon: FaCloud, key: "cloudSolutions" },
+  { icon: FaCogs, key: "automation" },
+  { icon: FaDatabase, key: "apiIntegrations" },
+  { icon: FaChartLine, key: "dashboards" },
+];
 
 export default function SoftwareTypes() {
   const intl = useMessages();
 
-  const types = [
-    {
-      icon: FaLaptopCode,
-      key: "webApps",
-    },
-    {
-      icon: FaMobileAlt,
-      key: "mobileApps",
-    },
-    {
-      icon: FaCloud,
-      key: "cloudSolutions",
-    },
-    {
-      icon: FaCogs,
-      key: "automation",
-    },
-    {
-      icon: FaDatabase,
-      key: "apiIntegrations",
-    },
-    {
-      icon: FaChartLine,
-      key: "dashboards",
-    },
-  ];
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 50,
-      scale: 0.9,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const iconVariants = {
-    hidden: {
-      scale: 0,
-      rotate: -180,
-    },
-    visible: {
-      scale: 1,
-      rotate: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-        delay: 0.2,
-      },
-    },
-  };
-
   return (
-    <div className="mt-16 bg-gradient-to-br from-gray-900 via-gray-700 to-orange-600 rounded-2xl p-4 md:p-8 shadow-lg border border-gray-100">
-      <motion.h2
-        className="text-3xl font-extrabold text-center mb-8 bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-        initial={{ opacity: 0, y: -30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
+    <div>
+      <h2 className="mb-10 md:mb-14 text-center text-2xl md:text-5xl font-extrabold tracking-tight text-white">
         {intl.formatMessage({ id: "software.types.title" })}
-      </motion.h2>
-
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        {types.map((type, index) => {
-          const Icon = type.icon;
-          return (
-            <motion.div
-              key={index}
-              className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl shadow-lg text-center"
-              variants={cardVariants}
-              whileHover={{
-                scale: 1.05,
-                y: -10,
-                boxShadow: "0 20px 40px rgba(249, 115, 22, 0.2)",
-              }}
-              transition={{ duration: 0.3 }}
-            >
-              <motion.div
-                className="w-14 h-14 bg-gradient-to-r from-orange-600 to-orange-400 rounded-xl flex items-center justify-center mx-auto mb-4"
-                variants={iconVariants}
-                whileHover={{
-                  scale: 1.2,
-                  rotate: 360,
-                  transition: { duration: 0.6 },
-                }}
-              >
-                <Icon className="text-2xl text-white" />
-              </motion.div>
-              <h3 className="text-xl font-bold mb-3 bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-                {intl.formatMessage({ id: `software.types.${type.key}.title` })}
-              </h3>
-              <p className=" mb-3">{intl.formatMessage({ id: `software.types.${type.key}.description` })}</p>
-              <div className="bg-gray-200/50 rounded-lg p-3 mt-4">
-                <p className="text-sm ">
-                  <strong>Primeri:</strong> {intl.formatMessage({ id: `software.types.${type.key}.examples` })}
-                </p>
+      </h2>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        {TYPES.map(({ icon: Icon, key }, i) => (
+          <motion.div
+            key={key}
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, delay: (i % 3) * 0.1, ease: "easeOut" }}
+            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-orange-500/0 blur-2xl transition-colors duration-300 group-hover:bg-orange-500/25"
+            />
+            <div className="relative">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-xl text-white shadow-lg shadow-orange-600/25">
+                <Icon />
               </div>
-            </motion.div>
-          );
-        })}
-      </motion.div>
+              <h3 className="mb-2 text-lg font-bold text-white">
+                {intl.formatMessage({ id: `software.types.${key}.title` })}
+              </h3>
+              <p className="mb-3 text-sm leading-relaxed text-gray-400">
+                {intl.formatMessage({ id: `software.types.${key}.description` })}
+              </p>
+              <p className="text-xs leading-relaxed text-orange-300/80">
+                {intl.formatMessage({ id: `software.types.${key}.examples` })}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 }
