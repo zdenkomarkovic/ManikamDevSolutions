@@ -33,7 +33,7 @@ const Usluge = ({ usluge, title }: { usluge: UslugeData[]; title: string }) => {
         <div className="relative z-20">
           <Image
             src={pravac}
-            alt="usluge"
+            alt=""
             width={300}
             height={200}
             priority

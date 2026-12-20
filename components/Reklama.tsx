@@ -38,7 +38,7 @@ const Reklama = () => {
       <div className="absolute top-0 z-0 w-full h-screen">
         <Image
           src="/images/laptop.jpg"
-          alt="Background image"
+          alt=""
           fill
           className="object-cover"
           priority

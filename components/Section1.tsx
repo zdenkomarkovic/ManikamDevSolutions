@@ -226,7 +226,7 @@ const Card = ({
         <div className="relative w-full md:w-[50%] h-full">
           <Image
             src={text.img}
-            alt=""
+            alt={text.title}
             fill
             className="rounded-3xl object-cover"
             sizes="(max-width: 768px) 100vw, 45vw"
