@@ -68,30 +68,6 @@
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
-    "technologies": {
-      "title": "Tehnologije Koje Koristimo",
-      "subtitle": "Radimo sa najnovijim i najboljim tehnologijama za brz, siguran i skalabilan softver",
-      "react": {
-        "name": "React.js",
-        "description": "Moderna JavaScript biblioteka za kreiranje interaktivnih korisničkih interfejsa",
-        "category": "Frontend"
-      },
-      "nextjs": {
-        "name": "Next.js",
-        "description": "Full-stack React framework sa serverskim renderingom i optimizacijom",
-        "category": "Frontend"
-      },
-      "reactNative": {
-        "name": "React Native",
-        "description": "Cross-platform framework za iOS i Android mobilne aplikacije",
-        "category": "Mobile"
-      },
-      "nodejs": {
-        "name": "Node.js & Express",
-        "description": "Backend runtime i framework za scalable REST API servise",
-        "category": "Backend"
-      }
-    },
     "features": {
       "title": "Na čemu gradimo svaki softver",
       "security": {

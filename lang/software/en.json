@@ -68,30 +68,6 @@
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
-    "technologies": {
-      "title": "Technologies We Use",
-      "subtitle": "We work with the newest and best technologies for fast, secure, and scalable software",
-      "react": {
-        "name": "React.js",
-        "description": "A modern JavaScript library for building interactive user interfaces",
-        "category": "Frontend"
-      },
-      "nextjs": {
-        "name": "Next.js",
-        "description": "A full-stack React framework with server-side rendering and optimization",
-        "category": "Frontend"
-      },
-      "reactNative": {
-        "name": "React Native",
-        "description": "A cross-platform framework for iOS and Android mobile apps",
-        "category": "Mobile"
-      },
-      "nodejs": {
-        "name": "Node.js & Express",
-        "description": "A backend runtime and framework for scalable REST API services",
-        "category": "Backend"
-      }
-    },
     "features": {
       "title": "What every project is built on",
       "security": {

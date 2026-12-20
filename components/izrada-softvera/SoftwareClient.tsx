@@ -8,7 +8,6 @@ import SoftwareHero from "./SoftwareHero";
 import SoftwareIntro from "./SoftwareIntro";
 import SoftwareTypes from "./SoftwareTypes";
 import SoftwareCTA from "./SoftwareCTA";
-import SoftwareTechnologies from "./SoftwareTechnologies";
 import SoftwareFeatures from "./SoftwareFeatures";
 import SoftwareProcess from "./SoftwareProcess";
 import SoftwareIndustries from "./SoftwareIndustries";
@@ -58,9 +57,6 @@ export default function SoftwareClient({ locale, messages }: Props) {
             </Reveal>
             <Reveal>
               <SoftwareCTA />
-            </Reveal>
-            <Reveal>
-              <SoftwareTechnologies />
             </Reveal>
             <Reveal>
               <SoftwareFeatures />
