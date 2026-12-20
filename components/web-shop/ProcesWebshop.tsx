@@ -346,7 +346,7 @@ const ProcesWebshop = () => {
             return (
               <motion.li
                 key={n}
-                className="flex min-h-[42vh] md:min-h-[55vh] items-center"
+                className="flex min-h-[24vh] md:min-h-[30vh] items-center"
                 onViewportEnter={() => setActive(n - 1)}
                 viewport={{ margin: "-45% 0px -45% 0px" }}
               >
