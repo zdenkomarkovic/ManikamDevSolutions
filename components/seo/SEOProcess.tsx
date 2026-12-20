@@ -32,9 +32,9 @@ export default function SEOProcess() {
 
       <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
         {/* Google rezultati: vaš sajt se penje sa 6. na 1. mesto */}
-        <div className="sticky top-20 z-10 lg:top-28 lg:order-2" aria-hidden="true">
+        <div className="sticky top-16 z-10 lg:top-28 lg:order-2" aria-hidden="true">
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0e1117] shadow-2xl shadow-orange-600/10">
-            <div className="flex items-center gap-3 border-b border-white/10 p-3 md:p-4">
+            <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 md:gap-3 md:p-4">
               <span className="text-lg font-bold tracking-tight">
                 <span className="text-blue-400">G</span>
                 <span className="text-red-400">o</span>
@@ -48,20 +48,20 @@ export default function SEOProcess() {
                 <span className="truncate">{m("serp.query")}</span>
               </div>
             </div>
-            <div className="space-y-1.5 p-3 md:space-y-2 md:p-4">
+            <div className="space-y-1 p-2 md:space-y-2 md:p-4">
               {rows.map((row, i) => (
                 <motion.div
                   key={row.id}
                   layout
                   transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                  className={`flex items-center gap-3 rounded-xl border p-2.5 md:p-3 ${
+                  className={`flex items-center gap-2.5 rounded-lg border px-2 py-1 md:gap-3 md:rounded-xl md:p-3 ${
                     row.you
                       ? "border-orange-500/60 bg-gradient-to-r from-orange-500/20 to-orange-500/5 shadow-lg shadow-orange-600/20"
                       : "border-white/5 bg-white/[0.03]"
                   }`}
                 >
                   <span
-                    className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold md:h-8 md:w-8 md:text-sm ${
+                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-bold md:h-8 md:w-8 md:text-sm ${
                       row.you ? "bg-orange-500 text-white" : "bg-white/10 text-gray-400"
                     }`}
                   >
@@ -76,7 +76,7 @@ export default function SEOProcess() {
                     ) : (
                       <div className="truncate font-mono text-xs text-gray-500 md:text-sm">{row.id}</div>
                     )}
-                    <div className="mt-1.5 space-y-1">
+                    <div className="mt-1.5 hidden space-y-1 md:block">
                       <div className={`h-1.5 rounded-full ${row.you ? "w-4/5 bg-orange-300/50" : "w-3/5 bg-white/10"}`} />
                       <div className={`h-1.5 rounded-full ${row.you ? "w-2/3 bg-orange-300/30" : "w-2/5 bg-white/5"}`} />
                     </div>
@@ -84,14 +84,14 @@ export default function SEOProcess() {
                 </motion.div>
               ))}
             </div>
-            <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 text-xs md:text-sm">
+            <div className="flex items-center justify-between border-t border-white/10 px-4 py-1.5 text-xs md:py-3 md:text-sm">
               <span className="text-gray-500">{m("serp.position")}</span>
               <motion.span
                 key={yourIndex}
                 initial={{ scale: 1.5, color: "#fb923c" }}
                 animate={{ scale: 1, color: "#ffffff" }}
                 transition={{ duration: 0.5 }}
-                className="font-mono text-lg font-bold md:text-xl"
+                className="font-mono text-base font-bold md:text-xl"
               >
                 #{yourIndex + 1}
               </motion.span>
