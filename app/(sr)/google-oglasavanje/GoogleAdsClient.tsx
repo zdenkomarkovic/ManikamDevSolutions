@@ -10,7 +10,6 @@ import GoogleAdsPackages from "@/components/google-ads/GoogleAdsPackages";
 import GoogleAdsProcess from "@/components/google-ads/GoogleAdsProcess";
 import GoogleAdsWhy from "@/components/google-ads/GoogleAdsWhy";
 import GoogleAdsFAQ from "@/components/google-ads/GoogleAdsFAQ";
-import GoogleAdsFeatures from "@/components/google-ads/GoogleAdsFeatures";
 import GoogleAdsCTA from "@/components/google-ads/GoogleAdsCTA";
 import { MessagesProvider } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
@@ -69,9 +68,6 @@ export default function GoogleAdsClient({ locale, messages }: Props) {
             </Reveal>
             <Reveal>
               <GoogleAdsWhy />
-            </Reveal>
-            <Reveal>
-              <GoogleAdsFeatures />
             </Reveal>
             <GoogleAdsProcess />
             <Reveal>

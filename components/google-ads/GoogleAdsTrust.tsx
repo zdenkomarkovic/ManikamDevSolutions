@@ -28,13 +28,6 @@ export default function GoogleAdsTrust() {
             {intl.formatMessage({ id: "googleAds.trust.title" })}
           </h2>
           <p className="text-gray-200">{intl.formatMessage({ id: "googleAds.trust.subtitle" })}</p>
-          <p
-            className="text-sm md:text-base text-gray-400 [&_strong]:font-semibold [&_strong]:text-gray-300"
-            dangerouslySetInnerHTML={{
-              __html: intl.formatMessage({ id: "googleAds.trust.subtitle2" }),
-            }}
-          />
-          <p className="text-sm text-gray-500">{intl.formatMessage({ id: "googleAds.trust.note" })}</p>
         </div>
       </div>
     </div>

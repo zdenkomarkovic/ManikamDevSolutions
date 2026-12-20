@@ -14,9 +14,7 @@
     },
     "trust": {
       "title": "Official Google Partner",
-      "subtitle": "Manikam Web Solutions is an official Google Partner for Google Ads advertising.",
-      "subtitle2": "<strong>Google Partner status is awarded to agencies that meet Google's criteria for expertise, experience, and successful management of Google Ads campaigns.</strong>",
-      "note": "Click on the Google Partner badge to verify our status and visit our profile on Google."
+      "subtitle": "Manikam Web Solutions is an official Google Partner for Google Ads. Click the badge to verify our status on Google."
     },
     "intro": {
       "title": "A Google Ads agency for businesses that want leads and sales",
@@ -52,21 +50,13 @@
         "title": "Remarketing Campaigns",
         "description": "Re-engage visitors who didn't complete a purchase. Personalized messages for different segments with a higher conversion rate."
       },
-      "app": {
-        "title": "App Campaigns",
-        "description": "Promote mobile apps through Google Play Store and the App Store. Optimized campaigns for downloads and user activity."
-      },
-      "smart": {
-        "title": "Smart Campaigns",
-        "description": "Automated campaigns that Google optimizes for you. Ideal for beginners or less complex goals with minimal management."
-      },
       "performanceMax": {
         "title": "Performance Max",
         "description": "A campaign that uses Google's automation to advertise across all Google channels (Search, YouTube, Display, Gmail, Maps) from a single campaign."
       },
-      "local": {
-        "title": "Local Advertising",
-        "description": "Target users near you. Ideal for local businesses, restaurants, service providers, and physical stores."
+      "other": {
+        "title": "Other campaign types",
+        "description": "Smart campaigns for beginners, App campaigns for mobile apps and local advertising for businesses targeting nearby customers."
       }
     },
     "cta": {
@@ -81,7 +71,7 @@
       "email": "manikamwebsolutions@gmail.com"
     },
     "why": {
-      "title": "Why Is Google Advertising Important for Your Business?",
+      "title": "Why Google Ads, and why us",
       "visibility": {
         "title": "Instant Visibility",
         "description": "While SEO delivers results over a longer period, Google advertising makes you visible immediately, from day one of the campaign."
@@ -93,10 +83,7 @@
       "tracking": {
         "title": "Detailed Tracking",
         "description": "Track clicks, calls, leads and sales. Every cost and every conversion is measurable and transparent, so you always know what delivers results."
-      },
-      "momentTitle": "The Key Moment",
-      "momentDescription": "When someone searches Google for a product or service you offer, you can be the first company they see. That's the moment a potential customer is most ready to buy - actively searching for a solution to their problem.",
-      "momentHighlight": "Google Ads lets you show up at that key moment"
+      }
     },
     "features": {
       "title": "Why do clients choose our Google Ads services?",
@@ -192,10 +179,8 @@
         "feature1": "Google Search campaigns tailored to your business",
         "feature2": "Complete campaign setup and configuration",
         "feature3": "Keyword research and market analysis",
-        "feature4": "Ad copywriting",
-        "feature5": "Monthly campaign performance report",
-        "feature6": "Regular budget and campaign optimization",
-        "feature7": "Consultations twice a month"
+        "feature4": "Monthly campaign performance report",
+        "feature5": "Regular budget and campaign optimization"
       },
       "professional": {
         "name": "Professional Package",
@@ -206,8 +191,7 @@
         "feature2": "Keyword research and competitor analysis",
         "feature3": "Advanced audience targeting and segmentation",
         "feature4": "Weekly strategic consultations and recommendations",
-        "feature5": "Competitor monitoring",
-        "feature6": "Monthly campaign performance report"
+        "feature5": "Monthly campaign performance report"
       },
       "premium": {
         "name": "Premium Package",
@@ -215,10 +199,9 @@
         "campaigns": "Unlimited campaigns",
         "cta": "Book a consultation",
         "feature1": "Complete multi-channel strategy (Search, Display, YouTube, Shopping)",
-        "feature2": "Consultations as needed",
-        "feature3": "Landing page optimization",
-        "feature4": "Regular campaign monitoring and fast optimizations",
-        "feature5": "A/B testing of ads and creatives for better performance"
+        "feature2": "Landing page optimization",
+        "feature3": "Regular campaign monitoring and fast optimizations",
+        "feature4": "A/B testing of ads and creatives for better performance"
       }
     }
   }

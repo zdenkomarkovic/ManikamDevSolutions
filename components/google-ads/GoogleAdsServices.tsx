@@ -9,10 +9,8 @@ import {
   FaYoutube,
   FaShoppingCart,
   FaRedo,
-  FaMobileAlt,
-  FaMagic,
   FaBolt,
-  FaMapMarkerAlt,
+  FaLayerGroup,
 } from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
 
@@ -22,10 +20,8 @@ const SERVICES: { id: string; Icon: IconType }[] = [
   { id: "youtube", Icon: FaYoutube },
   { id: "shopping", Icon: FaShoppingCart },
   { id: "remarketing", Icon: FaRedo },
-  { id: "app", Icon: FaMobileAlt },
-  { id: "smart", Icon: FaMagic },
   { id: "performanceMax", Icon: FaBolt },
-  { id: "local", Icon: FaMapMarkerAlt },
+  { id: "other", Icon: FaLayerGroup },
 ];
 
 const GoogleAdsServices = () => {
