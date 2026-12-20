@@ -114,20 +114,7 @@
         "description": "We provide technical support, fixes, updates and new features as your business grows."
       },
       "agile": {
-        "title": "Agile approach",
-        "subtitle": "We work in short cycles (sprints), so <strong>you get to review working versions of the software during development</strong>, not only at the end of the project.",
-        "sprintPlanning": {
-          "title": "Sprint Planning",
-          "description": "Together we define the priorities and features for the next sprint."
-        },
-        "dailyStandups": {
-          "title": "Daily Standups",
-          "description": "Regular communication and progress updates on the project."
-        },
-        "sprintReview": {
-          "title": "Sprint Review",
-          "description": "We showcase the finished work, gather feedback, and adjust the plan."
-        }
+        "subtitle": "We work in short cycles (sprints), so <strong>you get to review working versions of the software during development</strong>, not only at the end of the project."
       }
     },
     "industries": {

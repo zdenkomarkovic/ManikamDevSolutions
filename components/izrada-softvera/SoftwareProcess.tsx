@@ -44,7 +44,6 @@ export default function SoftwareProcess() {
   const listRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 60%", "end 60%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
-  const agile = ["sprintPlanning", "dailyStandups", "sprintReview"];
 
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-12">
@@ -70,27 +69,10 @@ export default function SoftwareProcess() {
         ))}
       </ol>
 
-      <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-orange-500/30 bg-gradient-to-br from-[#1a1410] to-[#12151c] p-6 md:p-8">
-        <h3 className="mb-2 text-xl md:text-2xl font-bold text-white">
-          {intl.formatMessage({ id: "software.process.agile.title" })}
-        </h3>
-        <p
-          className="mb-5 text-gray-300 [&_strong]:font-semibold [&_strong]:text-white"
-          dangerouslySetInnerHTML={{ __html: intl.formatMessage({ id: "software.process.agile.subtitle" }) }}
-        />
-        <div className="grid gap-3 md:grid-cols-3">
-          {agile.map((a) => (
-            <div key={a} className="rounded-xl border border-white/10 bg-white/[0.04] p-4">
-              <div className="mb-1 font-semibold text-orange-300">
-                {intl.formatMessage({ id: `software.process.agile.${a}.title` })}
-              </div>
-              <p className="text-sm text-gray-400">
-                {intl.formatMessage({ id: `software.process.agile.${a}.description` })}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
+      <p
+        className="mx-auto mt-10 max-w-3xl rounded-2xl border border-orange-500/30 bg-gradient-to-br from-[#1a1410] to-[#12151c] p-5 md:p-6 text-center text-gray-300 [&_strong]:font-semibold [&_strong]:text-white"
+        dangerouslySetInnerHTML={{ __html: intl.formatMessage({ id: "software.process.agile.subtitle" }) }}
+      />
     </div>
   );
 }

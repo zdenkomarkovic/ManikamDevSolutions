@@ -114,20 +114,7 @@
         "description": "Pružamo tehničku podršku, ispravke, ažuriranja i razvoj novih funkcija kako biznis raste."
       },
       "agile": {
-        "title": "Agile pristup",
-        "subtitle": "Radimo u kratkim ciklusima (sprintovima), pa <strong>radne verzije softvera dobijate na pregled u toku razvoja</strong>, a ne tek na kraju projekta.",
-        "sprintPlanning": {
-          "title": "Sprint Planning",
-          "description": "Zajedno definišemo prioritete i funkcionalnosti za naredni sprint."
-        },
-        "dailyStandups": {
-          "title": "Daily Standups",
-          "description": "Redovna komunikacija i ažuriranje o napretku projekta."
-        },
-        "sprintReview": {
-          "title": "Sprint Review",
-          "description": "Prikazujemo gotov rad, prikupljamo feedback i prilagođavamo plan."
-        }
+        "subtitle": "Radimo u kratkim ciklusima (sprintovima), pa <strong>radne verzije softvera dobijate na pregled u toku razvoja</strong>, a ne tek na kraju projekta."
       }
     },
     "industries": {
