@@ -25,7 +25,6 @@ const SERVICES: Record<"sr" | "en", FooterLink[]> = {
     { title: "Google oglašavanje", route: "/google-oglasavanje" },
     { title: "Društvene mreže", route: "/drustvene-mreze" },
     { title: "Redizajn i migracija", route: "/redizajn-migracija" },
-    { title: "Marketing paket", route: "/marketing-paket" },
   ],
   en: [
     { title: "Website development", route: "/en/website-development" },
@@ -35,7 +34,6 @@ const SERVICES: Record<"sr" | "en", FooterLink[]> = {
     { title: "Google Ads", route: "/en/google-ads" },
     { title: "Social media", route: "/en/social-media" },
     { title: "Website redesign", route: "/en/website-redesign" },
-    { title: "Marketing package", route: "/en/marketing-package" },
   ],
 };
 
@@ -88,8 +86,9 @@ export default function Footer({
     { href: "mailto:manikamwebsolutions@gmail.com", icon: <TfiEmail />, iconClass: "text-orange-400", label: "manikamwebsolutions@gmail.com" },
   ];
 
-  const headingClass = "mb-5 text-sm font-bold uppercase tracking-wider text-orange-500";
-  const linkClass = "text-gray-400 transition-colors hover:text-orange-400";
+  const headingClass = "mb-5 flex items-center justify-center gap-3 text-sm font-bold uppercase tracking-wider text-white md:justify-start before:h-1 before:w-6 before:rounded-full before:bg-gradient-to-r before:from-orange-600 before:to-orange-400 before:content-['']";
+  const linkClass = "inline-block text-gray-400 transition hover:translate-x-1 hover:text-orange-400";
+  const pillClass = "flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-gray-300 transition hover:-translate-y-0.5 hover:border-orange-400/60 hover:text-white";
 
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0d12]">
@@ -100,10 +99,10 @@ export default function Footer({
       />
 
       <div className="container relative mx-auto px-4 py-12 text-white sm:px-6 md:px-16 md:py-16">
-        <div className="grid grid-cols-1 gap-10 text-center sm:grid-cols-2 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center backdrop-blur sm:grid-cols-2 md:p-10 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
           {/* Brend */}
           <div className="flex flex-col items-center md:items-start sm:col-span-2 lg:col-span-1">
-            <h3 className="text-xl font-bold">
+            <h3 className="text-2xl font-extrabold tracking-tight">
               Manikam{" "}
               <span className="bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">Web</span>{" "}
               Solutions
@@ -114,7 +113,7 @@ export default function Footer({
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Google Partner"
-              className="mt-6 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 transition-colors hover:bg-white/10"
+              className="mt-6 inline-flex items-center gap-3 rounded-2xl border border-white/10 bg-white p-2 pr-4 transition hover:-translate-y-0.5 hover:border-orange-400/60"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -123,7 +122,7 @@ export default function Footer({
                 width={56}
                 height={56}
               />
-              <span className="text-left text-sm font-medium text-gray-300">{footerGooglePartner}</span>
+              <span className="text-left text-sm font-semibold text-gray-800">{footerGooglePartner}</span>
             </a>
           </div>
 
@@ -165,23 +164,23 @@ export default function Footer({
             <h4 className={headingClass}>{footerContactLabel}</h4>
             <ul className="space-y-3">
               {contactRows.map((row, i) => (
-                <li key={i} className="flex justify-center md:justify-start">
+                <li key={i}>
                   <a
                     href={row.href}
                     target={row.external ? "_blank" : undefined}
                     rel={row.external ? "noopener noreferrer" : undefined}
                     onClick={() => window.gtag_report_conversion?.(row.href)}
-                    className={`flex items-center gap-3 ${linkClass}`}
+                    className={pillClass}
                   >
-                    <span className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/5 ${row.iconClass}`}>
+                    <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] ${row.iconClass}`}>
                       {row.icon}
                     </span>
                     {row.label}
                   </a>
                 </li>
               ))}
-              <li className="flex items-center justify-center gap-3 text-gray-400 md:justify-start">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-orange-400">
+              <li className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-gray-300">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-orange-400">
                   <FaMapMarkerAlt />
                 </span>
                 {en ? "Niš, Serbia" : "Niš, Srbija"}
@@ -193,7 +192,7 @@ export default function Footer({
                 href="https://www.facebook.com/profile.php?id=61574784286298"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-gray-400 transition-colors hover:bg-orange-500 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition hover:-translate-y-0.5 hover:border-orange-400 hover:bg-orange-500 hover:text-white"
                 aria-label={en ? "Manikam Web Solutions on Facebook" : "Manikam Web Solutions na Facebooku"}
               >
                 <Facebook size={18} />
@@ -202,7 +201,7 @@ export default function Footer({
                 href={instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/5 text-gray-400 transition-colors hover:bg-orange-500 hover:text-white"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-gray-300 transition hover:-translate-y-0.5 hover:border-orange-400 hover:bg-orange-500 hover:text-white"
                 aria-label={en ? "Manikam Web Solutions on Instagram" : "Manikam Web Solutions na Instagramu"}
               >
                 <Instagram size={18} />
@@ -211,7 +210,7 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-center gap-3 border-t border-white/10 pt-6 text-sm text-gray-500 md:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 text-sm text-gray-500 md:flex-row">
           <p>
             &copy; {new Date().getFullYear()} Manikam Web Solutions. {footerRights}
           </p>
