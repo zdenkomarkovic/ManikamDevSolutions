@@ -5,19 +5,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/marketingPaket/sr.json`);
   const title = messages.marketingPaket.page.title;
   const description = messages.marketingPaket.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/marketing-paket",
+      canonical: "https://www.manikamwebsolutions.com/marketing-paket",
       languages: {
-        sr: "https://manikamwebsolutions.com/marketing-paket",
-        en: "https://manikamwebsolutions.com/en/marketing-package",
+        sr: "https://www.manikamwebsolutions.com/marketing-paket",
+        en: "https://www.manikamwebsolutions.com/en/marketing-package",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/marketing-paket",
+      url: "https://www.manikamwebsolutions.com/marketing-paket",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -33,9 +33,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/marketing-paket",
+  url: "https://www.manikamwebsolutions.com/marketing-paket",
   areaServed: ["RS", "US"],
 };
 

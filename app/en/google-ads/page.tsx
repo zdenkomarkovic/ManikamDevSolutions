@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import GoogleAdsClient from "@/app/google-oglasavanje/GoogleAdsClient";
+import GoogleAdsClient from "@/app/(sr)/google-oglasavanje/GoogleAdsClient";
 
 export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/googleAds/en.json`);
   const title = messages.googleAds.page.title;
   const description = messages.googleAds.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/en/google-ads",
+      canonical: "https://www.manikamwebsolutions.com/en/google-ads",
       languages: {
-        sr: "https://manikamwebsolutions.com/google-oglasavanje",
-        en: "https://manikamwebsolutions.com/en/google-ads",
+        sr: "https://www.manikamwebsolutions.com/google-oglasavanje",
+        en: "https://www.manikamwebsolutions.com/en/google-ads",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/en/google-ads",
+      url: "https://www.manikamwebsolutions.com/en/google-ads",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -33,9 +33,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/en/google-ads",
+  url: "https://www.manikamwebsolutions.com/en/google-ads",
   areaServed: ["RS", "US"],
 };
 

@@ -91,6 +91,11 @@ export default function ContactForm() {
     });
 
     if (response?.messageId) {
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(
+        "event",
+        "generate_lead",
+        { method: "contact_form", language: locale }
+      );
       router.push(thankYouHref(locale));
     } else {
       toast.error(intl.formatMessage({ id: "contact.toast.error" }));

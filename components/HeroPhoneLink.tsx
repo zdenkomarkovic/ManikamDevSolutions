@@ -12,7 +12,14 @@ export default function HeroPhoneLink({
   return (
     <a
       href={`tel:${phone}`}
-      onClick={() => window.gtag_report_conversion?.(`tel:${phone}`)}
+      onClick={() => {
+        (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.(
+          "event",
+          "click_phone",
+          { link_url: `tel:${phone}` }
+        );
+        window.gtag_report_conversion?.(`tel:${phone}`);
+      }}
       className="mx-auto inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-4 md:px-8 py-2 md:py-4 rounded-xl text-sm md:text-[36px] font-semibold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
     >
       <svg className="w-6 h-6 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 20 20">

@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: messages.thankYou.page.title,
     robots: "noindex, nofollow",
     alternates: {
-      canonical: "https://manikamwebsolutions.com/en/thank-you",
+      canonical: "https://www.manikamwebsolutions.com/en/thank-you",
     },
   };
 }

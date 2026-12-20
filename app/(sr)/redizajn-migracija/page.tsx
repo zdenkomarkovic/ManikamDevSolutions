@@ -6,19 +6,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/redesignMigration/sr.json`);
   const title = messages.redesignMigration.page.title;
   const description = messages.redesignMigration.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/redizajn-migracija",
+      canonical: "https://www.manikamwebsolutions.com/redizajn-migracija",
       languages: {
-        sr: "https://manikamwebsolutions.com/redizajn-migracija",
-        en: "https://manikamwebsolutions.com/en/website-redesign",
+        sr: "https://www.manikamwebsolutions.com/redizajn-migracija",
+        en: "https://www.manikamwebsolutions.com/en/website-redesign",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/redizajn-migracija",
+      url: "https://www.manikamwebsolutions.com/redizajn-migracija",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -34,9 +34,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/redizajn-migracija",
+  url: "https://www.manikamwebsolutions.com/redizajn-migracija",
   areaServed: ["RS", "US"],
 };
 

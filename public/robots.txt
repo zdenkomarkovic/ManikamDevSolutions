@@ -1,6 +1,4 @@
-# Allow all crawlers
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://manikamwebsolutions.com/sitemap.xml
+Sitemap: https://www.manikamwebsolutions.com/sitemap.xml

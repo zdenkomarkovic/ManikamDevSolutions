@@ -5,19 +5,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/contact/sr.json`);
   const title = messages.contact.page.title;
   const description = messages.contact.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/contact",
+      canonical: "https://www.manikamwebsolutions.com/contact",
       languages: {
-        sr: "https://manikamwebsolutions.com/contact",
-        en: "https://manikamwebsolutions.com/en/contact",
+        sr: "https://www.manikamwebsolutions.com/contact",
+        en: "https://www.manikamwebsolutions.com/en/contact",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/contact",
+      url: "https://www.manikamwebsolutions.com/contact",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],

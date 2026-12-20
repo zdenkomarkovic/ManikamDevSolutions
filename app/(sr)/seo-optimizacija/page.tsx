@@ -5,19 +5,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/seoOptimization/sr.json`);
   const title = messages.seoOptimization.page.title;
   const description = messages.seoOptimization.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/seo-optimizacija",
+      canonical: "https://www.manikamwebsolutions.com/seo-optimizacija",
       languages: {
-        sr: "https://manikamwebsolutions.com/seo-optimizacija",
-        en: "https://manikamwebsolutions.com/en/seo-optimization",
+        sr: "https://www.manikamwebsolutions.com/seo-optimizacija",
+        en: "https://www.manikamwebsolutions.com/en/seo-optimization",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/seo-optimizacija",
+      url: "https://www.manikamwebsolutions.com/seo-optimizacija",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -33,9 +33,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/seo-optimizacija",
+  url: "https://www.manikamwebsolutions.com/seo-optimizacija",
   areaServed: ["RS", "US"],
 };
 

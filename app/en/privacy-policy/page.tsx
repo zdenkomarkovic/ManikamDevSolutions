@@ -9,10 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/en/privacy-policy",
+      canonical: "https://www.manikamwebsolutions.com/en/privacy-policy",
       languages: {
-        sr: "https://manikamwebsolutions.com/politika-privatnosti",
-        en: "https://manikamwebsolutions.com/en/privacy-policy",
+        sr: "https://www.manikamwebsolutions.com/politika-privatnosti",
+        en: "https://www.manikamwebsolutions.com/en/privacy-policy",
       },
     },
   };

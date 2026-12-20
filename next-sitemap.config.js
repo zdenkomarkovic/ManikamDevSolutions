@@ -1,6 +1,8 @@
 module.exports = {
-  siteUrl: "https://manikamwebsolutions.com",
+  siteUrl: "https://www.manikamwebsolutions.com",
   generateRobotsTxt: false,
   sitemapSize: 5000,
-  exclude: ['/sr', '/sr/*'],
+  changefreq: undefined,
+  priority: undefined,
+  exclude: ["/sr", "/sr/*", "/hvala", "/en/thank-you", "/api/*"],
 };

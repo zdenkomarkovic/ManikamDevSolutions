@@ -6,19 +6,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/social-media/en.json`);
   const title = messages.socialMedia.page.title;
   const description = messages.socialMedia.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/en/social-media",
+      canonical: "https://www.manikamwebsolutions.com/en/social-media",
       languages: {
-        sr: "https://manikamwebsolutions.com/drustvene-mreze",
-        en: "https://manikamwebsolutions.com/en/social-media",
+        sr: "https://www.manikamwebsolutions.com/drustvene-mreze",
+        en: "https://www.manikamwebsolutions.com/en/social-media",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/en/social-media",
+      url: "https://www.manikamwebsolutions.com/en/social-media",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -34,9 +34,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/en/social-media",
+  url: "https://www.manikamwebsolutions.com/en/social-media",
   areaServed: ["RS", "US"],
 };
 

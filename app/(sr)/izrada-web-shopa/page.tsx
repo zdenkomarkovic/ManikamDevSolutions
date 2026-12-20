@@ -6,19 +6,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/webshopDevelopment/sr.json`);
   const title = messages.webshopDevelopment.page.title;
   const description = messages.webshopDevelopment.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/izrada-web-shopa",
+      canonical: "https://www.manikamwebsolutions.com/izrada-web-shopa",
       languages: {
-        sr: "https://manikamwebsolutions.com/izrada-web-shopa",
-        en: "https://manikamwebsolutions.com/en/webshop-development",
+        sr: "https://www.manikamwebsolutions.com/izrada-web-shopa",
+        en: "https://www.manikamwebsolutions.com/en/webshop-development",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/izrada-web-shopa",
+      url: "https://www.manikamwebsolutions.com/izrada-web-shopa",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -34,9 +34,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/izrada-web-shopa",
+  url: "https://www.manikamwebsolutions.com/izrada-web-shopa",
   areaServed: ["RS", "US"],
 };
 

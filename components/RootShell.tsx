@@ -1,10 +1,11 @@
 import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getIntl } from "@/lib/intl";
 
 import { Metadata } from "next/types";
+import type { Locale } from "@/i18n-config";
 import GoogleAdsPhoneConversion from "@/components/GoogleAdsPhoneConversion";
 import Script from "next/script";
 
@@ -18,7 +19,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
+export const rootMetadata: Metadata = {
   title: "Manikam Web Solutions",
   description: "Agencija za izradu softvera i sajtova | Izrada sajtova, web shopova, SEO optimizacija, Google oglašavanje i društvene mreže.",
   icons: {
@@ -50,7 +51,7 @@ export const metadata: Metadata = {
     description: "Agencija za izradu softvera i sajtova | Izrada sajtova, web shopova, SEO optimizacija, Google oglašavanje i društvene mreže.",
     images: [
       {
-        url: "https://manikamwebsolutions.com/api/og?title=Manikam%20Web%20Solutions",
+        url: "https://www.manikamwebsolutions.com/api/og?title=Manikam%20Web%20Solutions",
         width: 1200,
         height: 630,
         alt: "Manikam Web Solutions",
@@ -61,24 +62,25 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Manikam Web Solutions",
     description: "Agencija za izradu softvera i sajtova | Izrada sajtova, web shopova, SEO optimizacija, Google oglašavanje i društvene mreže.",
-    images: ["https://manikamwebsolutions.com/api/og?title=Manikam%20Web%20Solutions"],
+    images: ["https://www.manikamwebsolutions.com/api/og?title=Manikam%20Web%20Solutions"],
   },
   // Ne postavljamo canonical ovde - svaka stranica ima svoj
   // (i18n napomena: ovaj export je samo fallback - svaka /en/* i sr ruta
   // ima svoj generateMetadata koji ga u potpunosti prepisuje na tačan jezik)
 };
 
-export const viewport = {
+export const rootViewport = {
   width: "device-width",
   initialScale: 1,
 };
 
-export default async function RootLayout({
+export default async function RootShell({
   children,
+  locale,
 }: {
   children: React.ReactNode;
+  locale: Locale;
 }) {
-  const locale = "sr";
   const intl = await getIntl(locale);
   const message = intl.formatMessage({ id: "footer.message" });
   const rights = intl.formatMessage({ id: "footer.rights" });
@@ -106,8 +108,8 @@ export default async function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               name: "Manikam Web Solutions",
-              url: "https://manikamwebsolutions.com",
-              logo: "https://manikamwebsolutions.com/images/manikamlogo.png",
+              url: "https://www.manikamwebsolutions.com",
+              logo: "https://www.manikamwebsolutions.com/images/manikamlogo.png",
               description: "Agencija za izradu softvera i sajtova, web shopova, SEO optimizaciju, Google oglašavanje i upravljanje društvenim mrežama.",
               address: [
                 {

@@ -8,19 +8,19 @@ export async function generateMetadata(): Promise<Metadata> {
   const intl = await getIntl("en");
   const title = intl.formatMessage({ id: "page.home.head.title" });
   const description = intl.formatMessage({ id: "page.home.head.meta.description" });
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/en",
+      canonical: "https://www.manikamwebsolutions.com/en",
       languages: {
-        sr: "https://manikamwebsolutions.com/",
-        en: "https://manikamwebsolutions.com/en",
+        sr: "https://www.manikamwebsolutions.com/",
+        en: "https://www.manikamwebsolutions.com/en",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/en",
+      url: "https://www.manikamwebsolutions.com/en",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],

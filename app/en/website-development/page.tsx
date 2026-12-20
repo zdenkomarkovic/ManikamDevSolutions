@@ -1,24 +1,24 @@
 import React from "react";
 import type { Metadata } from "next";
-import IzradaSajtaClient from "@/app/izrada-sajta/IzradaSajtaClient";
+import IzradaSajtaClient from "@/app/(sr)/izrada-sajta/IzradaSajtaClient";
 
 export async function generateMetadata(): Promise<Metadata> {
   const messages = await import(`@/lang/websiteDevelopment/en.json`);
   const title = messages.websiteDevelopment.page.title;
   const description = messages.websiteDevelopment.page.description;
-  const ogImage = `https://manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
+  const ogImage = `https://www.manikamwebsolutions.com/api/og?title=${encodeURIComponent(title)}`;
   return {
     title,
     description,
     alternates: {
-      canonical: "https://manikamwebsolutions.com/en/website-development",
+      canonical: "https://www.manikamwebsolutions.com/en/website-development",
       languages: {
-        sr: "https://manikamwebsolutions.com/izrada-sajta",
-        en: "https://manikamwebsolutions.com/en/website-development",
+        sr: "https://www.manikamwebsolutions.com/izrada-sajta",
+        en: "https://www.manikamwebsolutions.com/en/website-development",
       },
     },
     openGraph: {
-      url: "https://manikamwebsolutions.com/en/website-development",
+      url: "https://www.manikamwebsolutions.com/en/website-development",
       title,
       description,
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
@@ -34,9 +34,9 @@ const jsonLd = {
   provider: {
     "@type": "Organization",
     name: "Manikam Web Solutions",
-    url: "https://manikamwebsolutions.com",
+    url: "https://www.manikamwebsolutions.com",
   },
-  url: "https://manikamwebsolutions.com/en/website-development",
+  url: "https://www.manikamwebsolutions.com/en/website-development",
   areaServed: ["RS", "US"],
 };
 
