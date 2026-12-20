@@ -35,6 +35,10 @@ const FAQWebshop = () => {
       questionId: "webshopDevelopment.faq.q7.question",
       answerId: "webshopDevelopment.faq.q7.answer",
     },
+    {
+      questionId: "webshopDevelopment.faq.q8.question",
+      answerId: "webshopDevelopment.faq.q8.answer",
+    },
   ];
 
   const containerVariants = {

@@ -6,16 +6,16 @@
     },
     "hero": {
       "title": "Webshop Development",
-      "subtitle": "Transform your business with a professional online store that works 24/7. We build e-commerce solutions that increase sales and automate your work.",
+      "subtitle": "Custom webshop development for businesses in Serbia and abroad: a modern online store with card payments, inventory management and courier integration. Fast, SEO-ready and built to sell 24/7.",
       "badge1": "E-commerce Experts",
       "badge2": "Integrated Payments",
       "badge3": "SEO Optimized"
     },
     "intro": {
-      "title": "Why is a webshop essential for your success?",
-      "p1": "In the digital age, an online store isn't a luxury - it's a necessity. Your competitors are already selling online 24 hours a day, 7 days a week. A webshop lets you reach customers worldwide, increase revenue, and automate the sales process.",
-      "p2": "Our webshops aren't just digital storefronts - they're powerful business tools that transform the way you run your business. With advanced inventory management features, automated order processing, and detailed analytics, your webshop becomes the heart of your digital business.",
-      "p3": "We use the latest technologies like React.js and Next.js, which guarantee speed, security, and a great position on Google search. Unlike WordPress or other template solutions, our custom webshops are optimized for performance and SEO from day one."
+      "title": "Webshop development that sells, not just looks good",
+      "p1": "If you want to sell online, your webshop (online store, e-commerce site) is where a customer decides whether to trust you and complete the purchase. A good online store works around the clock, takes orders without your involvement and lets you sell to customers in Serbia, the region and worldwide.",
+      "p2": "Our webshop development does not end when the site is handed over. We connect the product catalog, inventory, payments, shipping and email notifications into one system, so you manage orders, stock and customers from a single admin panel, without retyping data.",
+      "p3": "We build webshops with Next.js and React. Compared with template-based stores that rely on many plugins, such an online store is faster, easier to maintain and SEO-ready from day one: clean product URLs, meta data, product schema and a sitemap. Our team is based in Niš, Serbia, and we work with clients in Serbia and abroad."
     },
     "packages": {
       "basic": {
@@ -50,7 +50,7 @@
       "premium": {
         "title": "Premium Webshop",
         "subtitle": "An enterprise solution with advanced features",
-        "feature1": "Unlimited",
+        "feature1": "Unlimited products",
         "feature2": "Basic payment methods (cards, cash on delivery)",
         "feature3": "Various features - built on request",
         "feature4": "Multi-language and multi-currency support",
@@ -67,7 +67,7 @@
       "subtitle": "Our platform covers everything you need for a successful online business. Every feature is carefully designed to deliver the best experience for both you and your customers.",
       "catalog": {
         "title": "Product Catalog",
-        "description": "Unlimited products with categories, filters, variants (sizes, colors), image galleries, and detailed descriptions. Support for virtual and digital products."
+        "description": "A catalog with a large number of products (the limit depends on the package), categories, filters, variants (sizes, colors), image galleries and detailed descriptions. Support for virtual and digital products."
       },
       "payment": {
         "title": "Payment Systems",
@@ -103,30 +103,30 @@
       }
     },
     "whatMakesSpecial": {
-      "title": "What makes our webshops special?",
+      "title": "What makes our webshops different?",
       "mobile": {
         "label": "Mobile optimization:",
-        "text": "Over 60% of purchases are made from mobile devices. Our webshops are fully responsive and deliver a perfect user experience on every device."
+        "text": "A large share of purchases now starts on a phone, so we design every webshop for the mobile screen first, with a simple cart and checkout in a few steps."
       },
       "speed": {
         "label": "Load speed:",
-        "text": "Every second of delay costs you customers. Our webshops load in under 3 seconds, which significantly increases conversions."
+        "text": "A slow webshop loses customers before they see a product. We build with Next.js, with optimized images and loading, and we check speed before launch."
       },
       "seo": {
         "label": "SEO optimization:",
-        "text": "Your webshop needs to be found. We implement advanced SEO techniques that ensure a high position on Google search and more organic traffic."
+        "text": "An online store has to be found on Google. Every category and product gets its own URL, title, description and product schema, and we submit the sitemap to Google at launch."
       },
       "security": {
         "label": "Security:",
-        "text": "SSL certificates, secure data storage, and PCI DSS compliance guarantee the safety of your customers and their financial information."
+        "text": "An SSL certificate, safe storage of customer data and payments handled by trusted payment providers."
       }
     },
     "results": {
-      "title": "Results you can expect",
-      "item1": "Sales increase of 40-60% in the first year",
-      "item2": "Automation of 80% of sales processes",
-      "item3": "Access to the global market 24/7",
-      "item4": "Reduction of operating costs by 30%"
+      "title": "What you get with a webshop",
+      "item1": "Sales 24/7, with no opening hours",
+      "item2": "Automated order handling, inventory and customer notifications",
+      "item3": "Customers from Serbia, the region and worldwide",
+      "item4": "Less manual work and fewer mistakes in your operations"
     },
     "cta": {
       "title": "Ready for digital success?",
@@ -165,7 +165,7 @@
       "title": "Frequently asked questions about webshops",
       "q1": {
         "question": "How much does a webshop cost?",
-        "answer": "The price depends on many factors: the number of products, the complexity of the features, the required integrations, the design, and specific requirements. Our basic package starts at an affordable price for small businesses, while premium solutions with advanced features may cost more but deliver significant ROI. Contact us for a personalized quote."
+        "answer": "The price of a webshop depends on the number of products, the features and integrations you need (payments, couriers, accounting software) and the design. We offer three packages: Basic (up to 1,000 products), Professional (up to 5,000 products) and Premium (unlimited products). Send us a description of your project and you will get a specific quote with no obligation."
       },
       "q2": {
         "question": "How long does it take to build a webshop?",
@@ -177,7 +177,7 @@
       },
       "q4": {
         "question": "Which payment gateways do you support?",
-        "answer": "We integrate all popular payment gateways: bank cards (Visa, MasterCard, Maestro), PayPal, Stripe, local banks, cash on delivery. Every payment process is fully secure and compliant with PCI DSS standards."
+        "answer": "We integrate popular payment gateways: bank cards (Visa, MasterCard, Maestro), PayPal, Stripe, local banks and cash on delivery. Payments are processed by trusted payment companies, and the availability of specific methods depends on your bank and country of business."
       },
       "q5": {
         "question": "Is the webshop SEO optimized?",
@@ -190,6 +190,10 @@
       "q7": {
         "question": "Can I migrate an existing webshop?",
         "answer": "Yes, we can migrate your existing webshop from any platform (WooCommerce, Shopify, Magento, PrestaShop) to our optimized custom platform. The migration includes all products, customers, orders, categories, and other data. After migration, your webshop will be faster, more secure, and better optimized."
+      },
+      "q8": {
+        "question": "Which is better: a custom webshop or WooCommerce and Shopify?",
+        "answer": "It depends on your needs. WooCommerce and Shopify are a good choice for a quick start with standard features, but they often require paid add-ons or monthly subscriptions, and speed depends on how many plugins you use. A custom Next.js webshop is usually a larger upfront investment, but it is faster, fits the way you sell and is not limited by a template. Tell us about your business and we will work out together what you need."
       }
     }
   }
