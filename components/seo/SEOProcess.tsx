@@ -34,7 +34,7 @@ export default function SEOProcess() {
         {/* Google rezultati: vaš sajt se penje sa 6. na 1. mesto */}
         <div className="sticky top-20 z-10 lg:top-28 lg:order-2" aria-hidden="true">
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0e1117] shadow-2xl shadow-orange-600/10">
-            <div className="flex items-center gap-3 border-b border-white/10 p-3 md:p-4">
+            <div className="flex items-center gap-3 border-b border-white/10 p-2 md:p-4">
               <span className="text-lg font-bold tracking-tight">
                 <span className="text-blue-400">G</span>
                 <span className="text-red-400">o</span>
@@ -48,13 +48,13 @@ export default function SEOProcess() {
                 <span className="truncate">{m("serp.query")}</span>
               </div>
             </div>
-            <div className="space-y-1.5 p-3 md:space-y-2 md:p-4">
+            <div className="space-y-1.5 p-2.5 md:space-y-2 md:p-4">
               {rows.map((row, i) => (
                 <motion.div
                   key={row.id}
                   layout
                   transition={{ type: "spring", stiffness: 260, damping: 28 }}
-                  className={`flex items-center gap-3 rounded-xl border p-2.5 md:p-3 ${
+                  className={`flex items-center gap-3 rounded-xl border p-1.5 md:p-3 ${
                     row.you
                       ? "border-orange-500/60 bg-gradient-to-r from-orange-500/20 to-orange-500/5 shadow-lg shadow-orange-600/20"
                       : "border-white/5 bg-white/[0.03]"
@@ -84,7 +84,7 @@ export default function SEOProcess() {
                 </motion.div>
               ))}
             </div>
-            <div className="flex items-center justify-between border-t border-white/10 px-4 py-3 text-xs md:text-sm">
+            <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 text-xs md:py-3 md:text-sm">
               <span className="text-gray-500">{m("serp.position")}</span>
               <motion.span
                 key={yourIndex}
