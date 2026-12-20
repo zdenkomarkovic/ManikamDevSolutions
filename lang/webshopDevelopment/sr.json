@@ -13,9 +13,9 @@
     },
     "intro": {
       "title": "Izrada web shopa koji prodaje, a ne samo lepo izgleda",
-      "p1": "Ako želite da prodajete preko interneta, vaš web shop (online prodavnica, internet prodavnica) je mesto gde kupac odlučuje da li će vam verovati i da li će završiti kupovinu. Dobra online prodavnica radi 24 sata dnevno, prima porudžbine bez vašeg učešća i omogućava vam da prodajete kupcima širom Srbije, regiona i sveta.",
-      "p2": "Izrada web shopa kod nas ne završava se predajom sajta. Povezujemo katalog proizvoda, zalihe, plaćanje, dostavu i email obaveštenja u jedan sistem, tako da porudžbine, stanje lagera i kupce pratite iz jednog admin panela, bez ručnog prepisivanja.",
-      "p3": "Web shopove pravimo u Next.js i React tehnologiji. Za razliku od šablona sa mnogo dodataka, takva online prodavnica je brža, lakša za održavanje i pripremljena za SEO od prvog dana: pregledne adrese proizvoda, meta podaci, šema za proizvode i sitemap. Naš tim je iz Niša, a radimo sa klijentima u Srbiji i inostranstvu."
+      "p1": "Web shop (online prodavnica, internet prodavnica) je mesto gde kupac odlučuje da li će vam verovati i završiti kupovinu. Dobra online prodavnica radi 24 sata dnevno, prima porudžbine bez vašeg učešća i prodaje kupcima širom Srbije, regiona i sveta.",
+      "p2": "Izrada web shopa kod nas ne završava se predajom sajta. Katalog, zalihe, plaćanje, dostavu i email obaveštenja povezujemo u jedan admin panel. Pravimo ga u Next.js i React tehnologiji, pa je brz i SEO pripremljen od prvog dana. Naš tim je iz Niša.",
+      "p3": ""
     },
     "packages": {
       "basic": {
@@ -138,27 +138,27 @@
       "title": "Kako izgleda proces izrade web shopa?",
       "step1": {
         "title": "Analiza i Planiranje",
-        "description": "Detaljno analiziramo vaše potrebe, ciljnu grupu, konkurenciju i poslovne ciljeve. Kreiramo strategiju za vaš web shop koja uključuje izbor proizvoda, cenovnu politiku, marketing strategiju i plan za implementaciju svih potrebnih funkcionalnosti."
+        "description": "Analiziramo vaše proizvode, ciljnu grupu i konkurenciju, i dogovaramo funkcionalnosti i plan realizacije."
       },
       "step2": {
         "title": "Dizajn i UX/UI",
-        "description": "Kreiramo moderan, funkcionalan i konverzioni dizajn. Dizajn web shopa mora biti intuitivan, lako se navigirati i optimizovan za konverziju posetilaca u kupce. Fokusiramo se na korisničko iskustvo koje vodi do kupovine."
+        "description": "Pravimo moderan, pregledan dizajn koji vodi posetioca do kupovine, na računaru i na telefonu."
       },
       "step3": {
         "title": "Razvoj i Integracije",
-        "description": "Koristimo najnovije e-commerce tehnologije za razvoj vašeg web shopa. Integrišemo sve potrebne sisteme: payment gateway, kurirske službe, CRM, email marketing, analitiku i druge third-party servise. Implementiramo sve dogovorene funkcionalnosti."
+        "description": "Razvijamo web shop i povezujemo plaćanje, kurirske službe, email i analitiku."
       },
       "step4": {
         "title": "Unos Proizvoda i Sadržaja",
-        "description": "Pomažemo vam u unosu proizvoda, kategorija, opisa, slika i svih potrebnih informacija. Optimizujemo sadržaj za SEO i konverzije. Možete sami dodavati proizvode kroz intuitivan admin panel ili možemo to uraditi za vas."
+        "description": "Unosimo proizvode i sadržaj, ili vas učimo kako da ih sami dodajete kroz admin panel."
       },
       "step5": {
         "title": "Testiranje i Optimizacija",
-        "description": "Detaljno testiramo sve funkcionalnosti: proces kupovine, plaćanje, dostavu, email notifikacije, mobilnu verziju. Optimizujemo brzinu učitavanja, proveravamo sigurnost i testiramo na različitim uređajima i pretraživačima."
+        "description": "Testiramo kupovinu, plaćanje, dostavu, obaveštenja i mobilnu verziju, i proveravamo brzinu."
       },
       "step6": {
         "title": "Lansiranje i Obuka",
-        "description": "Lansiramo vaš web shop, podešavamo Google Analytics, Search Console i druge alate za praćenje. Obučavamo vas za rad sa admin panelom, upravljanje porudžbinama, proizvodima i svim ostalim funkcijama. Pružamo podršku nakon lansiranja."
+        "description": "Lansiramo web shop, podešavamo Google Analytics i Search Console, obučavamo vas i pružamo podršku posle lansiranja."
       }
     },
     "faq": {

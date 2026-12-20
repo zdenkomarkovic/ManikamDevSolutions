@@ -13,9 +13,9 @@
     },
     "intro": {
       "title": "Webshop development that sells, not just looks good",
-      "p1": "If you want to sell online, your webshop (online store, e-commerce site) is where a customer decides whether to trust you and complete the purchase. A good online store works around the clock, takes orders without your involvement and lets you sell to customers in Serbia, the region and worldwide.",
-      "p2": "Our webshop development does not end when the site is handed over. We connect the product catalog, inventory, payments, shipping and email notifications into one system, so you manage orders, stock and customers from a single admin panel, without retyping data.",
-      "p3": "We build webshops with Next.js and React. Compared with template-based stores that rely on many plugins, such an online store is faster, easier to maintain and SEO-ready from day one: clean product URLs, meta data, product schema and a sitemap. Our team is based in Niš, Serbia, and we work with clients in Serbia and abroad."
+      "p1": "A webshop (online store, e-commerce site) is where a customer decides whether to trust you and complete the purchase. A good online store works around the clock, takes orders without your involvement and sells to customers in Serbia, the region and worldwide.",
+      "p2": "Our webshop development does not end at hand-over. We connect catalog, inventory, payments, shipping and email notifications into one admin panel. We build with Next.js and React, so it is fast and SEO-ready from day one. Our team is based in Niš.",
+      "p3": ""
     },
     "packages": {
       "basic": {
@@ -138,27 +138,27 @@
       "title": "What does the webshop development process look like?",
       "step1": {
         "title": "Analysis and Planning",
-        "description": "We thoroughly analyze your needs, target audience, competitors, and business goals. We create a strategy for your webshop that includes product selection, pricing policy, marketing strategy, and an implementation plan for every required feature."
+        "description": "We analyze your products, target audience and competitors, and agree on features and the delivery plan."
       },
       "step2": {
         "title": "Design and UX/UI",
-        "description": "We create a modern, functional, conversion-focused design. A webshop's design must be intuitive, easy to navigate, and optimized for turning visitors into customers. We focus on a user experience that leads to a purchase."
+        "description": "We design a modern, clear store that guides visitors to purchase, on desktop and mobile."
       },
       "step3": {
         "title": "Development and Integrations",
-        "description": "We use the latest e-commerce technologies to build your webshop. We integrate all necessary systems: payment gateway, courier services, CRM, email marketing, analytics, and other third-party services. We implement every agreed-upon feature."
+        "description": "We develop the webshop and connect payments, couriers, email and analytics."
       },
       "step4": {
         "title": "Product and Content Entry",
-        "description": "We help you enter products, categories, descriptions, images, and all necessary information. We optimize content for SEO and conversions. You can add products yourself through an intuitive admin panel, or we can do it for you."
+        "description": "We add products and content, or teach you to add them yourself in the admin panel."
       },
       "step5": {
         "title": "Testing and Optimization",
-        "description": "We thoroughly test every feature: the purchase process, payment, shipping, email notifications, and the mobile version. We optimize load speed, check security, and test across different devices and browsers."
+        "description": "We test checkout, payment, shipping, notifications and the mobile version, and check speed."
       },
       "step6": {
         "title": "Launch and Training",
-        "description": "We launch your webshop, set up Google Analytics, Search Console, and other tracking tools. We train you to use the admin panel, manage orders, products, and every other feature. We provide support after launch."
+        "description": "We launch the webshop, set up Google Analytics and Search Console, train you and provide support after launch."
       }
     },
     "faq": {

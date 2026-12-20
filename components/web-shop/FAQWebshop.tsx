@@ -103,24 +103,22 @@ const FAQWebshop = () => {
               transition: { duration: 0.3 },
             }}
           >
-            <motion.h3
-              className="text-xl font-bold mb-3 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: faq.questionId })}
-            </motion.h3>
-            <motion.p
-              className=""
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              {intl.formatMessage({ id: faq.answerId })}
-            </motion.p>
+            <details className="group" open={index === 0}>
+              <summary className="cursor-pointer list-none flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
+                  {intl.formatMessage({ id: faq.questionId })}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="text-orange-600 text-2xl leading-none transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3">
+                {intl.formatMessage({ id: faq.answerId })}
+              </p>
+            </details>
           </motion.div>
         ))}
       </motion.div>

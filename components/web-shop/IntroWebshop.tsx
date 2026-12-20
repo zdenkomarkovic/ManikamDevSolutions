@@ -70,9 +70,6 @@ const IntroWebshop = () => {
           <motion.p variants={itemVariants}>
             {intl.formatMessage({ id: "webshopDevelopment.intro.p2" })}
           </motion.p>
-          <motion.p variants={itemVariants}>
-            {intl.formatMessage({ id: "webshopDevelopment.intro.p3" })}
-          </motion.p>
         </motion.div>
       </motion.div>
     </div>
