@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useMessages } from "@/lib/MessagesContext";
+import Link from "next/link";
+import { useCurrentLocale, useMessages } from "@/lib/MessagesContext";
 
 const cards = [
   {
@@ -35,6 +36,19 @@ const cards = [
 
 const IntroSajt = () => {
   const intl = useMessages();
+  const locale = useCurrentLocale();
+  const related =
+    locale === "en"
+      ? [
+          { id: "webshop", href: "/en/webshop-development" },
+          { id: "seo", href: "/en/seo-optimization" },
+          { id: "redesign", href: "/en/website-redesign" },
+        ]
+      : [
+          { id: "webshop", href: "/izrada-web-shopa" },
+          { id: "seo", href: "/seo-optimizacija" },
+          { id: "redesign", href: "/redizajn-migracija" },
+        ];
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -51,7 +65,7 @@ const IntroSajt = () => {
 
   return (
     <div>
-      <div className="flex justify-center mb-8 md:mb-12">
+      <div className="flex flex-col items-center mb-8 md:mb-12 gap-4">
         <motion.h2
           className="text-2xl md:text-5xl font-extrabold tracking-tight text-white text-center"
           initial={{ opacity: 0, y: -20 }}
@@ -61,6 +75,9 @@ const IntroSajt = () => {
         >
           {intl.formatMessage({ id: "websiteDevelopment.intro.title" })}
         </motion.h2>
+        <p className="max-w-3xl text-center text-base md:text-lg text-gray-400">
+          {intl.formatMessage({ id: "websiteDevelopment.intro.local" })}
+        </p>
       </div>
 
       <motion.div
@@ -91,6 +108,21 @@ const IntroSajt = () => {
           </motion.div>
         ))}
       </motion.div>
+
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <span className="text-sm text-gray-400">
+          {intl.formatMessage({ id: "websiteDevelopment.intro.related.lead" })}
+        </span>
+        {related.map((r) => (
+          <Link
+            key={r.id}
+            href={r.href}
+            className="rounded-full border border-white/15 bg-white/[0.05] px-4 py-2 text-sm font-medium text-gray-200 transition hover:border-orange-400/60 hover:text-white"
+          >
+            {intl.formatMessage({ id: `websiteDevelopment.intro.related.${r.id}` })}
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

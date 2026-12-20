@@ -119,7 +119,7 @@ export default async function RootShell({
                     locale === "en"
                       ? "Software and website development agency: websites, web shops, SEO, Google Ads and social media management."
                       : "Agencija za izradu softvera i sajtova, web shopova, SEO optimizaciju, Google oglašavanje i upravljanje društvenim mrežama.",
-                  email: "office@manikamwebsolutions.com",
+                  email: "manikamwebsolutions@gmail.com",
                   telephone: "+381641967267",
                   address: [
                     {
@@ -139,7 +139,7 @@ export default async function RootShell({
                       "@type": "ContactPoint",
                       contactType: "customer service",
                       telephone: "+381641967267",
-                      email: "office@manikamwebsolutions.com",
+                      email: "manikamwebsolutions@gmail.com",
                       areaServed: "RS",
                       availableLanguage: ["Serbian", "English"],
                     },
@@ -147,7 +147,7 @@ export default async function RootShell({
                       "@type": "ContactPoint",
                       contactType: "customer service",
                       telephone: "+12408103730",
-                      email: "office@manikamwebsolutions.com",
+                      email: "manikamwebsolutions@gmail.com",
                       areaServed: "US",
                       availableLanguage: ["English", "Serbian"],
                     },

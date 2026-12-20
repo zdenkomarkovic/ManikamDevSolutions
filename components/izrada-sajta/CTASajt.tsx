@@ -269,7 +269,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
             </motion.a>
 
             <motion.a
-              href="mailto:office@manikamwebsolutions.com"
+              href="mailto:manikamwebsolutions@gmail.com"
               className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-4 py-2 rounded-xl text-base md:text-xl font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               variants={buttonVariants}
               whileHover={{
@@ -283,7 +283,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
                 <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                 <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
               </svg>
-              office@manikamwebsolutions.com
+              manikamwebsolutions@gmail.com
             </motion.a>
           </motion.div>
         </motion.div>

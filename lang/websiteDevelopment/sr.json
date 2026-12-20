@@ -10,9 +10,9 @@
       "subtitlePre": "Gradimo sajtove u",
       "subtitleTech": "Next.js",
       "subtitleTechSuffix": "tehnologiji",
-      "subtitleMid": "— istoj koju koriste",
-      "subtitleCompanies": "Netflix, TikTok, Airbnb i Nike",
-      "subtitlePost": ". Isporuka za 7 dana, hosting i domen uključeni.",
+      "subtitleMid": "— modernom okruženju koje je",
+      "subtitleCompanies": "brzo, bezbedno i spremno za SEO od prvog dana",
+      "subtitlePost": ". Rok izrade je obično do 7 dana, a hosting i domen za prvu godinu su uključeni.",
       "badge1": "Next.js izrada sajtova",
       "badge2": "SEO Optimizovano",
       "badge3": "Mobilno Prilagođeno",
@@ -21,11 +21,18 @@
     "intro": {
       "title": "Šta dobijate umesto WordPress sajta",
       "card1Title": "Brzina koja prodaje",
-      "card1Text": "Vaš sajt se učitava za manje od 2 sekunde. WordPress prosek je 5-8 sekundi. Svaka sekunda kašnjenja znači manje kupaca.",
-      "card2Title": "Nema hakovanja",
-      "card2Text": "WordPress je meta 90% svih napada na sajtove. Naši sajtovi nemaju plugin-ove ni ranjivosti.",
-      "card3Title": "Bolje rangiranje na Guglu",
-      "card3Text": "Brzina je jedan od glavnih faktora rangiranja. Brži sajt = viša pozicija = više klijenata bez plaćanja oglasa."
+      "card1Text": "Sajt u Next.js-u se učitava brzo jer šaljemo samo ono što je stranici potrebno. Brzinu možete sami da proverite na Google PageSpeed Insights. Sporo učitavanje znači više posetilaca koji odustaju.",
+      "card2Title": "Manje ranjivih tačaka",
+      "card2Text": "WordPress sajtovi često zavise od mnogo dodataka (plugin-ova), a svaki dodatak je potencijalna slaba tačka. Naši sajtovi ih nemaju, pa je manje toga što može da se pokvari ili probije. Sigurnost zavisi i od redovnog održavanja, koje nudimo.",
+      "card3Title": "Bolje rangiranje na Google-u",
+      "card3Text": "Brzina i dobra mobilna verzija su deo Google signala za rangiranje, uz kvalitetan sadržaj i linkove. Brz sajt je dobra osnova, a SEO optimizacija ide korak dalje.",
+      "local": "Mi smo agencija iz Niša i radimo sa klijentima iz cele Srbije i inostranstva.",
+      "related": {
+        "lead": "Pogledajte i:",
+        "webshop": "Izrada web shopa",
+        "seo": "SEO optimizacija",
+        "redesign": "Redizajn i migracija sajta"
+      }
     },
     "packages": {
       "banner": "Hosting i domen za prvu godinu uključeni — bez skrivenih troškova.",
@@ -40,7 +47,6 @@
         "feature5": "Integracija sa društvenim mrežama",
         "feature6": "Osnovna SEO optimizacija",
         "feature7": "SSL sertifikat, zaštita veb-sajta",
-
         "timeline": "Vreme izrade:",
         "timelineDays": "do 7 dana"
       },
@@ -161,7 +167,7 @@
       "title": "Često postavljana pitanja o izradi sajtova",
       "q1": {
         "question": "Koliko traje proces izrade sajta?",
-        "answer": "Osnovni i profesionalni sajt izrađujemo za 7 dana, a premium paketi obično traju 7-10 dana. Tokom inicijalne konsultacije dajemo vam precizan vremenski okvir za vaš projekat."
+        "answer": "Osnovni i profesionalni sajt obično izrađujemo za oko 7 dana, a premium pakete za 7-10 dana. Tačan rok zavisi od obima i od toga koliko brzo dobijemo sadržaj, a dogovaramo ga na početnoj konsultaciji."
       },
       "q2": {
         "question": "Da li moram da imam tehničko znanje da upravljam sajtom?",
@@ -173,11 +179,11 @@
       },
       "q4": {
         "question": "Zašto je Next.js bolji izbor od WordPress-a?",
-        "answer": "Next.js nudi superiorne performanse sa brzinom učitavanja do 10 puta većom od WordPress-a. Sigurnost je znatno bolja jer nema plugin-ova koji su čest cilj hakera. SEO optimizacija je ugrađena na nivou koda što garantuje bolje rangiranje. Takođe, ne plaćate skupe premium plugin-ove koji su često neophodni za WordPress. Naši Next.js sajtovi se lakše održavaju i skaliraju sa rastom vašeg poslovanja."
+        "answer": "Next.js sajtovi se obično učitavaju znatno brže od WordPress sajtova opterećenih dodacima, jer šaljemo samo ono što je stranici potrebno. Nema plugin-ova koji su česta slaba tačka, pa je manje toga što može da se pokvari ili probije. SEO osnova je ugrađena u kod: pregledne adrese, meta podaci, sitemap i šema. Ne plaćate ni premium dodatke koji su često potrebni za WordPress. Takav sajt je lakši za održavanje i skaliranje, ali i kvalitetan WordPress sajt može dobro da radi, pa preporuku dajemo prema vašim potrebama."
       },
       "q5": {
         "question": "Da li mogu da migriram postojeći WordPress sajt na Next.js?",
-        "answer": "Apsolutno! Nudimo specijalizovanu uslugu modernizacije i migracije WordPress sajtova na Next.js platformu. Migriramo celokupan sadržaj, optimizujemo slike, poboljšavamo SEO, i dodatno ubrzavamo performanse. Većina klijenata primeti poboljšanje Google rangiranja za 50-80% nakon migracije, uz dramatično povećanje brzine sajta."
+        "answer": "Da. Nudimo migraciju WordPress sajtova na Next.js: prenosimo sadržaj, optimizujemo slike, čuvamo SEO strukturu i preusmerenja da ne izgubite pozicije, i ubrzavamo sajt. Više o tome na stranici Redizajn i migracija."
       },
       "q6": {
         "question": "Šta ako mi treba dodatna funkcionalnost koja nije navedena u paketima?",
@@ -185,7 +191,7 @@
       },
       "q7": {
         "question": "Da li je sajt prilagođen za mobilne telefone?",
-        "answer": "Da, svi naši sajtovi su potpuno responzivni i savršeno se prilagođavaju svim uređajima - od mobilnih telefona do desktop računara. Više od 60% korisnika danas koristi mobilne uređaje za pretragu interneta, zato je mobilna optimizacija jedna od naših prioriteta. Sajt će se brzo učitavati i biti lak za korišćenje bez obzira na veličinu ekrana."
+        "answer": "Da, svi naši sajtovi su potpuno responzivni i prilagođavaju se svim uređajima, od mobilnih telefona do desktop računara. Većina posetilaca danas dolazi sa telefona, zato je mobilna verzija jedan od naših prioriteta. Sajt se brzo učitava i lak je za korišćenje bez obzira na veličinu ekrana."
       },
       "q8": {
         "question": "Kako SEO optimizacija pomaže mom biznisu?",
@@ -258,18 +264,18 @@
       "averageAlt": "Prosečan sajt {index}",
       "ourTitle": "Naše performanse",
       "ourAlt": "Manikam rezultat",
-      "guarantee": "Garantujemo performanse iznad 95"
+      "guarantee": "Cilj nam je rezultat iznad 95 u Google Lighthouse proveri"
     },
     "cta": {
       "badge": "Besplatna konsultacija",
       "title": "Spremni da pokrenete vaš online nastup?",
-      "resultsTitle": "Dobijate brz, siguran sajt — tehnički spreman za Google.",
+      "resultsTitle": "Dobijate brz, bezbedan sajt, tehnički pripremljen za Google.",
       "resultsSubtitle": "",
-      "result1": "Sajt isporučen za 7 dana",
+      "result1": "Rok izrade obično do 7 dana",
       "result2": "Besplatna konsultacija bez obaveze",
       "result3": "Podrška i nakon lansiranja",
       "result4": "100% prilagođeno vašem brendu",
-      "contactTitle": "Pošaljite upit danas — odgovaramo u roku od 2 sata",
+      "contactTitle": "Pošaljite upit danas — javljamo se u najkraćem roku",
       "contactSubtitle": "Besplatna konsultacija, bez obaveza.",
       "interestedIn": "Zainteresovan/a sam za:",
       "phone": "+381641967267",

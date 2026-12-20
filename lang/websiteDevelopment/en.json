@@ -10,9 +10,9 @@
       "subtitlePre": "We build websites with",
       "subtitleTech": "Next.js",
       "subtitleTechSuffix": "technology",
-      "subtitleMid": "— the same one used by",
-      "subtitleCompanies": "Netflix, TikTok, Airbnb, and Nike",
-      "subtitlePost": ". Delivered in 7 days, hosting and domain included.",
+      "subtitleMid": "— a modern framework that is",
+      "subtitleCompanies": "fast, secure and ready for SEO from day one",
+      "subtitlePost": ". Delivery usually takes up to 7 days, and hosting and a domain for the first year are included.",
       "badge1": "Next.js website development",
       "badge2": "SEO Optimized",
       "badge3": "Mobile Friendly",
@@ -21,11 +21,18 @@
     "intro": {
       "title": "What you get instead of a WordPress website",
       "card1Title": "Speed that sells",
-      "card1Text": "Your website loads in under 2 seconds. The WordPress average is 5-8 seconds. Every second of delay means fewer customers.",
-      "card2Title": "No hacking",
-      "card2Text": "WordPress is the target of 90% of all website attacks. Our websites have no plugins and no vulnerabilities.",
+      "card1Text": "A Next.js website loads quickly because we only send what the page needs. You can check the speed yourself on Google PageSpeed Insights. Slow loading means more visitors leave.",
+      "card2Title": "Fewer weak points",
+      "card2Text": "WordPress sites often depend on many plugins, and every plugin is a potential weak point. Our websites have none, so there is less that can break or be breached. Security also depends on regular maintenance, which we offer.",
       "card3Title": "Better Google rankings",
-      "card3Text": "Speed is one of the main ranking factors. A faster website = a higher position = more customers without paying for ads."
+      "card3Text": "Speed and a good mobile version are part of Google's ranking signals, along with quality content and links. A fast site is a solid foundation, and SEO optimization takes it a step further.",
+      "local": "We are an agency based in Niš, Serbia, working with clients across Serbia and abroad.",
+      "related": {
+        "lead": "See also:",
+        "webshop": "Webshop development",
+        "seo": "SEO optimization",
+        "redesign": "Website redesign and migration"
+      }
     },
     "packages": {
       "banner": "Hosting and domain for the first year included — no hidden costs.",
@@ -159,7 +166,7 @@
       "title": "Frequently asked questions about website development",
       "q1": {
         "question": "How long does the website development process take?",
-        "answer": "We build basic and professional websites in 7 days, while premium packages usually take 7-10 days. During the initial consultation, we give you a precise timeline for your project."
+        "answer": "We usually build basic and professional websites in about 7 days, while premium packages take 7-10 days. The exact timeline depends on the scope and on how quickly we receive your content, and we agree on it during the initial consultation."
       },
       "q2": {
         "question": "Do I need technical knowledge to manage the website?",
@@ -171,11 +178,11 @@
       },
       "q4": {
         "question": "Why is Next.js a better choice than WordPress?",
-        "answer": "Next.js offers superior performance, with load times up to 10 times faster than WordPress. Security is significantly better since there are no plugins, which are a frequent target for hackers. SEO optimization is built in at the code level, guaranteeing better rankings. You also won't pay for expensive premium plugins that are often required for WordPress. Our Next.js websites are easier to maintain and scale as your business grows."
+        "answer": "Next.js websites typically load much faster than WordPress sites weighed down by plugins, because we only send what the page needs. There are no plugins, which are a common weak point, so there is less that can break or be breached. The SEO foundation is built into the code: clean URLs, meta data, a sitemap and schema. You also don't pay for premium add-ons that WordPress often requires. Such a site is easier to maintain and scale, but a well-built WordPress site can also perform well, so we make a recommendation based on your needs."
       },
       "q5": {
         "question": "Can I migrate my existing WordPress website to Next.js?",
-        "answer": "Absolutely! We offer a specialized service for modernizing and migrating WordPress websites to the Next.js platform. We migrate all your content, optimize images, improve SEO, and further speed up performance. Most clients notice a 50-80% improvement in Google rankings after migration, along with a dramatic increase in website speed."
+        "answer": "Yes. We offer WordPress to Next.js migration: we move your content, optimize images, preserve the SEO structure and redirects so you do not lose rankings, and speed the site up. You can read more on the Website Redesign and Migration page."
       },
       "q6": {
         "question": "What if I need extra functionality that isn't listed in the packages?",
@@ -183,7 +190,7 @@
       },
       "q7": {
         "question": "Is the website optimized for mobile phones?",
-        "answer": "Yes, all our websites are fully responsive and adapt perfectly to every device - from mobile phones to desktop computers. More than 60% of users today browse the internet on mobile devices, so mobile optimization is one of our top priorities. The website will load quickly and be easy to use regardless of screen size."
+        "answer": "Yes, all our websites are fully responsive and adapt to every device, from mobile phones to desktop computers. Most visitors now come from phones, so the mobile version is one of our top priorities. The website loads quickly and is easy to use regardless of screen size."
       },
       "q8": {
         "question": "How does SEO optimization help my business?",
@@ -256,18 +263,18 @@
       "averageAlt": "Average website {index}",
       "ourTitle": "Our performance",
       "ourAlt": "Manikam result",
-      "guarantee": "We guarantee performance scores above 95"
+      "guarantee": "Our goal is a score above 95 in the Google Lighthouse check"
     },
     "cta": {
       "badge": "Free consultation",
       "title": "Ready to launch your online presence?",
-      "resultsTitle": "You get a fast, secure website - technically ready for Google.",
+      "resultsTitle": "You get a fast, secure website, technically prepared for Google.",
       "resultsSubtitle": "",
-      "result1": "Website delivered in 7 days",
+      "result1": "Delivery usually within 7 days",
       "result2": "Free, no-obligation consultation",
       "result3": "Support after launch too",
       "result4": "100% tailored to your brand",
-      "contactTitle": "Send an inquiry today - we respond within 2 hours",
+      "contactTitle": "Send an inquiry today - we get back to you as soon as possible",
       "contactSubtitle": "Free consultation, no obligation.",
       "interestedIn": "Interested in:",
       "phone": "+381641967267",

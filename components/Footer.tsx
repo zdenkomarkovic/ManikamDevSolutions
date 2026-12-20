@@ -64,10 +64,10 @@ export default function Footer({
       external: true,
     },
     {
-      href: "mailto:office@manikamwebsolutions.com",
+      href: "mailto:manikamwebsolutions@gmail.com",
       icon: <TfiEmail />,
       iconClass: "text-orange-400",
-      label: "office@manikamwebsolutions.com",
+      label: "manikamwebsolutions@gmail.com",
     },
   ];
 
