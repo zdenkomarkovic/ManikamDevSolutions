@@ -1,185 +1,118 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import SEOHero from "@/components/seo/SEOHero";
-import SEOIntro from "@/components/seo/SEOIntro";
-import SEOPackages from "@/components/seo/SEOPackages";
-import SEOFeatures from "@/components/seo/SEOFeatures";
-import SEOServices from "@/components/seo/SEOServices";
-import SEOCTA from "@/components/seo/SEOCTA";
-import SEOProcess from "@/components/seo/SEOProcess";
-import SEOFAQ from "@/components/seo/SEOFAQ";
-import { MessagesProvider } from "@/lib/MessagesContext";
+import React from "react";
+import { FaSearch, FaChartLine, FaGlobe, FaCogs, FaFileAlt, FaLink, FaMapMarkerAlt } from "react-icons/fa";
+import { MessagesProvider, useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
+import {
+  DarkShell,
+  DarkHero,
+  Reveal,
+  IntroBlock,
+  SectionHeading,
+  CardGrid,
+  PackageCards,
+  CtaPanel,
+  FaqList,
+} from "@/components/dark/DarkKit";
+import SEOProcess from "@/components/seo/SEOProcess";
 
-// Type for the message structure
 type MessageValue = string | { [key: string]: MessageValue };
 type Messages = Record<string, MessageValue>;
+type Props = { locale: Locale; messages: Messages };
 
-type Props = {
-  locale: Locale;
-  messages: Messages;
-};
+const NS = "seoOptimization";
 
-// Detektuj da li je mobilni uređaj
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
+function Content() {
+  const intl = useMessages();
+  const locale = useCurrentLocale();
+  const m = (k: string) => intl.formatMessage({ id: `${NS}.${k}` });
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+  const links =
+    locale === "en"
+      ? { ads: "/en/google-ads", website: "/en/website-development", webshop: "/en/webshop-development" }
+      : { ads: "/google-oglasavanje", website: "/izrada-sajta", webshop: "/izrada-web-shopa" };
 
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+  const groups: [string, React.ComponentProps<typeof CardGrid>["items"][number]["Icon"], number][] = [
+    ["technical", FaCogs, 5],
+    ["onPage", FaFileAlt, 5],
+    ["content", FaLink, 5],
+    ["local", FaMapMarkerAlt, 5],
+  ];
 
-  return isMobile;
-};
-
-// Optimizovane animacije - GPU ubrzane, kraće duration za mobile
-const createFadeInUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 20 : 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createScaleUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 15 : 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.25 : 0.4,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createHeroVariants = (isMobile: boolean) => ({
-  hidden: {
-    opacity: 0,
-    y: isMobile ? 20 : 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-export default function SEOPageClient({ locale, messages }: Props) {
-  const isMobile = useIsMobile();
-
-  // Kreiraj varijante na osnovu device type-a
-  const fadeInUp = createFadeInUp(isMobile);
-  const scaleUp = createScaleUp(isMobile);
-  const heroVariants = createHeroVariants(isMobile);
-
-  // Viewport threshold - niži za mobilne uređaje za ranije pokretanje animacija
-  const viewportAmount = isMobile ? 0.05 : 0.15;
-  const viewportMargin = isMobile ? "-50px" : "-100px";
+  const pkg = (id: string, n: number, popular = false) => ({
+    name: m(`packages.${id}.title`),
+    tagline: m(`packages.${id}.subtitle`),
+    features: Array.from({ length: n }, (_, i) => m(`packages.${id}.feature${i + 1}`)),
+    cta: m("packages.cta"),
+    popular,
+    badge: popular ? m("packages.popular") : undefined,
+  });
 
   return (
-    <MessagesProvider locale={locale} messages={messages}>
-      <div className="bg-gray-900/90">
-        {/* Hero sekcija */}
-        <section className="pt-24 pb-6 md:pb-16 px-4">
-          <motion.div
-            variants={heroVariants}
-            initial="hidden"
-            animate="visible"
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOHero />
-          </motion.div>
-        </section>
-
-        {/* Glavna sekcija sa sadržajem */}
-        <div className="container mx-auto space-y-8 md:space-y-16 px-3 md:px-16 pb-16">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOIntro />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={scaleUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOPackages />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOFeatures />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOCTA />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={scaleUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOServices />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOProcess />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <SEOFAQ />
-          </motion.div>
+    <DarkShell hero={<DarkHero ns={NS} icons={[FaSearch, FaChartLine, FaGlobe]} />}>
+      <Reveal>
+        <IntroBlock
+          title={m("intro.title")}
+          paragraphs={[
+            { html: true, text: m("intro.p1") },
+            { html: true, text: m("intro.p2") },
+            { text: m("intro.local") },
+          ]}
+          relatedLead={m("intro.related.lead")}
+          related={[
+            { label: m("intro.related.ads"), href: links.ads },
+            { label: m("intro.related.website"), href: links.website },
+            { label: m("intro.related.webshop"), href: links.webshop },
+          ]}
+        />
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("services.title")} subtitle={m("services.subtitle")} />
+          <CardGrid
+            cols={2}
+            items={groups.map(([id, Icon, n]) => ({
+              Icon,
+              title: m(`services.${id}.title`),
+              bullets: Array.from({ length: n }, (_, i) => m(`services.${id}.items.${i}`)),
+            }))}
+          />
         </div>
-      </div>
-    </MessagesProvider>
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("packages.title")} subtitle={m("packages.subtitle")} />
+          <PackageCards items={[pkg("starter", 6), pkg("professional", 7, true), pkg("enterprise", 8)]} />
+        </div>
+      </Reveal>
+      <Reveal>
+        <CtaPanel
+          ns={NS}
+          title={m("cta.title")}
+          subtitle={m("cta.subtitle")}
+          listTitle={m("cta.resultsTitle")}
+          items={[1, 2, 3, 4].map((n) => m(`cta.result${n}`))}
+        />
+      </Reveal>
+      <SEOProcess />
+      <Reveal>
+        <FaqList
+          title={m("faq.title")}
+          items={Array.from({ length: 8 }, (_, i) => ({
+            q: m(`faq.q${i + 1}.question`),
+            a: m(`faq.q${i + 1}.answer`),
+          }))}
+        />
+      </Reveal>
+    </DarkShell>
   );
 }
 
+export default function SEOPageClient({ locale, messages }: Props) {
+  return (
+    <MessagesProvider locale={locale} messages={messages}>
+      <Content />
+    </MessagesProvider>
+  );
+}
