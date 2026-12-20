@@ -10,8 +10,6 @@ import ProcesWebshop from "@/components/web-shop/ProcesWebshop";
 import FAQWebshop from "@/components/web-shop/FAQWebshop";
 import ResultsWebShop from "@/components/web-shop/ResultsWebShop";
 import CtaWebShop from "@/components/web-shop/CtaWebShop";
-import CtaBandShop from "@/components/web-shop/CtaBandShop";
-import StickyCtaShop from "@/components/web-shop/StickyCtaShop";
 import { MessagesProvider } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
 
@@ -60,21 +58,15 @@ const IzradaWebShopaClient = ({ locale, messages }: Props) => {
               <ResultsWebShop />
             </Reveal>
 
-            <CtaBandShop variant="a" />
-
             <Reveal>
               <FeaturesWebshop />
             </Reveal>
-
-            <CtaBandShop variant="b" />
 
             <Reveal>
               <PaketeWebshop />
             </Reveal>
 
             <ProcesWebshop />
-
-            <CtaBandShop variant="c" />
 
             <Reveal>
               <FAQWebshop />
@@ -86,7 +78,6 @@ const IzradaWebShopaClient = ({ locale, messages }: Props) => {
           </div>
         </div>
       </div>
-      <StickyCtaShop />
     </MessagesProvider>
   );
 };
