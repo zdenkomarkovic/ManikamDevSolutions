@@ -8,6 +8,7 @@ import { Metadata } from "next/types";
 import type { Locale } from "@/i18n-config";
 import GoogleAdsPhoneConversion from "@/components/GoogleAdsPhoneConversion";
 import Script from "next/script";
+import ContactClickTracker from "@/components/ContactClickTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -140,6 +141,7 @@ export default async function RootShell({
       >
         {" "}
         <GoogleAdsPhoneConversion />
+        <ContactClickTracker />
         <Script
           id="google-analytics"
           strategy="afterInteractive"
