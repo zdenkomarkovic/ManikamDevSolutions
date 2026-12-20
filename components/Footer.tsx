@@ -104,7 +104,7 @@ export default function Footer({
       <div className="h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-orange-600" />
       {/* Ogroman natpis brenda kao pozadina footera */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none overflow-hidden text-center">
-        <span className="-mb-[3vw] block bg-gradient-to-b from-white/[0.10] via-orange-500/[0.07] to-transparent bg-clip-text text-[21vw] font-black uppercase leading-[0.8] tracking-tighter text-transparent">
+        <span className="mb-[1.5vw] block bg-gradient-to-b from-white/[0.10] via-orange-500/[0.07] to-transparent bg-clip-text text-[16vw] font-black uppercase leading-[0.9] tracking-tight text-transparent">
           Manikam
         </span>
       </div>
@@ -115,7 +115,7 @@ export default function Footer({
       />
 
       <div className="container relative z-10 mx-auto px-4 py-12 text-white sm:px-6 md:px-16 md:py-16">
-        <div className="grid grid-cols-1 gap-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center backdrop-blur sm:grid-cols-2 md:p-10 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
+        <div className="grid grid-cols-1 gap-10 p-2 text-center sm:grid-cols-2 md:p-6 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
           {/* Brend */}
           <div className="flex flex-col items-center md:items-start sm:col-span-2 lg:col-span-1">
             <h3 className="text-2xl font-extrabold tracking-tight">
