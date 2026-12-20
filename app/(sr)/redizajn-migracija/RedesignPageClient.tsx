@@ -1,161 +1,119 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import RedesignHero from "@/components/redesign/RedesignHero";
-import RedesignIntro from "@/components/redesign/RedesignIntro";
-import RedesignBenefits from "@/components/redesign/RedesignBenefits";
-import RedesignWhyNextJS from "@/components/redesign/RedesignWhyNextJS";
+import React from "react";
+import {
+  FaSyncAlt,
+  FaDesktop,
+  FaRocket,
+  FaBolt,
+  FaSearch,
+  FaMobileAlt,
+  FaShieldAlt,
+  FaPiggyBank,
+  FaExpandArrowsAlt,
+  FaTimesCircle,
+  FaCheckCircle,
+} from "react-icons/fa";
+import { MessagesProvider, useMessages, useCurrentLocale } from "@/lib/MessagesContext";
+import type { Locale } from "@/i18n-config";
+import { DarkShell, DarkHero, Reveal, IntroBlock, SectionHeading, CardGrid, CtaPanel, FaqList } from "@/components/dark/DarkKit";
 import RedesignProcess from "@/components/redesign/RedesignProcess";
-import RedesignPerformance from "@/components/redesign/RedesignPerformance";
-import RedesignFAQ from "@/components/redesign/RedesignFAQ";
-import RedesignCTA from "@/components/redesign/RedesignCTA";
 
-// Detektuj da li je mobilni uređaj
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
+type MessageValue = string | { [key: string]: MessageValue };
+type Messages = Record<string, MessageValue>;
+type Props = { locale: Locale; messages: Messages };
 
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
+const NS = "redesignMigration";
+const WHY_ICONS = [FaBolt, FaSearch, FaMobileAlt, FaShieldAlt, FaPiggyBank, FaExpandArrowsAlt];
 
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  return isMobile;
-};
-
-// Optimizovane animacije - GPU ubrzane, kraće duration za mobile
-const createItemVariants = (isMobile: boolean) => ({
-  hidden: {
-    opacity: 0,
-    y: isMobile ? 20 : 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createHeroVariants = (isMobile: boolean) => ({
-  hidden: {
-    opacity: 0,
-    y: isMobile ? 20 : 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.4 : 0.6,
-      ease: "easeOut",
-    },
-  },
-});
-
-export default function RedesignPageClient() {
-  const isMobile = useIsMobile();
-
-  // Kreiraj varijante na osnovu device type-a
-  const itemVariants = createItemVariants(isMobile);
-  const heroVariants = createHeroVariants(isMobile);
-
-  // Viewport threshold - viši za mobilne uređaje
-  const viewportAmount = 0.01;
-  const viewportMargin = isMobile ? "-80px" : "-120px";
+function Content() {
+  const intl = useMessages();
+  const locale = useCurrentLocale();
+  const m = (k: string) => intl.formatMessage({ id: `${NS}.${k}` });
+  const links =
+    locale === "en"
+      ? { website: "/en/website-development", webshop: "/en/webshop-development", seo: "/en/seo-optimization" }
+      : { website: "/izrada-sajta", webshop: "/izrada-web-shopa", seo: "/seo-optimizacija" };
 
   return (
-    <div className="bg-gray-900/90">
-      <section className="pt-24 pb-6 md:pb-16 px-4">
-        <motion.div
-          variants={heroVariants}
-          initial="hidden"
-          animate="visible"
-          style={{ willChange: 'transform, opacity' }}
-        >
-          <RedesignHero />
-        </motion.div>
-      </section>
-
-      <section className="container mx-auto px-3 md:px-16 pb-16">
-        <div className="space-y-8 md:space-y-16">
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignIntro />
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignBenefits />
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignWhyNextJS />
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignCTA />
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignProcess />
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignPerformance />
-          </motion.div>
-
-          <motion.div
-            variants={itemVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <RedesignFAQ />
-          </motion.div>
+    <DarkShell hero={<DarkHero ns={NS} icons={[FaSyncAlt, FaDesktop, FaRocket]} />}>
+      <Reveal>
+        <div className="space-y-6">
+          <IntroBlock
+            title={m("intro.title")}
+            paragraphs={[{ html: true, text: m("intro.p1") }, { html: true, text: m("intro.p2") }, { text: m("intro.local") }]}
+            relatedLead={m("intro.related.lead")}
+            related={[
+              { label: m("intro.related.website"), href: links.website },
+              { label: m("intro.related.webshop"), href: links.webshop },
+              { label: m("intro.related.seo"), href: links.seo },
+            ]}
+          />
+          <div className="grid gap-4 md:grid-cols-2 md:gap-6">
+            <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-8 backdrop-blur">
+              <h3 className="mb-4 text-xl font-bold text-white">{m("compare.oldTitle")}</h3>
+              <ul className="space-y-3">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <li key={i} className="flex items-start gap-3 text-gray-300">
+                    <FaTimesCircle className="mt-1 shrink-0 text-gray-500" />
+                    {m(`compare.old.${i}`)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-3xl border border-orange-500/40 bg-gradient-to-br from-[#1a1410] to-[#12151c] p-6 md:p-8">
+              <h3 className="mb-4 text-xl font-bold text-white">{m("compare.newTitle")}</h3>
+              <ul className="space-y-3">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <li key={i} className="flex items-start gap-3 text-gray-100">
+                    <FaCheckCircle className="mt-1 shrink-0 text-orange-400" />
+                    {m(`compare.new.${i}`)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
-      </section>
-    </div>
+      </Reveal>
+      <Reveal>
+        <div>
+          <SectionHeading title={m("why.title")} subtitle={m("why.subtitle")} />
+          <CardGrid
+            items={WHY_ICONS.map((Icon, i) => ({
+              Icon,
+              title: m(`why.items.${i}.title`),
+              text: m(`why.items.${i}.description`),
+            }))}
+          />
+        </div>
+      </Reveal>
+      <Reveal>
+        <CtaPanel
+          ns={NS}
+          title={m("cta.title")}
+          subtitle={m("cta.subtitle")}
+          listTitle={m("cta.resultsTitle")}
+          items={[1, 2, 3, 4].map((n) => m(`cta.result${n}`))}
+        />
+      </Reveal>
+      <RedesignProcess />
+      <Reveal>
+        <FaqList
+          title={m("faq.title")}
+          items={Array.from({ length: 9 }, (_, i) => ({
+            q: m(`faq.items.${i}.question`),
+            a: m(`faq.items.${i}.answer`),
+          }))}
+        />
+      </Reveal>
+    </DarkShell>
+  );
+}
+
+export default function RedesignPageClient({ locale, messages }: Props) {
+  return (
+    <MessagesProvider locale={locale} messages={messages}>
+      <Content />
+    </MessagesProvider>
   );
 }

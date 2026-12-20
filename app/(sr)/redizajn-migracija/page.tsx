@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-import { LocaleProvider } from "@/lib/LocaleContext";
 import RedesignPageClient from "./RedesignPageClient";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,12 +43,13 @@ const jsonLd = {
 export default async function RedesignMigrationPage() {
   const mainMsgs = await import(`@/lang/sr.json`);
   const redesignMsgs = await import(`@/lang/redesignMigration/sr.json`);
-  const translations = { ...mainMsgs.default, ...redesignMsgs.default };
+  const messages = { ...mainMsgs.default, ...redesignMsgs.default };
   return (
-    <LocaleProvider translations={translations}>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BreadcrumbJsonLd locale="sr" name={jsonLd.name} url={jsonLd.url} />
-      <RedesignPageClient />
-    </LocaleProvider>
+      {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+      <RedesignPageClient locale={"sr"} messages={messages as any} />
+    </>
   );
 }

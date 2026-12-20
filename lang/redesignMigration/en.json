@@ -6,241 +6,158 @@
     },
     "hero": {
       "title": "Website Redesign and Migration",
-      "subtitle": "Modernize your website from WordPress, Wix, Joomla, or other platforms to Next.js. We transform outdated websites into fast, modern, SEO-optimized web applications. Increase performance up to 10x and give your users a top-tier experience.",
-      "badge1": "10x Faster",
-      "badge2": "Better SEO",
-      "badge3": "Top-Tier Security"
+      "subtitle": "Move from WordPress, Wix, Joomla or other platforms to a faster, more modern, SEO-optimized Next.js site, without losing your Google rankings.",
+      "badge1": "Faster site",
+      "badge2": "SEO preserved",
+      "badge3": "Security",
+      "cta": "Request a quote"
     },
     "intro": {
-      "title": "Why Is It Time to Redesign and Migrate Your Website?",
-      "content": "In a fast-evolving digital world, a website built a few years ago may no longer meet modern standards. WordPress, Wix, Joomla, and similar platforms were a great choice in the past, but today there are more advanced technologies offering incomparably better performance, security, and user experience.",
-      "oldPlatforms": {
-        "title": "Problems with Old Platforms",
-        "item1": "Slow page loading (3-10 seconds)",
-        "item2": "Poor performance on mobile devices",
-        "item3": "Security risks and frequent vulnerabilities",
-        "item4": "An outdated design that doesn't follow modern trends",
-        "item5": "Poor SEO ranking on Google",
-        "item6": "Expensive maintenance and recurring plugin costs"
-      },
-      "nextjsBenefits": {
-        "title": "Benefits of Migrating to Next.js",
-        "item1": "Very fast loading speed (0.5-2 seconds)",
-        "item2": "A perfectly responsive design for every device",
-        "item3": "Top-tier security without extra plugins",
-        "item4": "A modern design with the latest UI/UX trends",
-        "item5": "Great SEO and a higher position in Google results",
-        "item6": "Lower maintenance costs"
+      "title": "When is it time for a redesign or migration?",
+      "p1": "A site built a few years ago often no longer meets today's standards: <strong>it loads slowly, looks poor on phones</strong> and is costly to maintain. A redesign refreshes the look, while a migration moves the site to modern technology.",
+      "p2": "We do both. You can keep your current design, refresh it or build a completely new one, while <strong>preserving your content and SEO rankings</strong>.",
+      "local": "We are an agency based in Niš, Serbia, doing website redesign and migration for clients in Serbia and abroad.",
+      "related": {
+        "lead": "See also:",
+        "website": "Website development",
+        "webshop": "Web shop development",
+        "seo": "SEO optimization"
       }
     },
-    "benefits": {
-      "title": "Key Benefits of Migrating to Next.js",
-      "items": [
-        {
-          "title": "Unmatched Performance",
-          "description": "Next.js uses cutting-edge technologies such as Server-Side Rendering (SSR), Static Site Generation (SSG), and Incremental Static Regeneration (ISR). This means your website loads at lightning speed, which directly impacts user satisfaction and conversion rate. Studies show that as many as 40% of users leave a website if it doesn't load within 3 seconds - with Next.js, your website loads in under a second."
-        },
-        {
-          "title": "Superior SEO and Visibility",
-          "description": "Google ranks fast websites higher in search results. Next.js enables server-side rendering, meaning search engines can index your content immediately, unlike traditional Single Page Applications. Automatic optimization of images, meta tags, and structured data ensures your website gets maximum visibility. Clients who migrate to Next.js see an average 30-50% increase in organic traffic."
-        },
-        {
-          "title": "A Perfect Mobile Experience",
-          "description": "More than 60% of internet traffic comes from mobile devices. Next.js delivers a perfectly responsive design that automatically adapts to every screen size. Progressive Web App (PWA) features let your website work even offline, send push notifications, and provide an experience that rivals native apps. A Google Core Web Vitals score of 90+ guaranteed."
-        },
-        {
-          "title": "Significant Cost Savings",
-          "description": "Eliminate the monthly cost of expensive WordPress plugins, themes, and add-ons. Clients save an average of €200-500 a year after migration."
-        },
-        {
-          "title": "Maximum Security",
-          "description": "WordPress websites are a frequent target for hackers due to their popularity and numerous plugin vulnerabilities. Next.js applications are significantly more secure because they don't rely on a traditional database setup and have no admin panel that can be hacked. No need for constant plugin updates or worrying about security patches. Built-in protection against XSS, CSRF, and SQL injection attacks. Automatic HTTPS and security best practices out of the box."
-        },
-        {
-          "title": "Better Conversion and Engagement",
-          "description": "A faster website means happier users and more conversions. Every 100ms reduction in load time results in a 1% increase in conversions. Modern animation and interactions create a memorable user experience. Real-time features, content personalization, and fast navigation between pages keep users engaged. Analytics show Next.js websites have a 25-40% lower bounce rate than traditional platforms."
-        }
-      ]
+    "compare": {
+      "oldTitle": "Problems with older platforms",
+      "newTitle": "What you get by moving to Next.js",
+      "old": {
+        "0": "Slow page loading",
+        "1": "Poor mobile experience",
+        "2": "Security risks from plugins and outdated versions",
+        "3": "Outdated design",
+        "4": "Ongoing plugin and maintenance costs"
+      },
+      "new": {
+        "0": "Fast page loading",
+        "1": "Responsive design for every device",
+        "2": "Security without relying on many plugins",
+        "3": "Modern design and user experience",
+        "4": "A solid SEO foundation and lower maintenance costs"
+      }
     },
-    "whyNextJS": {
-      "title": "Why Next.js Specifically?",
-      "subtitle": "Next.js is the advanced React framework used by global giants such as Netflix, Nike, Twitch, TikTok, Uber, and Hulu",
-      "features": [
-        {
-          "title": "Modern Technology",
-          "description1": "Next.js is built on React, the world's most popular JavaScript library. It uses the latest web standards and industry best practices. Unlike WordPress, which is built on 30-year-old PHP technology, Next.js represents the future of web development.",
-          "description2": "Automatic code splitting means users only download the code they need for the current page, drastically reducing load time. Image optimization automatically compresses and serves images in modern formats like WebP."
+    "why": {
+      "title": "Why migrate to Next.js",
+      "subtitle": "Next.js is a modern React framework for fast websites and web applications.",
+      "items": {
+        "0": {
+          "title": "Speed",
+          "description": "Pages are pre-generated and served from a CDN, and images are optimized automatically, so the site loads fast."
         },
-        {
-          "title": "Flexibility and Scalability",
-          "description1": "Next.js gives you full control over every aspect of your website. It isn't limited by themes and plugins the way WordPress is. You can implement any feature you can think of, from simple landing pages to complex web applications.",
-          "description2": "As your business grows, your website scales easily. Whether you have 100 or 10 million visitors a month, a Next.js website will run flawlessly. Automatic scaling on platforms like Vercel ensures you never lose visitors due to server downtime."
+        "1": {
+          "title": "SEO and visibility",
+          "description": "Search engines see your full content right away, and metadata, structure and speed are fully under our control."
         },
-        {
-          "title": "Incredible Performance",
-          "description1": "Next.js uses a hybrid approach that combines Static Site Generation (SSG) and Server-Side Rendering (SSR). Static pages are generated during the build process and served at lightning speed from a CDN around the world.",
-          "description2": "Prefetching technology automatically loads links visible on screen, so navigation between pages feels instant. Lazy loading ensures resources are only loaded when needed. The result? A Google PageSpeed Score of 95-100."
+        "2": {
+          "title": "Mobile experience",
+          "description": "A responsive design for phones and tablets, with good Core Web Vitals scores."
         },
-        {
-          "title": "Global Availability",
-          "description1": "Your website will be available to users around the world at incredible speed, thanks to Edge Network technology. Content is automatically distributed across hundreds of servers worldwide and served from the server closest to each visitor.",
-          "description2": "Internationalization (i18n) is built into Next.js, meaning you can easily create multi-language websites. Automatic language detection, SEO-friendly URLs for every language, and optimization for local markets."
+        "3": {
+          "title": "Security",
+          "description": "No reliance on dozens of plugins and a public admin panel as on classic platforms, so there are fewer vulnerabilities."
+        },
+        "4": {
+          "title": "Lower maintenance costs",
+          "description": "No theme and plugin subscriptions and no constant updates just to stay secure."
+        },
+        "5": {
+          "title": "Flexibility and growth",
+          "description": "From a landing page to a complex application, with multi-language support and easy scaling."
         }
-      ],
-      "cta": {
-        "title": "Join Thousands of Companies That Have Migrated to Next.js",
-        "button": "Start Your Transformation"
       }
     },
     "cta": {
-      "title": "Ready to Transform Your Website?",
-      "resultsTitle": "Results you can expect",
-      "results": [
-        "Dramatically faster load times",
-        "Improved SEO rankings",
-        "A modern, professional look",
-        "Better visitor conversion"
-      ],
+      "title": "Ready for a new website?",
       "subtitle": "Contact us for a free consultation",
+      "resultsTitle": "What you get",
+      "result1": "A faster site and better user experience",
+      "result2": "Preserved SEO rankings through proper redirects",
+      "result3": "A modern, professional design",
+      "result4": "A site that turns visitors into leads better",
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
     "process": {
-      "title": "Our Migration Process",
-      "steps": [
-        {
-          "title": "Analysis and Assessment",
-          "description": "We thoroughly analyze your current website - content, design, features, and SEO metrics."
+      "title": "How a website migration works",
+      "before": "Old site",
+      "after": "New site",
+      "steps": {
+        "0": {
+          "title": "Analysis and assessment",
+          "description": "We analyze your current site: content, design, functionality and SEO."
         },
-        {
-          "title": "Content Export and Backup",
-          "description": "We create a complete backup of your website and export all content - text, images, video, and the database."
+        "1": {
+          "title": "Backup and content export",
+          "description": "We make a full backup and export text, images, video and data."
         },
-        {
-          "title": "Design and Prototype",
-          "description": "We create a modern design that respects your brand while using the latest UI/UX trends."
+        "2": {
+          "title": "Design and prototype",
+          "description": "We create a modern design that respects your brand."
         },
-        {
-          "title": "Development and Migration",
-          "description": "We build the website in Next.js, implement every feature, and migrate the content."
+        "3": {
+          "title": "Development and migration",
+          "description": "We build the site in Next.js, implement features and move the content."
         },
-        {
-          "title": "Testing and Optimization",
-          "description": "We thoroughly test the website across every device and browser. We optimize performance for a maximum PageSpeed score."
+        "4": {
+          "title": "Testing and optimization",
+          "description": "We test across devices and browsers and optimize speed."
         },
-        {
-          "title": "Launch and Go-Live",
-          "description": "We deploy the website to a production server. We configure DNS and the custom domain. We monitor performance 24/7."
-        }
-      ],
-      "guarantee": {
-        "title": "Zero Downtime Guarantee",
-        "description": "Your current website remains fully functional throughout the entire migration. The switch to the new website happens instantly, with no interruption to your operations."
-      }
-    },
-    "performance": {
-      "title": "Real Performance, Measurable Results",
-      "subtitle": "This isn't just marketing talk - here's actual data from our clients after migration",
-      "metrics": [
-        {
-          "value": "-75%",
-          "title": "Load Time",
-          "description": "From 6.2s to 1.5s on average"
-        },
-        {
-          "value": "+45%",
-          "title": "Organic Traffic",
-          "description": "In the first 3 months after migration"
-        },
-        {
-          "value": "95+",
-          "title": "PageSpeed Score",
-          "description": "Google Lighthouse score"
-        }
-      ],
-      "comparison": {
-        "title": "Comparison: WordPress vs Next.js",
-        "wordpress": {
-          "title": "Typical WordPress Website",
-          "loadTime": "4-8 seconds",
-          "pageSpeed": "30-60",
-          "requests": "80-150",
-          "pageSize": "3-8 MB",
-          "security": "Weekly",
-          "mobile": "Poor"
-        },
-        "nextjs": {
-          "title": "Next.js Website",
-          "loadTime": "0.5-2 seconds",
-          "pageSpeed": "90-100",
-          "requests": "10-30",
-          "pageSize": "200-800 KB",
-          "security": "Automatic",
-          "mobile": "Excellent"
-        },
-        "labels": {
-          "loadTime": "Load time:",
-          "pageSpeed": "PageSpeed Score:",
-          "requests": "Server Requests:",
-          "pageSize": "Page Size:",
-          "hosting": "Monthly Hosting:",
-          "security": "Security Updates:",
-          "mobile": "Mobile Score:"
+        "5": {
+          "title": "Launch",
+          "description": "We deploy the site, set up the domain and redirects, and monitor the first weeks."
         }
       },
-      "cta": {
-        "text": "Every aspect is measured and documented. We offer a before/after analysis of your website.",
-        "button": "Request a Free Analysis"
+      "guarantee": {
+        "title": "No downtime",
+        "description": "Your current site stays live throughout the migration, and switching to the new one takes only a few minutes."
       }
     },
     "faq": {
-      "title": "Frequently Asked Questions",
-      "items": [
-        {
-          "question": "How long does the migration process take?",
-          "answer": "It depends on the size and complexity of the website. A small website (5-10 pages) can be migrated in 2-3 weeks. A medium website (20-50 pages) usually takes 4-6 weeks. A large website or e-commerce platform can take 8-12 weeks. We give you an exact timeline after the initial analysis."
+      "title": "Frequently asked questions about website redesign and migration",
+      "items": {
+        "0": {
+          "question": "How long does a website migration take?",
+          "answer": "It depends on size and complexity. A small site (5-10 pages) usually takes 2-3 weeks, a mid-sized one (20-50 pages) 4-6 weeks, and a large site or web shop 8-12 weeks. We give an exact timeline after the analysis."
         },
-        {
-          "question": "Will my website be unavailable during migration?",
-          "answer": "No! Your current website remains fully functional throughout the entire process. We build the new website on a staging server and test it thoroughly before launch. The switch from the old to the new website happens instantly, usually taking just a few minutes for DNS propagation."
+        "1": {
+          "question": "Will my site be unavailable during migration?",
+          "answer": "No. We build and test the new site separately while the old one stays live. The switch happens in a few minutes, the time DNS propagation takes."
         },
-        {
-          "question": "What happens to my SEO ranking?",
-          "answer": "SEO is our priority! We implement 301 redirects for every old URL, preserve all meta tags and structured data, and optimize technical SEO. In most cases, clients see improved SEO rankings after migration thanks to better performance and Core Web Vitals. We offer 90 days of SEO monitoring after launch."
+        "2": {
+          "question": "What happens to my SEO rankings?",
+          "answer": "SEO is a priority for us. We set up 301 redirects from old to new URLs, keep metadata and structured data and check technical SEO. After launch we offer ranking monitoring during the first months."
         },
-        {
+        "3": {
           "question": "Can I keep my current design?",
-          "answer": "Absolutely! You can choose between three options: (1) Identical transfer - we keep the current design pixel-perfect, (2) Refresh - we keep the structure but modernize the elements, or (3) Complete redesign - we create a brand-new modern design. Most clients choose option 2 for the best balance."
+          "answer": "Yes. You can choose an identical design transfer, a refresh (same structure, more modern elements) or a completely new design."
         },
-        {
+        "4": {
           "question": "How much does migration cost?",
-          "answer": "The price depends on the scope of work. A small website starts at €1,500, a medium website €3,000-€6,000, and large, complex projects or e-commerce can be €8,000+. We offer a free estimate after analyzing your website. Payment is split across several stages (deposit, milestones, final payment)."
+          "answer": "Roughly, a small site starts from around 1,500 EUR, a mid-sized one is around 3,000-6,000 EUR, and a large site or web shop starts from around 8,000 EUR. We give an exact price after analyzing your site, with payment in phases."
         },
-        {
-          "question": "Can I update the website after migration?",
-          "answer": "Yes! We can integrate a headless CMS such as Sanity, Contentful, or Strapi, which lets you easily update content just like in WordPress. Alternatively, we offer maintenance packages where we handle updates for you. We also provide video tutorials and documentation."
+        "5": {
+          "question": "Can I update the site after migration?",
+          "answer": "Yes. We can connect a headless CMS (e.g. Sanity, Contentful or Strapi) so you can edit content as easily as in WordPress, or we can make changes for you within a maintenance plan."
         },
-        {
-          "question": "What happens to images and video files?",
-          "answer": "All media is migrated and automatically optimized. The Next.js Image component automatically compresses images, generates responsive versions, and serves them in modern formats (WebP, AVIF). Video files can be hosted on your own server or migrated to cloud storage (Cloudinary, AWS S3) for better performance."
+        "6": {
+          "question": "What gets moved from the old site?",
+          "answer": "Text, images, video, blog posts with categories, contact forms, integrations (analytics, newsletter, CRM) and other services you use. Images are optimized automatically."
         },
-        {
+        "7": {
           "question": "Do I keep control of my domain?",
-          "answer": "Completely! You retain ownership of the domain. We simply update the DNS records to point to the new server. You can use any domain registrar (GoDaddy, Namecheap, Cloudflare, etc.). We'll help you with DNS configuration and the SSL certificate."
+          "answer": "Yes. The domain stays yours, and we only set up the DNS records and SSL certificate. You can use any domain registrar."
         },
-        {
+        "8": {
           "question": "What if I find a bug after launch?",
-          "answer": "We offer 30 days of free post-launch support. Any bugs or issues that arise during this period will be fixed at no extra cost. After that, you can choose between hourly support or a monthly maintenance package."
-        },
-        {
-          "question": "Can I keep my blog and existing posts?",
-          "answer": "Of course! All blog posts, categories, tags, and comments will be migrated. We can integrate a CMS for easy future blog posts, or implement a Markdown-based blog system. The URL structure can stay the same for SEO purposes (/blog/post-name) or be optimized."
-        },
-        {
-          "question": "Will my forms and integrations still work?",
-          "answer": "Yes! We migrate all contact forms, newsletter signup forms, payment integrations, CRM connections (HubSpot, Salesforce), email marketing (Mailchimp), analytics (Google Analytics, Meta Pixel), and every other third-party service you use."
+          "answer": "We offer 30 days of free post-launch support: all bugs within the agreed scope are fixed at no extra charge. After that you can choose hourly support or monthly maintenance."
         }
-      ]
+      }
     }
   }
 }
