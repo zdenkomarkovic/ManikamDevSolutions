@@ -43,20 +43,18 @@ export default function MarketingPaketTimeline() {
   const card = (i: number) => (
     <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#1f1610] via-[#14171f] to-[#0e1117] shadow-2xl shadow-black/60">
       <div className="flex items-center justify-between bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-white">
-        <span className="text-sm font-semibold uppercase tracking-widest">
-          {m("monthLabel")} {i + 1}
-        </span>
+        <span className="text-xs font-semibold uppercase tracking-widest md:text-sm">{m(`steps.${i}.tag`)}</span>
         <span className="text-sm font-medium opacity-90">{i + 1} / {MONTHS}</span>
       </div>
       <div className="flex-1 p-6 md:p-8">
-        <h3 className="mb-4 text-2xl md:text-3xl font-bold text-white">{m(`months.${i}.title`)}</h3>
+        <h3 className="mb-4 text-2xl md:text-3xl font-bold text-white">{m(`steps.${i}.title`)}</h3>
         <ul className="space-y-3">
           {[0, 1, 2].map((j) => (
             <li key={j} className="flex items-start gap-3 text-sm md:text-base text-gray-200">
               <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-xs text-orange-400">
                 <FaCheck />
               </span>
-              {m(`months.${i}.items.${j}`)}
+              {m(`steps.${i}.items.${j}`)}
             </li>
           ))}
         </ul>

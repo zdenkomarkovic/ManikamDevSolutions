@@ -80,40 +80,43 @@
       }
     },
     "timeline": {
-      "title": "Kako izgledaju prva 4 meseca saradnje",
-      "note": "Okvirni tok saradnje, prilagođava se vašem biznisu.",
-      "monthLabel": "Mesec",
-      "months": {
+      "title": "Kako izgleda naša saradnja",
+      "note": "Aktivnosti teku paralelno tokom saradnje i prilagođavaju se vašem biznisu.",
+      "steps": {
         "0": {
-          "title": "Priprema i strategija",
+          "title": "Uvodni sastanak i strategija",
+          "tag": "Na početku saradnje",
           "items": {
-            "0": "Sastanak i definisanje ciljeva",
-            "1": "Plan sadržaja i priprema profila",
-            "2": "Dogovor o sajtu: novi ili redizajn"
+            "0": "Definišemo ciljeve i ton komunikacije",
+            "1": "Pravimo plan sadržaja i pripremamo profile",
+            "2": "Dogovaramo sajt: novi ili redizajn"
           }
         },
         "1": {
-          "title": "Pokretanje",
+          "title": "Sadržaj i objave",
+          "tag": "Tokom cele saradnje",
           "items": {
-            "0": "Redovne objave na Facebook-u i Instagramu",
-            "1": "Pokretanje oglasa na društvenim mrežama",
-            "2": "Pokretanje Google Ads kampanja"
+            "0": "Pravimo postove, Stories i Reels",
+            "1": "Vi pregledate i odobravate sadržaj pre objave",
+            "2": "Redovno objavljujemo i odgovaramo na komentare i poruke"
           }
         },
         "2": {
-          "title": "Praćenje i optimizacija",
+          "title": "Oglasi i kampanje",
+          "tag": "Tokom cele saradnje",
           "items": {
-            "0": "Analiza rezultata kampanja",
-            "1": "Testiranje oglasa i prilagođavanje budžeta",
-            "2": "Prilagođavanje sadržaja angažmanu"
+            "0": "Vodimo Facebook i Instagram oglase",
+            "1": "Vodimo Google Ads kampanje",
+            "2": "Testiramo oglase i prilagođavamo budžet"
           }
         },
         "3": {
-          "title": "Rezultati i nastavak",
+          "title": "Izveštaji i optimizacija",
+          "tag": "Svakog meseca",
           "items": {
-            "0": "Detaljan izveštaj o rezultatima",
-            "1": "Dogovor o nastavku saradnje",
-            "2": "Sajt ostaje vaše vlasništvo"
+            "0": "Mesečni izveštaj sa ključnim metrikama",
+            "1": "Analiza rezultata i preporuke",
+            "2": "Prilagođavanje strategije rezultatima"
           }
         }
       }

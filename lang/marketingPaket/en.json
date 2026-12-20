@@ -80,40 +80,43 @@
       }
     },
     "timeline": {
-      "title": "What the first 4 months look like",
-      "note": "An indicative course of cooperation, adapted to your business.",
-      "monthLabel": "Month",
-      "months": {
+      "title": "How our cooperation works",
+      "note": "Activities run in parallel throughout the cooperation and adapt to your business.",
+      "steps": {
         "0": {
-          "title": "Preparation and strategy",
+          "title": "Kickoff meeting and strategy",
+          "tag": "At the start",
           "items": {
-            "0": "A kickoff meeting and goal setting",
-            "1": "Content plan and profile preparation",
-            "2": "Agreeing on the website: new or redesign"
+            "0": "We define goals and tone of voice",
+            "1": "We build a content plan and prepare profiles",
+            "2": "We agree on the website: new or redesign"
           }
         },
         "1": {
-          "title": "Launch",
+          "title": "Content and posting",
+          "tag": "Throughout the cooperation",
           "items": {
-            "0": "Regular Facebook and Instagram posts",
-            "1": "Launching social media ads",
-            "2": "Launching Google Ads campaigns"
+            "0": "We create posts, Stories and Reels",
+            "1": "You review and approve content before posting",
+            "2": "We post regularly and reply to comments and messages"
           }
         },
         "2": {
-          "title": "Tracking and optimization",
+          "title": "Ads and campaigns",
+          "tag": "Throughout the cooperation",
           "items": {
-            "0": "Analyzing campaign results",
-            "1": "Testing ads and adjusting budgets",
-            "2": "Adapting content to engagement"
+            "0": "We run Facebook and Instagram ads",
+            "1": "We run Google Ads campaigns",
+            "2": "We test ads and adjust budgets"
           }
         },
         "3": {
-          "title": "Results and next steps",
+          "title": "Reports and optimization",
+          "tag": "Every month",
           "items": {
-            "0": "A detailed results report",
-            "1": "Agreeing on continued cooperation",
-            "2": "The website stays your property"
+            "0": "A monthly report with key metrics",
+            "1": "Analysis of results and recommendations",
+            "2": "Adjusting the strategy based on results"
           }
         }
       }
