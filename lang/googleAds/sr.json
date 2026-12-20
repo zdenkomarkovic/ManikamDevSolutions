@@ -5,11 +5,12 @@
       "description": "Google Ads kampanje koje donose upite i prodaju, uz praćenje konverzija i redovne izveštaje. Zatražite ponudu."
     },
     "hero": {
-      "title": "Google Oglašavanje",
-      "subtitle": "Povećajte svoju online vidljivost i prodaju uz stručno vođene Google Ads kampanje",
-      "badge1": "Google Ads Eksperti",
-      "badge2": "Maksimalan ROI",
-      "badge3": "Dokazani Rezultati"
+      "title": "Google Ads Oglašavanje",
+      "subtitle": "Google Ads kampanje za firme u Srbiji i regionu: Search, Shopping, YouTube i Performance Max, uz praćenje konverzija i mesečne izveštaje.",
+      "badge1": "Google Partner",
+      "badge2": "Praćenje konverzija",
+      "badge3": "Mesečni izveštaji",
+      "cta": "Zatražite ponudu"
     },
     "trust": {
       "title": "Zvanični Google Partner",
@@ -18,8 +19,15 @@
       "note": "Klikom na Google Partner bedž možete proveriti naš status i posetiti naš profil na Google-u."
     },
     "intro": {
-      "title": "Vaš Partner za Uspešno Google Oglašavanje",
-      "content": "Sa <strong>višegodišnjim iskustvom u digitalnom marketingu</strong>, naš tim stručnjaka za Google Ads pomaže kompanijama svih veličina da ostvare svoje poslovne ciljeve kroz precizno targetirane i optimizovane oglasne kampanje. Specijalizujemo se za kreiranje Google Ads strategija koje maksimizuju povrat ulaganja i donose merljive rezultate."
+      "title": "Google Ads agencija za firme koje žele upite i prodaju",
+      "content": "Google Ads (Google oglašavanje, PPC) prikazuje vaše oglase ljudima koji u tom trenutku <strong>aktivno traže vaš proizvod ili uslugu</strong>. Naš tim sa višegodišnjim iskustvom u digitalnom marketingu postavlja, vodi i optimizuje kampanje tako da budžet ide na klikove koji donose upite i prodaju, a rezultate pratimo kroz konverzije, a ne samo kroz klikove.",
+      "local": "Mi smo agencija iz Niša i vodimo Google Ads kampanje za klijente iz Srbije i inostranstva.",
+      "related": {
+        "lead": "Pogledajte i:",
+        "seo": "SEO optimizacija",
+        "website": "Izrada sajtova",
+        "social": "Upravljanje društvenim mrežama"
+      }
     },
     "services": {
       "title": "Naše usluge Google oglašavanja",
@@ -30,7 +38,7 @@
       },
       "display": {
         "title": "Display Kampanje",
-        "description": "Vizuelno privlačni oglasi na preko 2 miliona sajtova. Idealno za remarketing i građenje prepoznatljivosti brenda."
+        "description": "Vizuelno privlačni oglasi na milionima sajtova i aplikacija u Google Display mreži. Idealno za remarketing i građenje prepoznatljivosti brenda."
       },
       "youtube": {
         "title": "YouTube Oglašavanje",
@@ -54,7 +62,7 @@
       },
       "performanceMax": {
         "title": "Performance Max",
-        "description": "Najnoviji tip kampanje koji koristi AI za optimizaciju kroz sve Google kanale. Maksimalni doseg i performanse u jednoj kampanji."
+        "description": "Kampanja koja koristi Google-ovu automatizaciju za oglašavanje kroz sve Google kanale (Search, YouTube, Display, Gmail, Maps) iz jedne kampanje."
       },
       "local": {
         "title": "Lokalno Oglašavanje",
@@ -63,12 +71,12 @@
     },
     "cta": {
       "title": "Spremni da povećate svoju online prodaju?",
-      "resultsTitle": "Rezultati koje možete očekivati",
-      "result1": "Povećanje online prodaje za 200-400%",
-      "result2": "ROI od 300-500% u prvih 3 meseca",
+      "resultsTitle": "Šta dobijate",
+      "result1": "Kampanje usmerene na upite i prodaju, a ne samo na klikove",
+      "result2": "Praćenje konverzija i troška po upitu",
       "result3": "Precizno targetiranje vaše ciljne grupe",
-      "result4": "Smanjenje troškova po konverziji za 40-60%",
-      "subtitle": "Kontaktirajte nas za besplatnu analizu kampanje",
+      "result4": "Redovna optimizacija i mesečni izveštaji",
+      "subtitle": "Kontaktirajte nas za besplatnu konsultaciju",
       "phone": "+381641967267",
       "email": "manikamwebsolutions@gmail.com"
     },
@@ -84,7 +92,7 @@
       },
       "tracking": {
         "title": "Detaljno Praćenje",
-        "description": "Najdetaljnije mogućnosti praćenja rezultata od svih oglasnih platformi. Svaki trošak, svaka konverzija - sve je transparentno."
+        "description": "Pratite klikove, pozive, upite i prodaju. Svaki trošak i svaka konverzija su merljivi i transparentni, pa uvek znate šta vam donosi rezultat."
       },
       "momentTitle": "Ključni Moment",
       "momentDescription": "Kada neko pretražuje Google za proizvod ili uslugu koju nudite, vi možete biti prva kompanija koju vide. To je trenutak kada je potencijalni klijent najspremniji za kupovinu - aktivno traži rešenje za svoj problem.",
@@ -94,7 +102,7 @@
       "title": "Zašto klijenti biraju naše Google Ads usluge?",
       "expertise": {
         "title": "Dokazana Stručnost",
-        "description": "Naš tim Google Ads stručnjaka upravlja kampanjama sa budžetima od nekoliko stotina do više hiljada evra mesečno, uvek postižući optimalne rezultate."
+        "description": "Naš tim Google Ads stručnjaka upravlja kampanjama sa budžetima od nekoliko stotina do više hiljada evra mesečno, uz fokus na merljive rezultate."
       },
       "transparency": {
         "title": "Transparentno Poslovanje",
@@ -113,34 +121,34 @@
       "title": "Kako izgleda proces Google Ads kampanje?",
       "step1": {
         "title": "Analiza i strategija",
-        "description": "Detaljno analiziramo vaš biznis, konkurenciju, ciljnu grupu i postavljamo jasne, merljive ciljeve kampanje. Istražujemo tržište, analiziramo konkurentske kampanje i kreiramo strategiju koja će vašu kampanju izdvojiti. Ova faza je ključna jer nam pomaže da razumemo vašu viziju i kreiramo kampanju koja će doneti maksimalne rezultate."
+        "description": "Analiziramo vaš biznis, konkurenciju i ciljnu grupu i postavljamo jasne, merljive ciljeve kampanje."
       },
       "step2": {
         "title": "Istraživanje ključnih reči",
-        "description": "Pronalazimo najrelevantnije ključne reči sa najboljim potencijalom za konverziju, analizirajući obim pretrage i konkurenciju. Koristimo profesionalne alate za istraživanje ključnih reči i kreiramo listu termina koji će privući kvalitetnu posetu. Fokusiramo se na long-tail ključne reči koje imaju veći potencijal za konverziju."
+        "description": "Pronalazimo ključne reči sa najboljim potencijalom za konverziju, uz fokus na long-tail upite koje kupci stvarno kucaju."
       },
       "step3": {
         "title": "Kreiranje kampanje",
-        "description": "Postavljamo kampanju u Google Ads nalogu, kreiramo atraktivne oglase, podešavamo budžet i targetiranje. Kreiramo različite verzije oglasa za A/B testiranje, postavljamo geografsko i demografsko targetiranje, i optimizujemo landing stranice za maksimalnu konverziju. Sve je prilagođeno vašim specifičnim potrebama."
+        "description": "Postavljamo kampanju, pišemo oglase u više verzija za testiranje, podešavamo budžet i targetiranje i pripremamo landing stranice."
       },
       "step4": {
         "title": "Praćenje i optimizacija",
-        "description": "Dnevno pratimo performanse, testiramo različite verzije oglasa, optimizujemo ponude i kontinuirano unapređujemo rezultate. Analiziramo metrike kao što su CTR, conversion rate, cost per acquisition i ROI. Redovno prilagođavamo strategiju na osnovu podataka i tržišnih trendova."
+        "description": "Pratimo performanse, testiramo oglase i optimizujemo ponude, uz metrike kao što su CTR, stopa konverzije i trošak po konverziji."
       },
       "step5": {
         "title": "Izveštavanje i analiza",
-        "description": "Mesečno dobijate detaljan izveštaj sa svim ključnim metrikama i našim preporukama za sledeći period. Izveštaj uključuje analizu performansi, poređenje sa prethodnim periodima, konkurentsku analizu i konkretne preporuke za poboljšanje. Redovno organizujemo sastanke za diskusiju o rezultatima i strategiji."
+        "description": "Mesečno dobijate izveštaj sa ključnim metrikama, poređenjem sa prethodnim periodom i našim preporukama za naredni period."
       },
       "step6": {
         "title": "Kontinuirano poboljšanje",
-        "description": "Nudimo kontinuiranu optimizaciju i poboljšanje performansi kampanje. Pratimo najnovije Google Ads funkcionalnosti, testiramo nove pristupe i strategije, i prilagođavamo se promenama na tržištu. Tu smo da vam pomognemo sa bilo kakvim pitanjima ili potrebnim prilagođavanjima kampanje."
+        "description": "Nastavljamo da testiramo nove pristupe i prilagođavamo kampanju promenama na tržištu i novim Google Ads funkcijama."
       }
     },
     "faq": {
       "title": "Često postavljana pitanja o Google Ads oglašavanju",
       "q1": {
         "question": "Koliki budžet je potreban za Google Ads kampanju?",
-        "answer": "Minimalni preporučeni mesečni budžet zavisi od industrije i konkurencije, ali uglavnom kreće od 300-500 EUR mesečno. Za kompetitivnije oblasti može biti potrebno 1000+ EUR da bi se videli značajni rezultati. Tokom konsultacije analiziramo vašu industriju i konkurenciju da damo preciznu procenu optimalnog budžeta."
+        "answer": "Preporučeni mesečni budžet za same oglase zavisi od industrije i konkurencije, a obično kreće od oko 300-500 EUR. Za konkurentnije oblasti može biti potrebno 1000+ EUR da bi se videli značajni rezultati. Na konsultaciji analiziramo vašu industriju i konkurenciju i dajemo procenu optimalnog budžeta."
       },
       "q2": {
         "question": "Koliko brzo mogu videti rezultate?",
@@ -164,7 +172,11 @@
       },
       "q7": {
         "question": "Kako merite uspeh kampanje?",
-        "answer": "Merimo uspeh kroz ključne metrike kao što su ROI (povrat investicije), cost per acquisition (CPA), conversion rate, i kvalitet skora. Pored toga, pratimo i poslovne rezultate kao što su povećanje prodaje, generisanje leadova, i poboljšanje brand awareness-a. Redovno dostavljamo detaljne izveštaje sa analizom performansi i preporukama za poboljšanje."
+        "answer": "Merimo uspeh kroz ključne metrike kao što su broj konverzija, trošak po konverziji (CPA), stopa konverzije i Quality Score, a pratimo i poslovne rezultate: upite, pozive i prodaju. Redovno dostavljamo izveštaje sa analizom i preporukama za poboljšanje."
+      },
+      "q8": {
+        "question": "Šta je bolje: Google Ads ili SEO?",
+        "answer": "Google Ads donosi vidljivost odmah, ali plaćate svaki klik. SEO traje duže, ali dugoročno donosi besplatan organski saobraćaj. Najbolje rezultate obično daje kombinacija: oglasi za brze upite, a SEO za stabilan rast. Više o tome na stranici SEO optimizacija."
       }
     },
     "packages": {
@@ -182,7 +194,7 @@
         "feature3": "Istraživanje ključnih reči i analiza tržišta",
         "feature4": "Kreiranje oglasnih tekstova",
         "feature5": "Mesečni izveštaj o rezultatima kampanje",
-        "feature6": "Dnevna optimizacija budžeta i kampanja",
+        "feature6": "Redovna optimizacija budžeta i kampanja",
         "feature7": "Konsultacije 2 puta mesečno"
       },
       "professional": {
@@ -194,18 +206,18 @@
         "feature2": "Istraživanje ključnih reči i konkurentske analize",
         "feature3": "Napredno targetiranje publike i segmentacija",
         "feature4": "Nedeljne strateške konsultacije i preporuke",
-        "feature5": "Detaljno praćenje konkurencije u realnom vremenu",
+        "feature5": "Praćenje konkurencije",
         "feature6": "Mesečni izveštaj o rezultatima kampanje"
       },
       "premium": {
         "name": "Premium Paket",
         "tagline": "Za lidere tržišta koji žele da dominiraju",
         "campaigns": "Neograničen broj kampanja",
-        "cta": "Zakazite konsultacije",
+        "cta": "Zakažite konsultacije",
         "feature1": "Kompletna multi-channel strategija (Search, Display, YouTube, Shopping)",
         "feature2": "Konsultacije po potrebi",
         "feature3": "Optimizacija landing stranica",
-        "feature4": "24/7 monitoring kampanja i brze optimizacije",
+        "feature4": "Redovan monitoring kampanja i brze optimizacije",
         "feature5": "A/B testiranje oglasa i kreativa za bolje performanse"
       }
     }

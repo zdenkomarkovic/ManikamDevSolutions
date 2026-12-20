@@ -1,297 +1,92 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import { useMessages } from "@/lib/MessagesContext";
 
-const GoogleAdsProcess = () => {
-  const intl = useMessages();
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.1,
-      },
-    },
-  };
+const STEP_COUNT = 6;
 
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-      x: -20,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      x: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
+type StepProps = {
+  number: number;
+  title: string;
+  description: string;
+  reduceMotion: boolean;
+};
+
+const Step = ({ number, title, description, reduceMotion }: StepProps) => {
+  const ref = useRef<HTMLLIElement>(null);
+  // Korak se aktivira kad njegov vrh stigne u gornjih ~60% ekrana i ostaje aktivan.
+  const inView = useInView(ref, { once: true, margin: "0px 0px -40% 0px" });
+  const active = reduceMotion || inView;
 
   return (
-    <div className="mt-16 bg-gradient-to-br from-gray-300 via-gray-100 to-gray-300 rounded-2xl p-4 md:p-8 shadow-lg border border-gray-100">
-      <div className="flex justify-center mb-12">
-        <motion.h2
-          className="text-3xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          {intl.formatMessage({ id: "googleAds.process.title" })}
-        </motion.h2>
-      </div>
+    <li ref={ref} className="relative flex gap-5 md:gap-8 pb-10 last:pb-0">
       <motion.div
-        className="space-y-8"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
+        className={`relative z-10 flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-xl font-bold transition-colors duration-500 ${
+          active
+            ? "bg-gradient-to-r from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-500/40"
+            : "border border-white/20 bg-white/10 text-gray-400"
+        }`}
+        animate={reduceMotion ? undefined : { scale: active ? [1, 1.25, 1] : 1 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <motion.div
-          className="space-y-5"
-          variants={itemVariants}
-          whileHover={{
-            x: 10,
-            transition: { duration: 0.3 },
-          }}
-        >
-          <div className="flex gap-6 items-center">
-            <motion.div
-              className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              whileHover={{
-                scale: 1.1,
-                rotate: 5,
-                transition: { duration: 0.3 },
-              }}
-            >
-              1
-            </motion.div>
-            <motion.h3
-              className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: "googleAds.process.step1.title" })}
-            </motion.h3>
-          </div>
-          <motion.p
-            className=""
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "googleAds.process.step1.description" })}
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="space-y-5"
-          variants={itemVariants}
-          whileHover={{
-            x: 10,
-            transition: { duration: 0.3 },
-          }}
-        >
-          <div className="flex gap-6 items-center">
-            <motion.div
-              className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              whileHover={{
-                scale: 1.1,
-                rotate: 5,
-                transition: { duration: 0.3 },
-              }}
-            >
-              2
-            </motion.div>
-            <motion.h3
-              className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: "googleAds.process.step2.title" })}
-            </motion.h3>
-          </div>
-          <motion.p
-            className=""
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "googleAds.process.step2.description" })}
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="space-y-5"
-          variants={itemVariants}
-          whileHover={{
-            x: 10,
-            transition: { duration: 0.3 },
-          }}
-        >
-          <div className="flex gap-6 items-center">
-            <motion.div
-              className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              whileHover={{
-                scale: 1.1,
-                rotate: 5,
-                transition: { duration: 0.3 },
-              }}
-            >
-              3
-            </motion.div>
-            <motion.h3
-              className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: "googleAds.process.step3.title" })}
-            </motion.h3>
-          </div>
-          <motion.p
-            className=""
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "googleAds.process.step3.description" })}
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="space-y-5"
-          variants={itemVariants}
-          whileHover={{
-            x: 10,
-            transition: { duration: 0.3 },
-          }}
-        >
-          <div className="flex gap-6 items-center">
-            <motion.div
-              className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              whileHover={{
-                scale: 1.1,
-                rotate: 5,
-                transition: { duration: 0.3 },
-              }}
-            >
-              4
-            </motion.div>
-            <motion.h3
-              className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: "googleAds.process.step4.title" })}
-            </motion.h3>
-          </div>
-          <motion.p
-            className=""
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "googleAds.process.step4.description" })}
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="space-y-5"
-          variants={itemVariants}
-          whileHover={{
-            x: 10,
-            transition: { duration: 0.3 },
-          }}
-        >
-          <div className="flex gap-6 items-center">
-            <motion.div
-              className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              whileHover={{
-                scale: 1.1,
-                rotate: 5,
-                transition: { duration: 0.3 },
-              }}
-            >
-              5
-            </motion.div>
-            <motion.h3
-              className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: "googleAds.process.step5.title" })}
-            </motion.h3>
-          </div>
-          <motion.p
-            className=""
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "googleAds.process.step5.description" })}
-          </motion.p>
-        </motion.div>
-
-        <motion.div
-          className="space-y-5"
-          variants={itemVariants}
-          whileHover={{
-            x: 10,
-            transition: { duration: 0.3 },
-          }}
-        >
-          <div className="flex gap-6 items-center">
-            <motion.div
-              className="flex-shrink-0 w-12 h-12 bg-gradient-to-r from-orange-600 to-orange-400 rounded-full flex items-center justify-center text-white font-bold text-xl"
-              whileHover={{
-                scale: 1.1,
-                rotate: 5,
-                transition: { duration: 0.3 },
-              }}
-            >
-              6
-            </motion.div>
-            <motion.h3
-              className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-              whileHover={{
-                scale: 1.02,
-                transition: { duration: 0.2 },
-              }}
-            >
-              {intl.formatMessage({ id: "googleAds.process.step6.title" })}
-            </motion.h3>
-          </div>
-          <motion.p
-            transition={{ duration: 0.4, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "googleAds.process.step6.description" })}
-          </motion.p>
-        </motion.div>
+        {number}
       </motion.div>
-    </div>
+      <motion.div
+        className="pt-1 md:pt-2"
+        animate={{ opacity: active ? 1 : 0.45, x: active || reduceMotion ? 0 : 12 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+      >
+        <h3 className="text-lg md:text-xl font-bold text-white">{title}</h3>
+        <p className="mt-2 text-sm md:text-base leading-relaxed text-gray-400">{description}</p>
+      </motion.div>
+    </li>
   );
 };
 
-export default GoogleAdsProcess;
+export default function GoogleAdsProcess() {
+  const intl = useMessages();
+  const reduceMotion = useReducedMotion() ?? false;
+  const listRef = useRef<HTMLOListElement>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 60%", "end 60%"],
+  });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
+
+  return (
+    <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-12">
+      <h2 className="mb-10 md:mb-14 text-center text-2xl md:text-5xl font-extrabold tracking-tight text-white">
+        {intl.formatMessage({ id: "googleAds.process.title" })}
+      </h2>
+
+      <ol ref={listRef} className="relative m-0 mx-auto max-w-3xl list-none p-0">
+        <span
+          aria-hidden="true"
+          className="absolute left-[22px] top-6 bottom-6 w-1 rounded-full bg-white/10"
+        />
+        <motion.span
+          aria-hidden="true"
+          className="absolute left-[22px] top-6 bottom-6 w-1 origin-top rounded-full bg-gradient-to-b from-orange-600 to-orange-400"
+          style={{ scaleY: reduceMotion ? 1 : progress }}
+        />
+        {Array.from({ length: STEP_COUNT }, (_, i) => i + 1).map((n) => (
+          <Step
+            key={n}
+            number={n}
+            title={intl.formatMessage({ id: `googleAds.process.step${n}.title` })}
+            description={intl.formatMessage({ id: `googleAds.process.step${n}.description` })}
+            reduceMotion={reduceMotion}
+          />
+        ))}
+      </ol>
+    </div>
+  );
+}

@@ -1,222 +1,87 @@
 "use client";
 
-import React from "react";
 import { motion } from "framer-motion";
-import {
-  FaRocket,
-  FaChartLine,
-  FaBullseye,
-  FaDollarSign,
-} from "react-icons/fa";
+import { FaCheck, FaPhone, FaEnvelope } from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
 
-// Declare gtag_report_conversion function type
 declare global {
   interface Window {
     gtag_report_conversion?: (url: string) => boolean;
   }
 }
 
-const GoogleAdsCTA = () => {
+export default function GoogleAdsCTA() {
   const intl = useMessages();
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const buttonVariants = {
-    hidden: {
-      opacity: 0,
-      scale: 0.8,
-    },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut",
-      },
-    },
-  };
+  const phone = intl.formatMessage({ id: "googleAds.cta.phone" });
+  const email = intl.formatMessage({ id: "googleAds.cta.email" });
+  const items = [1, 2, 3, 4].map((n) => intl.formatMessage({ id: `googleAds.cta.result${n}` }));
 
   return (
-    <>
-      <div className="text-gray-50 bg-gradient-to-br from-gray-700 via-gray-500 to-gray-200 rounded-2xl py-3 md:p-6 text-center">
-        <div className="flex justify-center mb-3 md:mb-5">
-          <motion.h2
-            className="text-2xl md:text-4xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-            initial={{ opacity: 0, y: -30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
+    <div
+      id="kontakt"
+      className="relative scroll-mt-24 overflow-hidden rounded-3xl border border-orange-500/30 bg-gradient-to-br from-[#1a1410] via-[#12151c] to-[#0b0d12] p-6 md:p-14"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-orange-500/25 blur-[110px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-orange-600/15 blur-[110px]"
+      />
+
+      <div className="relative grid items-center gap-10 md:grid-cols-2 md:gap-14">
+        <div>
+          <h2 className="mb-3 text-3xl md:text-5xl font-extrabold leading-tight tracking-tight text-white">
             {intl.formatMessage({ id: "googleAds.cta.title" })}
-          </motion.h2>
+          </h2>
+          <p className="mb-8 text-base md:text-lg text-gray-300">
+            {intl.formatMessage({ id: "googleAds.cta.subtitle" })}
+          </p>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-orange-400">
+            {intl.formatMessage({ id: "googleAds.cta.resultsTitle" })}
+          </h3>
+          <ul className="space-y-3">
+            {items.map((text, i) => (
+              <motion.li
+                key={i}
+                className="flex items-start gap-3 text-gray-200"
+                initial={{ opacity: 0, x: -16 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
+              >
+                <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-orange-500/20 text-xs text-orange-400">
+                  <FaCheck />
+                </span>
+                {text}
+              </motion.li>
+            ))}
+          </ul>
         </div>
-        <motion.div
-          className="grid md:grid-cols-2 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-        >
-          <motion.div className="md:space-y-8 md:px-20" variants={itemVariants}>
-            <div>
-              <h3 className="text-xl font-bold mb-4">
-                {intl.formatMessage({ id: "googleAds.cta.resultsTitle" })}
-              </h3>
-              <motion.ul
-                className="space-y-1 md:space-y-3 mx-auto w-fit"
-                variants={containerVariants}
-              >
-                <motion.li
-                  className="flex items-center"
-                  variants={itemVariants}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.2, rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <FaRocket className="mr-3 text-orange-600" />
-                  </motion.div>
-                  {intl.formatMessage({ id: "googleAds.cta.result1" })}
-                </motion.li>
-                <motion.li
-                  className="flex items-center"
-                  variants={itemVariants}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.2, rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <FaChartLine className="mr-3 text-orange-600" />
-                  </motion.div>
-                  {intl.formatMessage({ id: "googleAds.cta.result2" })}
-                </motion.li>
-                <motion.li
-                  className="flex items-center"
-                  variants={itemVariants}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.2, rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <FaBullseye className="mr-3 text-orange-600" />
-                  </motion.div>
-                  {intl.formatMessage({ id: "googleAds.cta.result3" })}
-                </motion.li>
-                <motion.li
-                  className="flex items-center"
-                  variants={itemVariants}
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.2, rotate: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <FaDollarSign className="mr-3 text-orange-600" />
-                  </motion.div>
-                  {intl.formatMessage({ id: "googleAds.cta.result4" })}
-                </motion.li>
-              </motion.ul>
-            </div>
-          </motion.div>
 
-          <motion.div variants={itemVariants}>
-            <p className="mb-4 text-2xl md:text-3xl font-bold px-2">
-              {intl.formatMessage({ id: "googleAds.cta.subtitle" })}
-            </p>
-
-            <motion.div
-              className="flex flex-col gap-4 justify-center items-center"
-              variants={containerVariants}
-            >
-              {/* Phone Call Button */}
-              <motion.a
-                href={`tel:${intl.formatMessage({ id: "googleAds.cta.phone" })}`}
-                onClick={() => {
-                  if (window.gtag_report_conversion) {
-                    window.gtag_report_conversion?.(`tel:${intl.formatMessage({ id: "googleAds.cta.phone" })}`);
-                  }
-                }}
-                className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-2 md:px-8 py-1 md:py-3 rounded-xl text-base md:text-3xl font-semibold"
-                variants={buttonVariants}
-                whileHover={{
-                  scale: 1.05,
-                  y: -5,
-                  boxShadow: "0 10px 25px rgba(249, 115, 22, 0.4)",
-                }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-              >
-                <motion.svg
-                  className="w-6 h-6 md:w-8 md:h-8"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />
-                </motion.svg>
-                <span className="block text-lg md:text-2xl font-normal">
-                  {intl.formatMessage({ id: "googleAds.cta.phone" })}
-                </span>
-              </motion.a>
-
-              {/* Email Button */}
-              <motion.a
-                href={`mailto:${intl.formatMessage({ id: "googleAds.cta.email" })}`}
-                className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-2 md:px-8 py-1 md:py-3 rounded-xl text-base md:text-3xl font-semibold"
-                variants={buttonVariants}
-                whileHover={{
-                  scale: 1.05,
-                  y: -5,
-                  boxShadow: "0 10px 25px rgba(249, 115, 22, 0.4)",
-                }}
-                whileTap={{ scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-              >
-                <motion.svg
-                  className="w-6 h-6 md:w-8 md:h-8"
-                  fill="currentColor"
-                  viewBox="0 0 20 20"
-                  whileHover={{ rotate: 360 }}
-                  transition={{ duration: 0.6 }}
-                >
-                  <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
-                  <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
-                </motion.svg>
-
-                <span className="block text-lg md:text-2xl font-normal">
-                  {intl.formatMessage({ id: "googleAds.cta.email" })}
-                </span>
-              </motion.a>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+        <div className="flex flex-col gap-4">
+          <a
+            href={`tel:${phone}`}
+            onClick={() => window.gtag_report_conversion?.(`tel:${phone}`)}
+            className="group flex items-center gap-4 rounded-2xl bg-gradient-to-r from-orange-600 to-orange-400 p-5 text-white shadow-xl shadow-orange-600/30 transition hover:-translate-y-1 hover:shadow-orange-500/50"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 text-xl">
+              <FaPhone />
+            </span>
+            <span className="text-xl md:text-3xl font-bold">{phone}</span>
+          </a>
+          <a
+            href={`mailto:${email}`}
+            className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.05] p-5 text-white backdrop-blur transition hover:-translate-y-1 hover:border-orange-400/60"
+          >
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500/20 text-xl text-orange-400">
+              <FaEnvelope />
+            </span>
+            <span className="break-all text-base md:text-xl font-semibold">{email}</span>
+          </a>
+        </div>
       </div>
-    </>
+    </div>
   );
-};
-
-export default GoogleAdsCTA;
+}

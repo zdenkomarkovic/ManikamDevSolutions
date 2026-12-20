@@ -2,229 +2,73 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import type { IconType } from "react-icons";
+import {
+  FaSearch,
+  FaImages,
+  FaYoutube,
+  FaShoppingCart,
+  FaRedo,
+  FaMobileAlt,
+  FaMagic,
+  FaBolt,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
+
+const SERVICES: { id: string; Icon: IconType }[] = [
+  { id: "search", Icon: FaSearch },
+  { id: "display", Icon: FaImages },
+  { id: "youtube", Icon: FaYoutube },
+  { id: "shopping", Icon: FaShoppingCart },
+  { id: "remarketing", Icon: FaRedo },
+  { id: "app", Icon: FaMobileAlt },
+  { id: "smart", Icon: FaMagic },
+  { id: "performanceMax", Icon: FaBolt },
+  { id: "local", Icon: FaMapMarkerAlt },
+];
 
 const GoogleAdsServices = () => {
   const intl = useMessages();
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.2,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-      scale: 0.9,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut",
-      },
-    },
-  };
 
   return (
-    <div className="mt-16 bg-gradient-to-br from-gray-900 via-gray-700 to-orange-600 rounded-2xl p-4 md:p-8 shadow-lg border border-gray-100">
-      <div className="flex justify-center mb-8">
-        <motion.h2
-          className="text-3xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
+    <div>
+      <div className="mb-10 md:mb-14 text-center">
+        <h2 className="mb-4 text-2xl md:text-5xl font-extrabold tracking-tight text-white">
           {intl.formatMessage({ id: "googleAds.services.title" })}
-        </motion.h2>
+        </h2>
+        <p className="mx-auto max-w-3xl text-base md:text-lg text-gray-400">
+          {intl.formatMessage({ id: "googleAds.services.subtitle" })}
+        </p>
       </div>
-      <motion.p
-        className="text-center text-gray-100 mb-12 max-w-3xl mx-auto"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        viewport={{ once: true }}
-      >
-        {intl.formatMessage({ id: "googleAds.services.subtitle" })}
-      </motion.p>
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.search.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.search.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.display.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.display.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.youtube.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.youtube.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.shopping.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.shopping.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.remarketing.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.remarketing.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.app.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.app.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.smart.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.smart.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.performanceMax.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.performanceMax.description" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-4 md:p-6 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.05,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(0, 0, 0, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-2 inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-            {intl.formatMessage({ id: "googleAds.services.local.title" })}
-          </h3>
-          <p className="">
-            {intl.formatMessage({ id: "googleAds.services.local.description" })}
-          </p>
-        </motion.div>
-      </motion.div>
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        {SERVICES.map(({ id, Icon }, index) => (
+          <motion.div
+            key={id}
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: (index % 3) * 0.1, ease: "easeOut" }}
+            viewport={{ once: true, amount: 0.25 }}
+            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-orange-500/0 blur-2xl transition-colors duration-300 group-hover:bg-orange-500/25"
+            />
+            <div className="relative">
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-xl text-white shadow-lg shadow-orange-600/25">
+                <Icon />
+              </div>
+              <h3 className="mb-2 text-lg font-bold text-white">
+                {intl.formatMessage({ id: `googleAds.services.${id}.title` })}
+              </h3>
+              <p className="text-sm leading-relaxed text-gray-400">
+                {intl.formatMessage({ id: `googleAds.services.${id}.description` })}
+              </p>
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 };

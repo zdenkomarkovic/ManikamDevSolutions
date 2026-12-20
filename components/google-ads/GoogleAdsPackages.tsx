@@ -2,153 +2,102 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { FaCheck } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { contactHref } from "@/locales/localeLinks";
-import { Check } from "lucide-react";
+
+const PACKAGES = [
+  { id: "starter", popular: false },
+  { id: "professional", popular: true },
+  { id: "premium", popular: false },
+];
 
 const GoogleAdsPackages = () => {
   const intl = useMessages();
   const locale = useCurrentLocale();
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 50,
-      scale: 0.95,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
-  const packages = [
-    {
-      id: "starter",
-      popular: false,
-    },
-    {
-      id: "professional",
-      popular: true,
-    },
-    {
-      id: "premium",
-      popular: false,
-    },
-  ];
+  const m = (id: string) => intl.formatMessage({ id: `googleAds.packages.${id}` });
 
   return (
-    <div className="mt-16 bg-gradient-to-br from-gray-900 via-gray-700 to-orange-600 rounded-2xl p-4 md:p-8 shadow-lg border border-gray-100">
-      <div className="flex justify-center mb-4">
-        <motion.h2
-          className="text-3xl md:text-4xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          {intl.formatMessage({ id: "googleAds.packages.title" })}
-        </motion.h2>
+    <div>
+      <div className="mb-12 md:mb-16 text-center">
+        <h2 className="mb-4 text-2xl md:text-5xl font-extrabold tracking-tight text-white">
+          {m("title")}
+        </h2>
+        <p className="mx-auto max-w-3xl text-base md:text-lg text-gray-400">{m("subtitle")}</p>
       </div>
 
-      <motion.p
-        className="text-center text-gray-100 mb-12 max-w-3xl mx-auto text-lg"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        viewport={{ once: true }}
-      >
-        {intl.formatMessage({ id: "googleAds.packages.subtitle" })}
-      </motion.p>
+      <div className="grid items-stretch gap-6 lg:grid-cols-3 lg:gap-8">
+        {PACKAGES.map((pkg, index) => {
+          const features = [1, 2, 3, 4, 5, 6, 7]
+            .map((n) => {
+              const key = `googleAds.packages.${pkg.id}.feature${n}`;
+              const text = intl.formatMessage({ id: key });
+              return text === key ? null : text;
+            })
+            .filter(Boolean) as string[];
 
-      <motion.div
-        className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        {packages.map((pkg) => (
-          <motion.div
-            key={pkg.id}
-            className={`relative p-6 md:p-8 bg-gradient-to-bl from-gray-300 via-gray-100 to-gray-300 rounded-xl shadow-xl ${
-              pkg.popular ? "ring-4 ring-orange-500" : ""
-            }`}
-            variants={cardVariants}
-            whileHover={{
-              scale: 1.03,
-              y: -10,
-              boxShadow: "0 20px 40px rgba(249, 115, 22, 0.3)",
-            }}
-            transition={{ duration: 0.3 }}
-          >
-            {pkg.popular && (
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-4 py-1 rounded-full text-sm font-bold">
-                {intl.formatMessage({ id: "googleAds.packages.popular" })}
-              </div>
-            )}
-
-            <h3 className="text-2xl md:text-3xl font-bold mb-2 bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
-              {intl.formatMessage({ id: `googleAds.packages.${pkg.id}.name` })}
-            </h3>
-
-            <p className="text-gray-600 mb-4 italic">
-              {intl.formatMessage({ id: `googleAds.packages.${pkg.id}.tagline` })}
-            </p>
-
-            <motion.a
-              href={contactHref(locale)}
-              className="block w-full text-center bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-lg font-semibold mb-6 hover:shadow-lg transition-all duration-300"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
+          return (
+            <motion.div
+              key={pkg.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.12, ease: "easeOut" }}
+              viewport={{ once: true, amount: 0.2 }}
+              className={`relative rounded-3xl ${
+                pkg.popular
+                  ? "bg-gradient-to-b from-orange-500 via-orange-600/60 to-orange-500/10 p-px lg:-my-4 shadow-2xl shadow-orange-600/20"
+                  : "border border-white/10"
+              }`}
             >
-              {intl.formatMessage({ id: `googleAds.packages.${pkg.id}.cta` })}
-            </motion.a>
+              <div
+                className={`flex h-full flex-col rounded-3xl p-6 md:p-8 ${
+                  pkg.popular ? "bg-[#12151c]" : "bg-white/[0.04] backdrop-blur"
+                }`}
+              >
+                {pkg.popular && (
+                  <span className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-orange-600 to-orange-400 px-4 py-1 text-xs font-bold tracking-wide text-white shadow-lg">
+                    {m("popular")}
+                  </span>
+                )}
+                <h3 className="mb-2 text-2xl font-bold text-white">{m(`${pkg.id}.name`)}</h3>
+                <p className="mb-6 text-sm md:text-base text-gray-400">{m(`${pkg.id}.tagline`)}</p>
+                <div className="mb-6 h-px w-full bg-gradient-to-r from-orange-500/60 via-white/10 to-transparent" />
 
-            <div className="space-y-3">
-              <h4 className="font-bold text-gray-900 mb-3">
-                {intl.formatMessage({ id: "googleAds.packages.included" })}
-              </h4>
-              <div className="flex items-start gap-2">
-                <Check className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
-                <span className="text-gray-700 text-sm leading-relaxed font-semibold">
-                  {intl.formatMessage({ id: `googleAds.packages.${pkg.id}.campaigns` })}
-                </span>
+                <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-orange-400">
+                  {m("included")}
+                </div>
+                <ul className="mb-8 flex-1 space-y-3">
+                  <li className="flex items-start gap-3 text-sm md:text-base font-semibold text-white">
+                    <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-orange-500/15 text-xs text-orange-400">
+                      <FaCheck />
+                    </span>
+                    {m(`${pkg.id}.campaigns`)}
+                  </li>
+                  {features.map((f, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm md:text-base text-gray-200">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-orange-500/15 text-xs text-orange-400">
+                        <FaCheck />
+                      </span>
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href={contactHref(locale)}
+                  className={`block rounded-xl px-6 py-3 text-center text-base font-semibold transition hover:-translate-y-0.5 ${
+                    pkg.popular
+                      ? "bg-gradient-to-r from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-600/30"
+                      : "border border-white/15 bg-white/[0.05] text-white hover:border-orange-400/60"
+                  }`}
+                >
+                  {m(`${pkg.id}.cta`)}
+                </a>
               </div>
-              {[1, 2, 3, 4, 5, 6, 7].map((num) => {
-                const featureKey = `googleAds.packages.${pkg.id}.feature${num}`;
-                const feature = intl.formatMessage({ id: featureKey });
-
-                // Skip if feature doesn't exist
-                if (feature === featureKey) return null;
-
-                return (
-                  <div key={num} className="flex items-start gap-2">
-                    <Check className="w-5 h-5 text-orange-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-gray-700 text-sm leading-relaxed">{feature}</span>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
+            </motion.div>
+          );
+        })}
+      </div>
     </div>
   );
 };
