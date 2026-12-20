@@ -9,7 +9,8 @@
       "subtitle": "Izrada web shopa po meri za firme u Srbiji i regionu: moderna online prodavnica sa plaćanjem karticama, upravljanjem zalihama i dostavom preko kurirskih službi. Brza, SEO optimizovana i spremna za prodaju 24/7.",
       "badge1": "E-commerce Eksperti",
       "badge2": "Integrisano Plaćanje",
-      "badge3": "SEO Optimizovano"
+      "badge3": "SEO Optimizovano",
+      "cta": "Zatražite ponudu"
     },
     "intro": {
       "title": "Izrada web shopa koji prodaje, a ne samo lepo izgleda",
@@ -60,7 +61,8 @@
         "timelineDays": "21-30 dana",
         "support": "Podrška:",
         "supportDuration": "6 meseci + prioritet"
-      }
+      },
+      "cta": "Zatražite ponudu"
     },
     "features": {
       "title": "Ključne funkcionalnosti našeg web shopa",

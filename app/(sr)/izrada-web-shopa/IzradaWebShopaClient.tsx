@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import HeroWebshop from "@/components/web-shop/HeroWebshop";
 import IntroWebshop from "@/components/web-shop/IntroWebshop";
@@ -22,153 +22,60 @@ type Props = {
   messages: Messages;
 };
 
-// Detektuj da li je mobilni uređaj
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  return isMobile;
-};
-
-// Optimizovane animacije - GPU ubrzane, kraće duration za mobile
-const createFadeInUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 20 : 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createScaleUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 15 : 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createHeroVariants = (isMobile: boolean) => ({
-  hidden: {
-    opacity: 0,
-    y: isMobile ? 20 : 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.4 : 0.6,
-      ease: "easeOut",
-    },
-  },
-});
+const Reveal = ({ children }: { children: React.ReactNode }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 28 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.05, margin: "0px 0px -80px 0px" }}
+    transition={{ duration: 0.55, ease: "easeOut" }}
+  >
+    {children}
+  </motion.div>
+);
 
 const IzradaWebShopaClient = ({ locale, messages }: Props) => {
-  const isMobile = useIsMobile();
-
-  // Kreiraj varijante na osnovu device type-a
-  const fadeInUp = createFadeInUp(isMobile);
-  const scaleUp = createScaleUp(isMobile);
-  const heroVariants = createHeroVariants(isMobile);
-
-  // Viewport threshold - viši za mobilne uređaje
-  const viewportAmount = 0.01;
-  const viewportMargin = isMobile ? "-80px" : "-120px";
-
   return (
     <MessagesProvider locale={locale} messages={messages}>
-      <div className="bg-gray-900/90">
-        {/* Hero sekcija */}
-        <section className="pt-24 pb-6 md:pb-16 px-4">
-          <motion.div
-            variants={heroVariants}
-            initial="hidden"
-            animate="visible"
-            style={{ willChange: 'transform, opacity' }}
-          >
+      <div className="relative overflow-x-clip bg-[#0b0d12] text-gray-300">
+        {/* Ambijentalni sjaj u pozadini */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-orange-600/20 blur-[140px]" />
+          <div className="absolute top-[900px] -left-40 h-[420px] w-[420px] rounded-full bg-orange-500/10 blur-[120px]" />
+          <div className="absolute top-[2300px] -right-40 h-[480px] w-[480px] rounded-full bg-orange-500/10 blur-[130px]" />
+        </div>
+
+        <div className="relative">
+          <section className="pt-24 pb-10 md:pb-20 px-4">
             <HeroWebshop />
-          </motion.div>
-        </section>
+          </section>
 
-        {/* Glavna sekcija sa sadržajem */}
-        <div className="container mx-auto space-y-8 md:space-y-16 px-3 md:px-16 pb-16">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <IntroWebshop />
-          </motion.div>
+          <div className="container mx-auto space-y-16 md:space-y-28 px-3 md:px-16 pb-16 md:pb-24">
+            <Reveal>
+              <IntroWebshop />
+            </Reveal>
 
-          <PaketeWebshop />
+            <Reveal>
+              <ResultsWebShop />
+            </Reveal>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <ResultsWebShop />
-          </motion.div>
+            <Reveal>
+              <FeaturesWebshop />
+            </Reveal>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={scaleUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <CtaWebShop />
-          </motion.div>
+            <Reveal>
+              <PaketeWebshop />
+            </Reveal>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <FeaturesWebshop />
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
             <ProcesWebshop />
-          </motion.div>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: viewportAmount, margin: viewportMargin }}
-            variants={fadeInUp}
-            style={{ willChange: 'transform, opacity' }}
-          >
-            <FAQWebshop />
-          </motion.div>
+            <Reveal>
+              <FAQWebshop />
+            </Reveal>
+
+            <Reveal>
+              <CtaWebShop />
+            </Reveal>
+          </div>
         </div>
       </div>
     </MessagesProvider>

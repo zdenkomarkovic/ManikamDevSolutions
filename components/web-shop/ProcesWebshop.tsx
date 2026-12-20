@@ -282,10 +282,10 @@ const ProcesWebshop = () => {
   const Scene = SCENES[active];
 
   return (
-    <div className="mt-16 bg-gradient-to-br from-gray-300 via-gray-100 to-gray-300 rounded-2xl p-5 md:p-8 shadow-lg border border-gray-100">
+    <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-10">
       <div className="flex justify-center mb-8 md:mb-12">
         <motion.h2
-          className="text-3xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent text-center"
+          className="text-2xl md:text-5xl font-extrabold tracking-tight text-white text-center"
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -297,7 +297,7 @@ const ProcesWebshop = () => {
 
       <div className="grid md:grid-cols-2 gap-4 md:gap-12 items-start">
         {/* Lepljivi prozor browsera */}
-        <div className="sticky top-16 md:top-28 z-20 -mx-5 px-5 pb-3 pt-1 md:mx-0 md:px-0 md:py-0 bg-gradient-to-b from-gray-300 via-gray-200 to-transparent md:bg-none">
+        <div className="sticky top-16 md:top-28 z-20 -mx-5 px-5 pb-3 pt-1 md:mx-0 md:px-0 md:py-0 bg-gradient-to-b from-[#0b0d12] via-[#0b0d12]/90 to-transparent md:bg-none">
           <div className="mx-auto max-w-md rounded-xl bg-gray-900 shadow-2xl border border-gray-700 overflow-hidden">
             <div className="flex items-center gap-1.5 bg-gray-800 px-3 py-2">
               <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
@@ -359,17 +359,17 @@ const ProcesWebshop = () => {
                     className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl transition-all duration-500 ${
                       isActive
                         ? "bg-gradient-to-r from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-500/40 scale-110"
-                        : "bg-gray-300 text-gray-500 border-2 border-gray-400"
+                        : "bg-white/10 text-gray-400 border border-white/20"
                     }`}
                     aria-label={`${t.stepLabel} ${n}`}
                   >
                     {n}
                   </div>
                   <div>
-                    <h3 className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
+                    <h3 className="text-xl font-bold text-white">
                       {intl.formatMessage({ id: `webshopDevelopment.process.step${n}.title` })}
                     </h3>
-                    <p className="mt-2">
+                    <p className="mt-2 text-gray-300">
                       {intl.formatMessage({ id: `webshopDevelopment.process.step${n}.description` })}
                     </p>
                   </div>

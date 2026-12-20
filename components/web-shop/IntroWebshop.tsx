@@ -6,72 +6,25 @@ import { useMessages } from "@/lib/MessagesContext";
 const IntroWebshop = () => {
   const intl = useMessages();
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: {
-      opacity: 0,
-      y: 30,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
-    <div className="space-y-8">
-      <motion.div
-        className="bg-gradient-to-br from-gray-300 via-gray-100 to-gray-300 text-center md:text-left rounded-2xl p-3 md:p-8 shadow-lg border border-gray-100"
-        initial={{ opacity: 0, y: 50, scale: 0.95 }}
-        whileInView={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-        whileHover={{
-          scale: 1.02,
-          y: -5,
-          boxShadow: "0 20px 40px rgba(249, 115, 22, 0.15)",
-        }}
-      >
-        <div className="flex justify-center mb-6">
-          <motion.h2
-            className="text-xl md:text-3xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-            initial={{ opacity: 0, y: -30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            {intl.formatMessage({ id: "webshopDevelopment.intro.title" })}
-          </motion.h2>
-        </div>
+    <div className="grid items-start gap-6 md:grid-cols-5 md:gap-12 rounded-3xl border border-white/10 bg-white/[0.04] p-6 md:p-12 backdrop-blur">
+      <div className="md:col-span-2">
         <motion.div
-          className="space-y-4"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
+          className="mb-5 h-1 w-16 rounded-full bg-gradient-to-r from-orange-600 to-orange-400"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
-        >
-          <motion.p variants={itemVariants}>
-            {intl.formatMessage({ id: "webshopDevelopment.intro.p1" })}
-          </motion.p>
-          <motion.p variants={itemVariants}>
-            {intl.formatMessage({ id: "webshopDevelopment.intro.p2" })}
-          </motion.p>
-        </motion.div>
-      </motion.div>
+          transition={{ duration: 0.6 }}
+          style={{ originX: 0 }}
+        />
+        <h2 className="text-2xl md:text-4xl font-extrabold leading-tight tracking-tight text-white">
+          {intl.formatMessage({ id: "webshopDevelopment.intro.title" })}
+        </h2>
+      </div>
+      <div className="space-y-5 text-base md:text-lg leading-relaxed text-gray-300 md:col-span-3">
+        <p>{intl.formatMessage({ id: "webshopDevelopment.intro.p1" })}</p>
+        <p>{intl.formatMessage({ id: "webshopDevelopment.intro.p2" })}</p>
+      </div>
     </div>
   );
 };

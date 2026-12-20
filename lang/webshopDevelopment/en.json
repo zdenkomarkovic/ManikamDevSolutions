@@ -9,7 +9,8 @@
       "subtitle": "Custom webshop development for businesses in Serbia and abroad: a modern online store with card payments, inventory management and courier integration. Fast, SEO-ready and built to sell 24/7.",
       "badge1": "E-commerce Experts",
       "badge2": "Integrated Payments",
-      "badge3": "SEO Optimized"
+      "badge3": "SEO Optimized",
+      "cta": "Request a quote"
     },
     "intro": {
       "title": "Webshop development that sells, not just looks good",
@@ -60,7 +61,8 @@
         "timelineDays": "21-30 days",
         "support": "Support:",
         "supportDuration": "6 months + priority"
-      }
+      },
+      "cta": "Request a quote"
     },
     "features": {
       "title": "Key features of our webshop",

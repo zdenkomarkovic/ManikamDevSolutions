@@ -70,20 +70,12 @@ const FAQWebshop = () => {
   };
 
   return (
-    <div className="mt-16 bg-gradient-to-br from-gray-300 via-gray-100 to-gray-300 rounded-2xl p-4 md:p-8 shadow-lg border border-gray-100">
-      <div className="flex justify-center mb-12">
-        <motion.h2
-          className="text-3xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          {intl.formatMessage({ id: "webshopDevelopment.faq.title" })}
-        </motion.h2>
-      </div>
+    <div>
+      <h2 className="mb-8 md:mb-12 text-center text-2xl md:text-5xl font-extrabold tracking-tight text-white">
+        {intl.formatMessage({ id: "webshopDevelopment.faq.title" })}
+      </h2>
       <motion.div
-        className="space-y-6"
+        className="mx-auto max-w-4xl space-y-3"
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
@@ -92,30 +84,22 @@ const FAQWebshop = () => {
         {faqs.map((faq, index) => (
           <motion.div
             key={index}
-            className={`${
-              index !== faqs.length - 1
-                ? "border-b border-gray-200 pb-6"
-                : "pb-6"
-            } border-l-4 border-orange-600 rounded-lg pl-4 md:pl-6`}
+            className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur transition-colors has-[details[open]]:border-orange-500/40 has-[details[open]]:bg-white/[0.07] hover:border-orange-500/30"
             variants={itemVariants}
-            whileHover={{
-              x: 10,
-              transition: { duration: 0.3 },
-            }}
           >
             <details className="group" open={index === 0}>
-              <summary className="cursor-pointer list-none flex items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
-                <h3 className="text-xl font-bold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-base md:text-xl font-semibold text-white">
                   {intl.formatMessage({ id: faq.questionId })}
                 </h3>
                 <span
                   aria-hidden="true"
-                  className="text-orange-600 text-2xl leading-none transition-transform group-open:rotate-45"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-500/15 text-xl leading-none text-orange-400 transition-transform duration-300 group-open:rotate-45"
                 >
                   +
                 </span>
               </summary>
-              <p className="mt-3">
+              <p className="px-5 pb-5 md:px-6 md:pb-6 text-sm md:text-base leading-relaxed text-gray-300">
                 {intl.formatMessage({ id: faq.answerId })}
               </p>
             </details>
