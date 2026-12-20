@@ -68,15 +68,15 @@ const IzradaSajtaClient = ({ locale, messages }: Props) => {
             </Reveal>
 
             <Reveal>
+              <CTASajt selectedPaket={selectedPaket} />
+            </Reveal>
+
+            <Reveal>
               <IndustrijeSajt />
             </Reveal>
 
             <Reveal>
               <FAQSajt />
-            </Reveal>
-
-            <Reveal>
-              <CTASajt selectedPaket={selectedPaket} />
             </Reveal>
           </div>
         </div>

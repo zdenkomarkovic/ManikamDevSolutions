@@ -66,14 +66,14 @@ const IzradaWebShopaClient = ({ locale, messages }: Props) => {
               <PaketeWebshop />
             </Reveal>
 
+            <Reveal>
+              <CtaWebShop />
+            </Reveal>
+
             <ProcesWebshop />
 
             <Reveal>
               <FAQWebshop />
-            </Reveal>
-
-            <Reveal>
-              <CtaWebShop />
             </Reveal>
           </div>
         </div>

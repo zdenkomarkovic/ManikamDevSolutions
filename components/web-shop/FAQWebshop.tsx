@@ -87,7 +87,7 @@ const FAQWebshop = () => {
             className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur transition-colors has-[details[open]]:border-orange-500/40 has-[details[open]]:bg-white/[0.07] hover:border-orange-500/30"
             variants={itemVariants}
           >
-            <details className="group" open={index === 0}>
+            <details className="group">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="text-base md:text-xl font-semibold text-white">
                   {intl.formatMessage({ id: faq.questionId })}
