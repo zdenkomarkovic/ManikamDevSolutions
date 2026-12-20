@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Facebook, Instagram } from "lucide-react";
 import { privacyHref } from "@/locales/localeLinks";
@@ -79,8 +80,13 @@ export default function Footer({
   const companyLabel = en ? "Company" : "Kompanija";
   const footerContactLabel = en ? "Contact" : contactLabel;
   void linksLabel;
-  const reduceMotion = useReducedMotion();
-  const marquee = SERVICES[locale].map((x) => x.title);
+  const [showTop, setShowTop] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 500);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const contactRows = [
     { href: "tel:+381641967267", icon: <FaPhone />, iconClass: "text-orange-400", label: "+381 64 196 7267" },
@@ -96,22 +102,11 @@ export default function Footer({
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0d12]">
       <div className="h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-orange-600" />
-      {/* Pokretna traka sa uslugama */}
-      <div aria-hidden="true" className="relative overflow-hidden border-b border-white/10 bg-white/[0.02] py-4">
-        <motion.div
-          className="flex w-max items-center gap-8 whitespace-nowrap"
-          animate={reduceMotion ? undefined : { x: ["0%", "-50%"] }}
-          transition={{ duration: 40, ease: "linear", repeat: Infinity }}
-        >
-          {[...marquee, ...marquee, ...marquee, ...marquee].map((t, i) => (
-            <span key={i} className="flex items-center gap-8 text-lg font-semibold uppercase tracking-widest text-gray-500 md:text-2xl">
-              {t}
-              <span className="text-orange-500">✦</span>
-            </span>
-          ))}
-        </motion.div>
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#0b0d12] to-transparent md:w-32" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#0b0d12] to-transparent md:w-32" />
+      {/* Ogroman natpis brenda kao pozadina footera */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none overflow-hidden text-center">
+        <span className="-mb-[3vw] block bg-gradient-to-b from-white/[0.10] via-orange-500/[0.07] to-transparent bg-clip-text text-[21vw] font-black uppercase leading-[0.8] tracking-tighter text-transparent">
+          Manikam
+        </span>
       </div>
 
       <div
@@ -119,7 +114,7 @@ export default function Footer({
         className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-orange-600/10 blur-[120px]"
       />
 
-      <div className="container relative mx-auto px-4 py-12 text-white sm:px-6 md:px-16 md:py-16">
+      <div className="container relative z-10 mx-auto px-4 py-12 text-white sm:px-6 md:px-16 md:py-16">
         <div className="grid grid-cols-1 gap-10 rounded-3xl border border-white/10 bg-white/[0.04] p-6 text-center backdrop-blur sm:grid-cols-2 md:p-10 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
           {/* Brend */}
           <div className="flex flex-col items-center md:items-start sm:col-span-2 lg:col-span-1">
@@ -231,32 +226,32 @@ export default function Footer({
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 text-sm text-gray-500 md:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 text-sm text-gray-500 md:flex-row">
           <p>
             &copy; {new Date().getFullYear()} Manikam Web Solutions. {footerRights}
           </p>
-          <motion.button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label={en ? "Back to top" : "Nazad na vrh"}
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.92 }}
-            className="group flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.04] py-1.5 pl-4 pr-1.5 text-gray-300 transition hover:border-orange-400/60 hover:text-white"
-          >
-            {en ? "Back to top" : "Nazad na vrh"}
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-600/30">
-              <FaArrowUp />
-            </span>
-          </motion.button>
         </div>
       </div>
 
-      {/* Ogroman natpis brenda */}
-      <div aria-hidden="true" className="pointer-events-none -mb-[3.5vw] select-none overflow-hidden text-center">
-        <span className="block bg-gradient-to-b from-white/[0.12] via-orange-500/[0.08] to-transparent bg-clip-text text-[21vw] font-black uppercase leading-[0.8] tracking-tighter text-transparent">
-          Manikam
-        </span>
-      </div>
+
+      <AnimatePresence>
+        {showTop && (
+          <motion.button
+            type="button"
+            key="to-top"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label={en ? "Back to top" : "Nazad na vrh"}
+            initial={{ opacity: 0, scale: 0.6, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.6, y: 20 }}
+            whileHover={{ y: -4 }}
+            whileTap={{ scale: 0.92 }}
+            className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-600 to-orange-400 text-lg text-white shadow-lg shadow-orange-600/40 ring-1 ring-white/20 md:bottom-8 md:right-8"
+          >
+            <FaArrowUp />
+          </motion.button>
+        )}
+      </AnimatePresence>
     </footer>
   );
 }
