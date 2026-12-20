@@ -51,9 +51,9 @@ const IntroSajt = () => {
 
   return (
     <div>
-      <div className="flex justify-center mb-8">
+      <div className="flex justify-center mb-8 md:mb-12">
         <motion.h2
-          className="text-xl md:text-3xl font-extrabold text-white text-center"
+          className="text-2xl md:text-5xl font-extrabold tracking-tight text-white text-center"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
@@ -73,12 +73,12 @@ const IntroSajt = () => {
         {cards.map((card) => (
           <motion.div
             key={card.titleId}
-            className="bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border border-orange-500/20 rounded-2xl p-6 shadow-lg flex flex-col gap-4"
+            className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur p-6 flex flex-col gap-4 transition-colors hover:border-orange-500/50 hover:bg-white/[0.07]"
             variants={itemVariants}
             whileHover={{ y: -5, boxShadow: "0 20px 40px rgba(249, 115, 22, 0.15)" }}
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-orange-500/10 rounded-xl flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 bg-orange-500/15 rounded-xl flex items-center justify-center flex-shrink-0">
                 {card.icon}
               </div>
               <h3 className="text-lg font-bold text-gray-100">

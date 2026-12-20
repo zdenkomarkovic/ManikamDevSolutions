@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import HeroSajt from "@/components/izrada-sajta/HeroSajt";
 import IntroSajt from "@/components/izrada-sajta/IntroSajt";
@@ -22,176 +22,66 @@ type Props = {
   messages: Messages;
 };
 
-// Detektuj da li je mobilni uređaj
-const useIsMobile = () => {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-  return isMobile;
-};
-
-// Optimizovane animacije - GPU ubrzane, kraće duration za mobile
-const createFadeInUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 20 : 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createScaleUp = (isMobile: boolean) => ({
-  hidden: { opacity: 0, y: isMobile ? 15 : 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.25 : 0.4,
-      ease: "easeOut",
-    },
-  },
-});
-
-const createHeroVariants = (isMobile: boolean) => ({
-  hidden: {
-    opacity: 0,
-    y: isMobile ? 20 : 40,
-  },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: isMobile ? 0.3 : 0.5,
-      ease: "easeOut",
-    },
-  },
-});
+const Reveal = ({ children }: { children: React.ReactNode }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 28 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.05, margin: "0px 0px -80px 0px" }}
+    transition={{ duration: 0.55, ease: "easeOut" }}
+  >
+    {children}
+  </motion.div>
+);
 
 const IzradaSajtaClient = ({ locale, messages }: Props) => {
-  const isMobile = useIsMobile();
   const [selectedPaket, setSelectedPaket] = useState<string | undefined>(undefined);
   const handleSelectPaket = useCallback((paket: string) => setSelectedPaket(paket), []);
 
-  // Kreiraj varijante na osnovu device type-a
-  const fadeInUp = createFadeInUp(isMobile);
-  const scaleUp = createScaleUp(isMobile);
-  const heroVariants = createHeroVariants(isMobile);
-
-  // Viewport threshold - niži za ranije pokretanje, negativan margin za animacije pre ulaska u viewport
-  const viewportAmount = 0.01;
-  const viewportMargin = isMobile ? "-80px" : "-120px";
-
   return (
-    <>
-      <MessagesProvider locale={locale} messages={messages}>
-        <div className="bg-gray-900/90 overflow-x-hidden">
-          {/* Hero sekcija */}
-          <section className="pt-24 pb-2 md:pb-6 px-4">
-            <motion.div
-              variants={heroVariants}
-              initial="hidden"
-              animate="visible"
-              style={{ willChange: "transform, opacity" }}
-            >
-              <HeroSajt />
-            </motion.div>
+    <MessagesProvider locale={locale} messages={messages}>
+      <div className="relative overflow-x-clip bg-[#0b0d12] text-gray-300">
+        {/* Ambijentalni sjaj u pozadini */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-orange-600/20 blur-[140px]" />
+          <div className="absolute top-[1100px] -left-40 h-[420px] w-[420px] rounded-full bg-orange-500/10 blur-[120px]" />
+          <div className="absolute top-[2600px] -right-40 h-[480px] w-[480px] rounded-full bg-orange-500/10 blur-[130px]" />
+        </div>
+
+        <div className="relative">
+          <section className="pt-24 pb-10 md:pb-20 px-4">
+            <HeroSajt />
           </section>
 
-          {/* Glavna sekcija sa sadržajem */}
-          <div className="container mx-auto px-3 md:px-16 pb-16">
-            <div className="space-y-8 md:space-y-16 mb-8">
-              <div>
-                <IntroSajt />
-              </div>
+          <div className="container mx-auto space-y-16 md:space-y-28 px-3 md:px-16 pb-16 md:pb-24">
+            <Reveal>
+              <IntroSajt />
+            </Reveal>
 
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{
-                  once: true,
-                  amount: viewportAmount,
-                  margin: viewportMargin,
-                }}
-                variants={fadeInUp}
-                style={{ willChange: "transform, opacity" }}
-              >
-                <PoredjenjeSajt />
-              </motion.div>
+            <Reveal>
+              <PoredjenjeSajt />
+            </Reveal>
 
-              <PaketiSajt onSelectPaket={handleSelectPaket} />
-              <motion.div
-                initial="hidden"
-                whileInView="visible"
-                viewport={{
-                  once: true,
-                  amount: viewportAmount,
-                  margin: viewportMargin,
-                }}
-                variants={scaleUp}
-                style={{ willChange: "transform, opacity" }}
-              >
-                <CTASajt selectedPaket={selectedPaket} />
-              </motion.div>
-            </div>
+            <PaketiSajt onSelectPaket={handleSelectPaket} />
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{
-                once: true,
-                amount: viewportAmount,
-                margin: viewportMargin,
-              }}
-              variants={fadeInUp}
-              style={{ willChange: "transform, opacity" }}
-            >
+            <Reveal>
               <ProcesSajt />
-            </motion.div>
+            </Reveal>
 
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{
-                once: true,
-                amount: viewportAmount,
-                margin: viewportMargin,
-              }}
-              variants={fadeInUp}
-              style={{ willChange: "transform, opacity" }}
-            >
-              <FAQSajt />
-            </motion.div>
-
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{
-                once: true,
-                amount: viewportAmount,
-                margin: viewportMargin,
-              }}
-              variants={fadeInUp}
-              style={{ willChange: "transform, opacity" }}
-            >
+            <Reveal>
               <IndustrijeSajt />
-            </motion.div>
+            </Reveal>
 
+            <Reveal>
+              <FAQSajt />
+            </Reveal>
+
+            <Reveal>
+              <CTASajt selectedPaket={selectedPaket} />
+            </Reveal>
           </div>
         </div>
-      </MessagesProvider>
-    </>
+      </div>
+    </MessagesProvider>
   );
 };
 

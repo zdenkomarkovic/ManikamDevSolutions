@@ -16,7 +16,7 @@ const PoredjenjeSajt = () => {
   return (
     <div>
       <motion.p
-        className="text-gray-300 text-sm md:text-lg text-center w-full mx-auto mb-10 leading-relaxed md:leading-loose border-t border-t-orange-500 border-b border-b-orange-500 py-4 md:py-6"
+        className="text-gray-300 text-sm md:text-xl text-center max-w-4xl mx-auto mb-10 leading-relaxed md:leading-loose"
         initial={{ opacity: 0, y: -10 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
@@ -41,7 +41,7 @@ const PoredjenjeSajt = () => {
           {prosecneSlike.map((src, i) => (
             <div
               key={i}
-              className="rounded-xl overflow-hidden border border-gray-700"
+              className="rounded-2xl overflow-hidden border border-white/10"
             >
               <Image
                 src={src}
@@ -63,7 +63,7 @@ const PoredjenjeSajt = () => {
           <h3 className="text-base md:text-lg font-bold text-gray-300 text-center">
             {intl.formatMessage({ id: "websiteDevelopment.comparison.ourTitle" })}
           </h3>
-          <div className="rounded-xl overflow-hidden border border-orange-500/30">
+          <div className="rounded-2xl overflow-hidden border border-orange-500/40 shadow-2xl shadow-orange-600/10">
             <Image
               src="/images/lighthousemanikam.PNG"
               alt={intl.formatMessage({ id: "websiteDevelopment.comparison.ourAlt" })}

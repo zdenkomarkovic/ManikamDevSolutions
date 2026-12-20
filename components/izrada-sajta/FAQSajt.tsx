@@ -1,48 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useMessages } from "@/lib/MessagesContext";
-import { FaChevronDown } from "react-icons/fa";
+
+const FAQ_KEYS = ["q1", "q2", "q3", "q7"];
 
 const FAQSajt = () => {
   const intl = useMessages();
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
-  const faqs = [
-    {
-      question: intl.formatMessage({ id: "websiteDevelopment.faq.q1.question" }),
-      answer: intl.formatMessage({ id: "websiteDevelopment.faq.q1.answer" }),
-    },
-    {
-      question: intl.formatMessage({ id: "websiteDevelopment.faq.q2.question" }),
-      answer: intl.formatMessage({ id: "websiteDevelopment.faq.q2.answer" }),
-    },
-    {
-      question: intl.formatMessage({ id: "websiteDevelopment.faq.q3.question" }),
-      answer: intl.formatMessage({ id: "websiteDevelopment.faq.q3.answer" }),
-    },
-    {
-      question: intl.formatMessage({ id: "websiteDevelopment.faq.q7.question" }),
-      answer: intl.formatMessage({ id: "websiteDevelopment.faq.q7.answer" }),
-    },
-  ];
+  const faqs = FAQ_KEYS.map((k) => ({
+    question: intl.formatMessage({ id: `websiteDevelopment.faq.${k}.question` }),
+    answer: intl.formatMessage({ id: `websiteDevelopment.faq.${k}.answer` }),
+  }));
 
   return (
-    <div className="mt-16">
-      <div className="flex justify-center mb-8">
-        <motion.h2
-          className="text-3xl font-extrabold inline-block bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent"
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-        >
-          {intl.formatMessage({ id: "websiteDevelopment.faq.title" })}
-        </motion.h2>
-      </div>
-
-      <div className="space-y-3">
+    <div>
+      <h2 className="mb-8 md:mb-12 text-center text-2xl md:text-5xl font-extrabold tracking-tight text-white">
+        {intl.formatMessage({ id: "websiteDevelopment.faq.title" })}
+      </h2>
+      <div className="mx-auto max-w-4xl space-y-3">
         {faqs.map((faq, i) => (
           <motion.div
             key={i}
@@ -50,38 +26,22 @@ const FAQSajt = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: i * 0.05 }}
             viewport={{ once: true }}
-            className="border-l-4 border-orange-600 rounded-lg overflow-hidden"
+            className="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur transition-colors has-[details[open]]:border-orange-500/40 has-[details[open]]:bg-white/[0.07] hover:border-orange-500/30"
           >
-            <button
-              onClick={() => setOpenIndex(openIndex === i ? null : i)}
-              className="w-full flex items-center justify-between px-4 md:px-6 py-4 text-left bg-white/5 hover:bg-white/10 transition-colors"
-            >
-              <span className="text-base font-bold bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent pr-4">
-                {faq.question}
-              </span>
-              <motion.span
-                animate={{ rotate: openIndex === i ? 180 : 0 }}
-                transition={{ duration: 0.3 }}
-                className="flex-shrink-0 text-orange-500"
-              >
-                <FaChevronDown />
-              </motion.span>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {openIndex === i && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: "easeInOut" }}
+            <details className="group" open={i === 0}>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 md:p-6 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-base md:text-xl font-semibold text-white">{faq.question}</h3>
+                <span
+                  aria-hidden="true"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-500/15 text-xl leading-none text-orange-400 transition-transform duration-300 group-open:rotate-45"
                 >
-                  <p className="px-4 md:px-6 py-4 text-gray-300 text-sm md:text-base border-t border-gray-700">
-                    {faq.answer}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  +
+                </span>
+              </summary>
+              <p className="px-5 pb-5 md:px-6 md:pb-6 text-sm md:text-base leading-relaxed text-gray-300">
+                {faq.answer}
+              </p>
+            </details>
           </motion.div>
         ))}
       </div>

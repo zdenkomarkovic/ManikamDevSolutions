@@ -129,10 +129,10 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
   };
 
   return (
-    <div id="kontakt-forma" className="text-gray-50 bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 border border-orange-500/20 rounded-2xl py-5 md:p-8 text-center">
+    <div id="kontakt-forma" className="relative scroll-mt-24 overflow-hidden text-gray-50 bg-gradient-to-br from-[#1a1410] via-[#12151c] to-[#0b0d12] border border-orange-500/30 rounded-3xl py-6 px-3 md:p-12 text-center">
       <div className="flex justify-center mb-5 md:mb-7">
         <motion.h2
-          className="text-2xl md:text-4xl font-extrabold inline-block bg-gradient-to-r from-orange-500 to-orange-300 bg-clip-text text-transparent"
+          className="text-3xl md:text-5xl font-extrabold tracking-tight text-white"
           initial={{ opacity: 0, y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
