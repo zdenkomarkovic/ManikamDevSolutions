@@ -12,7 +12,7 @@ import { FaPhone, FaGlobe, FaShoppingCart, FaLaptopCode, FaSyncAlt, FaSearch, Fa
 import type { IconType } from "react-icons";
 import { getNavList, getLocalizedPath } from "@/locales/navUtils";
 import { homeHref } from "@/locales/localeLinks";
-import logo from "../public/images/android-chrome-192x192.png";
+import logo from "../public/images/logo-mark.png";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
@@ -104,7 +104,7 @@ export default function Header() {
             href={homeHref(locale)}
             className="flex shrink-0 items-center gap-3 rounded-full transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
           >
-            <Image src={logo} alt="Manikam Web Solutions logo" width={48} height={48} className="rounded-full ring-2 ring-orange-500/40" priority />
+            <Image src={logo} alt="Manikam Web Solutions logo" sizes="90px" className="h-12 w-auto" priority />
             <span className="hidden text-lg font-extrabold tracking-tight md:block">
               Manikam{" "}
               <span className="bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">Web</span> Solutions

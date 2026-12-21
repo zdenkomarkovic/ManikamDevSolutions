@@ -115,8 +115,8 @@ export default async function RootShell({
                   "@id": "https://www.manikamwebsolutions.com/#organization",
                   name: "Manikam Web Solutions",
                   url: "https://www.manikamwebsolutions.com/",
-                  logo: "https://www.manikamwebsolutions.com/images/manikamlogo.png",
-                  image: "https://www.manikamwebsolutions.com/images/manikamlogo.png",
+                  logo: "https://www.manikamwebsolutions.com/images/logo-square.png",
+                  image: "https://www.manikamwebsolutions.com/images/logo-square.png",
                   description:
                     locale === "en"
                       ? "Software and website development agency: websites, web shops, SEO, Google Ads and social media management."
