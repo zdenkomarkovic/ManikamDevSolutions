@@ -17,9 +17,7 @@ interface ContactClientProps {
 export default function ContactClient({ messages, locale = "sr" }: ContactClientProps) {
   return (
     <MessagesProvider locale={locale} messages={messages}>
-      <div className="bg-gray-900/90">
-        <ContactForm />
-      </div>
+      <ContactForm />
     </MessagesProvider>
   );
 }
