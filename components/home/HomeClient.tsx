@@ -4,7 +4,7 @@ import React from "react";
 import { MotionConfig } from "framer-motion";
 import { MessagesProvider, useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
-import { Reveal, IntroBlock, CtaPanel, FaqList } from "@/components/dark/DarkKit";
+import { Reveal, IntroBlock, CtaPanel, FaqList, BrandBackdrop } from "@/components/dark/DarkKit";
 import HomeHero from "./HomeHero";
 import HomeServices from "./HomeServices";
 import HomeReferences from "./HomeReferences";
@@ -25,7 +25,8 @@ function Content() {
       : { site: "/izrada-sajta", shop: "/izrada-web-shopa", software: "/izrada-softvera", seo: "/seo-optimizacija" };
 
   return (
-    <div className="relative overflow-x-clip bg-[#0b0d12] text-gray-300">
+    <div className="relative overflow-x-clip text-gray-300">
+      <BrandBackdrop />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[100dvh] bottom-0">
         <div className="absolute top-[400px] -left-40 h-[420px] w-[420px] rounded-full bg-orange-500/10 blur-[120px]" />
         <div className="absolute top-[2200px] -right-40 h-[480px] w-[480px] rounded-full bg-orange-500/10 blur-[130px]" />
