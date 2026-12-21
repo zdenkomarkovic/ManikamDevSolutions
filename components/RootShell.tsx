@@ -3,6 +3,7 @@ import "@/app/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CursorGlow from "@/components/CursorGlow";
+import BrandWord from "@/components/BrandWord";
 import { getIntl } from "@/lib/intl";
 
 import { Metadata } from "next/types";
@@ -209,6 +210,7 @@ export default async function RootShell({
     fbq('track', 'PageView');
   `}
         </Script>
+          <BrandWord />
           <CursorGlow />
           <Header />
           {children}

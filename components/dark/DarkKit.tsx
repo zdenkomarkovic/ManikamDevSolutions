@@ -27,17 +27,9 @@ export const Reveal = ({ children }: { children: React.ReactNode }) => (
   </motion.div>
 );
 
-/** Fiksirana pozadina: tamna osnova + natpis brenda na dnu ekrana, ispod sadržaja. */
+/** Fiksirana tamna osnova tamnih stranica (natpis brenda je globalni, iznad nje). */
 export function BrandBackdrop() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 select-none overflow-hidden bg-[#0b0d12]">
-      <div className="absolute inset-x-0 bottom-0 text-center">
-        <span className="mb-[1.5vw] block bg-gradient-to-b from-white/[0.10] via-orange-500/[0.07] to-transparent bg-clip-text text-[16vw] font-black uppercase leading-[0.9] tracking-tight text-transparent">
-          Manikam
-        </span>
-      </div>
-    </div>
-  );
+  return <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 bg-[#0b0d12]" />;
 }
 
 export function DarkShell({ hero, children }: { hero: React.ReactNode; children: React.ReactNode }) {
