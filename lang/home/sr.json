@@ -115,8 +115,8 @@
       "name": "Zdenko Marković",
       "role": "Osnivač",
       "alt": "Zdenko Marković, osnivač Manikam Web Solutions",
-      "p1": "Pravimo sajtove, online prodavnice i softver za klijente iz Srbije i inostranstva. Radimo iz Niša.",
-      "p2": "Sajtove ne sklapamo od gotovih šablona. Programiramo ih, pa izgledaju i rade onako kako vašem poslu treba. Kad je sajt gotov, tekstove i slike možete da menjate sami, a ako zapnete, pomažemo.",
+      "p1": "Manikam Web Solutions je web agencija iz Niša. Bavimo se izradom sajtova, online prodavnica i softvera po meri, a sa klijentima iz Srbije i inostranstva radimo na tome da njihov biznis bude vidljiv na internetu.",
+      "p2": "Svaki sajt programiramo u Next.js-u, umesto da ga sklapamo u gotovim alatima. Zato je brz, prilagođen vašem poslu i spreman za pretraživače. Ako želite da sami menjate sadržaj, uz sajt dobijate CMS, a i nakon izrade ostajemo uz vas za održavanje i podršku.",
       "facts": {
         "0": "Niš, Srbija",
         "1": "Zvanični Google Partner"
@@ -126,8 +126,8 @@
         "0": "Web developer",
         "1": "Google Ads Expert"
       },
-      "p3": "Pored sajta radimo i ono što pomaže da vas ljudi pronađu: SEO, Google Ads i društvene mreže. Sve to može da vodi isti tim, pa ne morate da tražite više izvođača.",
-      "p4": "Ne znate odakle da krenete? Pozovite nas ili zakažite sastanak. Ispričajte nam čime se bavite, a mi ćemo reći šta vam od svega toga stvarno treba."
+      "p3": "Uz izradu sajta radimo i ono što vam dovodi posetioce: SEO optimizaciju, Google Ads kampanje i vođenje društvenih mreža. Sve to dobijate na jednom mestu, od istog tima.",
+      "p4": "Ne znate tačno šta vam treba? To je sasvim u redu. Zakažite sastanak, ispričajte nam o svom poslu i zajedno ćemo videti šta ima smisla za vas."
     }
   }
 }
