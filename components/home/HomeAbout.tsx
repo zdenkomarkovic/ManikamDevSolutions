@@ -2,13 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaMapMarkerAlt, FaCode, FaBullhorn, FaLaptopCode, FaGoogle } from "react-icons/fa";
+import { FaMapMarkerAlt, FaCode, FaBullhorn, FaGoogle } from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
 import { EASE } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 const FACT_ICONS = [FaMapMarkerAlt, FaGoogle];
-const BADGE_ICONS = [FaCode, FaBullhorn, FaLaptopCode];
+const BADGE_ICONS = [FaCode, FaBullhorn];
 
 export default function HomeAbout() {
   const intl = useMessages();
