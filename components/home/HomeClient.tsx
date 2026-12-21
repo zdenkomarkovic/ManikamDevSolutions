@@ -9,6 +9,7 @@ import { Reveal, IntroBlock, SectionHeading, CardGrid, CtaPanel, FaqList } from 
 import HomeHero from "./HomeHero";
 import HomeServices from "./HomeServices";
 import HomeReferences from "./HomeReferences";
+import HomeAbout from "./HomeAbout";
 
 type MessageValue = string | { [key: string]: MessageValue };
 type Messages = Record<string, MessageValue>;
@@ -56,6 +57,8 @@ function Content() {
             items={WHY_ICONS.map((Icon, i) => ({ Icon, title: m(`why.items.${i}.title`), text: m(`why.items.${i}.text`) }))}
           />
         </div>
+
+        <HomeAbout />
 
         <Reveal>
           <CtaPanel

@@ -130,6 +130,20 @@
           "answer": "Pozovite nas, pošaljite mejl ili popunite formu za kontakt. Dogovaramo sastanak na kom prolazimo kroz vaše potrebe."
         }
       }
+    },
+    "about": {
+      "title": "O nama",
+      "name": "Zdenko Marković",
+      "role": "Osnivač, Manikam Web Solutions",
+      "alt": "Zdenko Marković, osnivač Manikam Web Solutions",
+      "p1": "Manikam Web Solutions je web agencija iz Niša koju je osnovao Zdenko Marković. Sajtove i softver programiramo u Next.js-u, a klijentima iz Srbije i inostranstva pomažemo oko izrade sajta, SEO-a i oglašavanja.",
+      "p2": "Pored projekata za klijente razvijamo i sopstvena digitalna rešenja, poput aplikacije Taxi report.",
+      "facts": {
+        "0": "Niš, Srbija",
+        "1": "Next.js",
+        "2": "Zvanični Google Partner"
+      },
+      "cta": "Zakažite sastanak"
     }
   }
 }
