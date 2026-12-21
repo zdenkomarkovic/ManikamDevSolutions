@@ -15,11 +15,11 @@ const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 // Lepeza na luku kruga (7 x 7,5° = oko 1/8 kruga), ceo luk je okrenut naviše.
 // Kartice su klinaste: uske uz središte (tu su strelice), široke spolja, tako da je
 // razmak između susednih kartica isti na oba kraja.
-const FAN = { w: 300, innerR: 164, step: 8.73, tilt: -26, shiftY: -290, gap: 8, rOuter: 14, rInner: 6 };
+const FAN = { w: 300, innerR: 240, step: 7.5, tilt: -26, shiftY: -290, gap: 8, rOuter: 14, rInner: 6 };
 const ALPHA = (FAN.step / 2) * (Math.PI / 180);
 const halfAt = (r: number) => r * Math.tan(ALPHA) - FAN.gap / (2 * Math.cos(ALPHA));
 const HO = 2 * halfAt(FAN.innerR + FAN.w); // visina spoljnog (levog) kraja
-const HI = 2 * halfAt(FAN.innerR); // visina unutrašnjeg (desnog, uz strelicu) kraja (~17)
+const HI = 2 * halfAt(FAN.innerR); // visina unutrašnjeg (desnog, uz strelicu) kraja
 
 function roundedPolygon(pts: [number, number][], radii: number[]) {
   const n = pts.length;
