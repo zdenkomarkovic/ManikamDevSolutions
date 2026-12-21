@@ -63,7 +63,9 @@
       "title": "Reference",
       "subtitle": "Sajtovi koje smo izradili za klijente.",
       "visit": "Posetite sajt",
-      "hint": "Prevucite da zavrtite planetu, kliknite na sajt da ga otvorite"
+      "hint": "Prevucite da zavrtite planetu, kliknite na sajt da ga otvorite",
+      "prev": "Prethodni sajt",
+      "next": "Sledeći sajt"
     },
     "faq": {
       "title": "Česta pitanja",

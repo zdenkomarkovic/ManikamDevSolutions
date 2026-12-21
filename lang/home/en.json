@@ -63,7 +63,9 @@
       "title": "References",
       "subtitle": "Websites we have built for clients.",
       "visit": "Visit",
-      "hint": "Drag to spin the planet, click a site to open it"
+      "hint": "Drag to spin the planet, click a site to open it",
+      "prev": "Previous site",
+      "next": "Next site"
     },
     "faq": {
       "title": "Frequently asked questions",
