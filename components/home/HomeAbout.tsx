@@ -18,10 +18,10 @@ export default function HomeAbout() {
       <div className="grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
         <motion.div
           className="relative mx-auto w-full max-w-sm"
-          initial={{ clipPath: "inset(0 0 100% 0)" }}
-          whileInView={{ clipPath: "inset(0 0 0% 0)" }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: EASE }}
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: EASE }}
         >
           <div aria-hidden="true" className="absolute -inset-3 -z-0 rounded-[2rem] bg-gradient-to-br from-orange-600/60 to-orange-400/10 blur-xl" />
           <Image
