@@ -105,9 +105,11 @@ export default function Header() {
             className="flex shrink-0 items-center gap-3 rounded-full transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
           >
             <Image src={logo} alt="Manikam Web Solutions logo" sizes="90px" className="h-12 w-auto" priority />
-            <span className="hidden text-lg font-extrabold tracking-tight md:block">
-              Manikam{" "}
-              <span className="bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">Web</span> Solutions
+            <span className="hidden flex-col leading-none [font-family:var(--font-geist-sans),Arial,sans-serif] md:flex">
+              <span className="text-[22px] font-black uppercase tracking-[0.04em]">Manikam</span>
+              <span className="mt-1 bg-gradient-to-r from-orange-500 to-amber-300 bg-clip-text text-[10px] font-bold uppercase tracking-[0.34em] text-transparent">
+                Web Solutions
+              </span>
             </span>
           </Link>
 
