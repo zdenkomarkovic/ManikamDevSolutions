@@ -4,7 +4,7 @@ export const WORD_GRADIENT =
 
 export default function BrandWord() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-[2.5vw] -z-10 select-none overflow-hidden text-center">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-[6vw] -z-10 select-none overflow-hidden text-center">
       <span className={`mb-[1.5vw] block text-[16vw] font-black uppercase leading-[0.9] tracking-tight ${WORD_GRADIENT}`}>
         Manikam
       </span>

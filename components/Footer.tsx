@@ -104,7 +104,7 @@ export default function Footer({
     <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0d12] [clip-path:inset(0)]">
       <div className="h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-orange-600" />
       {/* Ogroman natpis brenda kao pozadina footera */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-[2.5vw] z-0 select-none overflow-hidden text-center">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-[6vw] z-0 select-none overflow-hidden text-center">
         <span className="mb-[1.5vw] block text-[16vw] font-black uppercase leading-[0.9] tracking-tight bg-gradient-to-b from-orange-400/[0.16] via-orange-500/[0.08] to-transparent bg-clip-text text-transparent">
           Manikam
         </span>
