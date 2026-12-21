@@ -2,13 +2,74 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import type { IconType } from "react-icons";
 import { FaArrowRight, FaPhone } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import heroImg from "../../public/images/laptop.jpg";
 import { EASE, SERVICE_ICONS, serviceHrefs } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
+
+const SPRING = { type: "spring", stiffness: 260, damping: 22, mass: 0.6 } as const;
+
+function ServiceCard({
+  title,
+  href,
+  Icon,
+  offset,
+  onHover,
+}: {
+  title: string;
+  href: string;
+  Icon: IconType;
+  offset: number;
+  onHover: (on: boolean) => void;
+}) {
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+  const rotateY = useSpring(useTransform(px, [-0.5, 0.5], [-10, 10]), { stiffness: 220, damping: 18 });
+  const rotateX = useSpring(useTransform(py, [-0.5, 0.5], [8, -8]), { stiffness: 220, damping: 18 });
+
+  return (
+    <motion.div
+      animate={{ x: offset }}
+      transition={SPRING}
+      style={{ rotateX, rotateY, transformPerspective: 700 }}
+      onPointerEnter={(e) => e.pointerType === "mouse" && onHover(true)}
+      onPointerLeave={() => {
+        px.set(0);
+        py.set(0);
+        onHover(false);
+      }}
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const r = e.currentTarget.getBoundingClientRect();
+        px.set((e.clientX - r.left) / r.width - 0.5);
+        py.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+    >
+      <Link
+        href={href}
+        className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/20 bg-white/[0.12] px-4 py-3 text-lg font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/[0.18] ${HOVER}:hover:shadow-orange-600/20`}
+      >
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
+        />
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-base shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
+          <Icon aria-hidden="true" />
+        </span>
+        <span className="flex-1">{title}</span>
+        <FaArrowRight
+          className={`h-3.5 w-3.5 text-white/60 transition duration-200 ease-out ${HOVER}:group-hover:translate-x-1 ${HOVER}:group-hover:text-orange-300`}
+          aria-hidden="true"
+        />
+      </Link>
+    </motion.div>
+  );
+}
 
 export default function HomeHero() {
   const intl = useMessages();
@@ -22,6 +83,14 @@ export default function HomeHero() {
     href: hrefs[i],
     Icon: SERVICE_ICONS[i],
   }));
+  const [hovered, setHovered] = useState<number | null>(null);
+  // Cela kolona prati miš (dekorativno, opruga)
+  const gx = useMotionValue(0);
+  const gy = useMotionValue(0);
+  const groupRotY = useSpring(useTransform(gx, [-0.5, 0.5], [-6, 6]), { stiffness: 90, damping: 16 });
+  const groupRotX = useSpring(useTransform(gy, [-0.5, 0.5], [4, -4]), { stiffness: 90, damping: 16 });
+  // Talas: kartica ispod miša izlazi ulevo, susedi je prate sve slabije
+  const waveOffset = (i: number) => (hovered === null ? 0 : -Math.max(0, 18 - 7 * Math.abs(i - hovered)));
   const up = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -111,8 +180,22 @@ export default function HomeHero() {
           </nav>
         </div>
 
-        <nav aria-label={m("hero.panel")} className="hidden lg:block">
-          <ul className="space-y-3">
+        <nav
+          aria-label={m("hero.panel")}
+          className="hidden lg:block"
+          style={{ perspective: 1100 }}
+          onPointerMove={(e) => {
+            if (e.pointerType !== "mouse") return;
+            const r = e.currentTarget.getBoundingClientRect();
+            gx.set((e.clientX - r.left) / r.width - 0.5);
+            gy.set((e.clientY - r.top) / r.height - 0.5);
+          }}
+          onPointerLeave={() => {
+            gx.set(0);
+            gy.set(0);
+          }}
+        >
+          <motion.ul className="space-y-3" style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d" }}>
             {items.map(({ title, href, Icon }, i) => (
               <motion.li
                 key={href}
@@ -121,26 +204,16 @@ export default function HomeHero() {
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
               >
-                <Link
+                <ServiceCard
+                  title={title}
                   href={href}
-                  className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/20 bg-white/[0.12] px-4 py-3 text-lg font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:-translate-x-2 ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/[0.18]`}
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
-                  />
-                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-base shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <span className="flex-1">{title}</span>
-                  <FaArrowRight
-                    className={`h-3.5 w-3.5 text-white/60 transition duration-200 ease-out ${HOVER}:group-hover:translate-x-1 ${HOVER}:group-hover:text-orange-300`}
-                    aria-hidden="true"
-                  />
-                </Link>
+                  Icon={Icon}
+                  offset={waveOffset(i)}
+                  onHover={(on) => setHovered(on ? i : (h) => (h === i ? null : h))}
+                />
               </motion.li>
             ))}
-          </ul>
+          </motion.ul>
         </nav>
       </div>
     </section>
