@@ -12,12 +12,48 @@ import { EASE, SERVICE_ICONS, serviceHrefs } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 
-// Raspored: kartice su paralelne, sa jednakim razmakom, pomerene po luku kruga,
-// a ceo niz je blago okrenut naviše (uži kraj sa strelicom je gore).
-const CARD = { w: 300, h: 52, gap: 14, arcR: 450, tilt: -12, shiftY: -185 };
-const STEP = CARD.h + CARD.gap;
-// Oblik kartice: levi kraj zaobljen, desni (sa strelicom) uži i zaobljen
-const CARD_PATH = "M16 0 L290 10.6 Q300 11 300 21 L300 31 Q300 41 290 41.4 L16 52 Q0 52 0 36 L0 16 Q0 0 16 0 Z";
+// Lepeza na luku kruga (7 x 7,5° = oko 1/8 kruga), ceo luk je okrenut naviše.
+// Kartice su klinaste: uske uz središte (tu su strelice), široke spolja, tako da je
+// razmak između susednih kartica isti na oba kraja.
+const FAN = { w: 300, innerR: 240, step: 7.5, tilt: -17, shiftY: -290, gap: 8, rOuter: 14, rInner: 6 };
+const ALPHA = (FAN.step / 2) * (Math.PI / 180);
+const halfAt = (r: number) => r * Math.tan(ALPHA) - FAN.gap / (2 * Math.cos(ALPHA));
+const HO = 2 * halfAt(FAN.innerR + FAN.w); // visina spoljnog (levog) kraja
+const HI = 2 * halfAt(FAN.innerR); // visina unutrašnjeg (desnog, uz strelicu) kraja
+
+function roundedPolygon(pts: [number, number][], radii: number[]) {
+  const n = pts.length;
+  const f = (v: number) => v.toFixed(1);
+  let d = "";
+  pts.forEach((p, i) => {
+    const prev = pts[(i + n - 1) % n];
+    const next = pts[(i + 1) % n];
+    const dir = (q: [number, number]) => {
+      const dx = q[0] - p[0];
+      const dy = q[1] - p[1];
+      const l = Math.hypot(dx, dy);
+      return { x: dx / l, y: dy / l, l };
+    };
+    const u = dir(prev);
+    const v = dir(next);
+    const r = Math.min(radii[i], u.l / 2, v.l / 2);
+    const A = [p[0] + u.x * r, p[1] + u.y * r];
+    const B = [p[0] + v.x * r, p[1] + v.y * r];
+    d += `${i === 0 ? "M" : "L"}${f(A[0])} ${f(A[1])} Q${f(p[0])} ${f(p[1])} ${f(B[0])} ${f(B[1])} `;
+  });
+  return d + "Z";
+}
+
+const CY = HO / 2;
+const CARD_PATH = roundedPolygon(
+  [
+    [0, CY - HO / 2],
+    [FAN.w, CY - HI / 2],
+    [FAN.w, CY + HI / 2],
+    [0, CY + HO / 2],
+  ],
+  [FAN.rOuter, FAN.rInner, FAN.rInner, FAN.rOuter]
+);
 
 const SPRING = { type: "spring", stiffness: 260, damping: 22, mass: 0.6 } as const;
 
@@ -59,7 +95,7 @@ function ServiceCard({
     >
       <Link
         href={href}
-        style={{ width: CARD.w, height: CARD.h }}
+        style={{ width: FAN.w, height: HO }}
         className="group relative block text-base font-semibold text-white drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out active:scale-[0.98]"
       >
         <span
@@ -71,7 +107,7 @@ function ServiceCard({
             className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
           />
         </span>
-        <svg aria-hidden="true" width={CARD.w} height={CARD.h} className="pointer-events-none absolute inset-0 overflow-visible">
+        <svg aria-hidden="true" width={FAN.w} height={HO} className="pointer-events-none absolute inset-0 overflow-visible">
           <path
             d={CARD_PATH}
             fill="none"
@@ -79,7 +115,7 @@ function ServiceCard({
             className={`stroke-white/25 transition-colors duration-200 ${HOVER}:group-hover:stroke-orange-400`}
           />
         </svg>
-        <span className="relative z-10 flex h-full items-center gap-3 pl-3 pr-7">
+        <span className="relative z-10 flex h-full items-center gap-3 pl-3 pr-5">
           <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-sm shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
             <Icon aria-hidden="true" />
           </span>
@@ -219,38 +255,34 @@ export default function HomeHero() {
           }}
         >
           <motion.ul
-            className="relative origin-right lg:scale-[0.85] xl:scale-100"
-            style={{
-              rotate: CARD.tilt,
-              rotateX: groupRotX,
-              rotateY: groupRotY,
-              transformStyle: "preserve-3d",
-              width: CARD.w + 70,
-              height: STEP * items.length,
-            }}
+            className="relative h-[500px] origin-right lg:scale-[0.8] xl:scale-100"
+            style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d", width: FAN.w + FAN.innerR }}
           >
-            {items.map(({ title, href, Icon }, i) => {
-              const y = (i - (items.length - 1) / 2) * STEP;
-              const arcX = CARD.arcR - Math.sqrt(CARD.arcR ** 2 - y ** 2);
-              return (
-                <motion.li
-                  key={href}
-                  className="absolute"
-                  style={{ right: arcX, top: `calc(50% - ${CARD.h / 2}px + ${y + CARD.shiftY}px)`, width: CARD.w }}
-                  initial={{ opacity: 0, x: 48, scale: 0.96 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
-                >
-                  <ServiceCard
-                    title={title}
-                    href={href}
-                    Icon={Icon}
-                    offset={waveOffset(i)}
-                    onHover={(on) => setHovered(on ? i : (h) => (h === i ? null : h))}
-                  />
-                </motion.li>
-              );
-            })}
+            {items.map(({ title, href, Icon }, i) => (
+              <motion.li
+                key={href}
+                className="absolute"
+                style={{
+                  right: FAN.innerR,
+                  top: `calc(50% - ${HO / 2}px + ${FAN.shiftY}px)`,
+                  width: FAN.w,
+                  transformOrigin: `${FAN.w + FAN.innerR}px 50%`,
+                  rotate: FAN.tilt + (i - (items.length - 1) / 2) * FAN.step,
+                  zIndex: i,
+                }}
+                initial={{ opacity: 0, x: 48, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
+              >
+                <ServiceCard
+                  title={title}
+                  href={href}
+                  Icon={Icon}
+                  offset={waveOffset(i)}
+                  onHover={(on) => setHovered(on ? i : (h) => (h === i ? null : h))}
+                />
+              </motion.li>
+            ))}
           </motion.ul>
         </nav>
       </div>
