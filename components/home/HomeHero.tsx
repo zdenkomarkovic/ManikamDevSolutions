@@ -12,6 +12,9 @@ import { EASE, SERVICE_ICONS, serviceHrefs } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 
+// Lepeza: kartice su na luku kruga (7 x 7,5° = oko 1/8 kruga), a ceo luk je blago okrenut naviše.
+const FAN = { cardW: 300, innerR: 240, step: 7.5, tilt: -8, shiftY: 70 };
+
 const SPRING = { type: "spring", stiffness: 260, damping: 22, mass: 0.6 } as const;
 
 function ServiceCard({
@@ -52,13 +55,13 @@ function ServiceCard({
     >
       <Link
         href={href}
-        className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/20 bg-white/[0.12] px-4 py-3 text-lg font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/[0.18] ${HOVER}:hover:shadow-orange-600/20`}
+        className={`group relative flex items-center gap-4 overflow-hidden rounded-l-2xl rounded-r-md border border-white/20 bg-white/[0.12] py-2 pl-3 pr-10 text-base font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ease-out [clip-path:polygon(0_0,100%_22%,100%_78%,0_100%)] active:scale-[0.98] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/[0.18] ${HOVER}:hover:shadow-orange-600/20`}
       >
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
         />
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-base shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-sm shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
           <Icon aria-hidden="true" />
         </span>
         <span className="flex-1">{title}</span>
@@ -108,7 +111,7 @@ export default function HomeHero() {
         className="pointer-events-none absolute -bottom-40 -left-32 h-[480px] w-[480px] rounded-full bg-orange-600/25 blur-[140px]"
       />
 
-      <div className="container relative z-10 mx-auto flex min-h-[100dvh] flex-col justify-end gap-8 px-4 pb-10 pt-28 md:px-16 md:pb-16 lg:grid lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-14">
+      <div className="container relative z-10 mx-auto flex min-h-[100dvh] flex-col justify-end gap-8 px-4 pb-10 pt-28 md:px-16 md:pb-16 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-6">
         <div>
           <motion.p {...up(0)} className="mb-3 text-sm font-semibold text-orange-400 md:text-lg">
             {m("hero.eyebrow")}
@@ -182,7 +185,7 @@ export default function HomeHero() {
 
         <nav
           aria-label={m("hero.panel")}
-          className="hidden lg:block"
+          className="hidden lg:flex lg:justify-end"
           style={{ perspective: 1100 }}
           onPointerMove={(e) => {
             if (e.pointerType !== "mouse") return;
@@ -195,11 +198,22 @@ export default function HomeHero() {
             gy.set(0);
           }}
         >
-          <motion.ul className="space-y-3" style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d" }}>
+          <motion.ul
+            className="relative h-[500px] origin-right lg:scale-[0.8] xl:scale-100"
+            style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d", width: FAN.cardW + FAN.innerR }}
+          >
             {items.map(({ title, href, Icon }, i) => (
               <motion.li
                 key={href}
-                style={{ marginLeft: i % 2 ? 28 : 0 }}
+                className="absolute"
+                style={{
+                  right: FAN.innerR,
+                  top: `calc(50% - 26px + ${FAN.shiftY}px)`,
+                  width: FAN.cardW,
+                  transformOrigin: `${FAN.cardW + FAN.innerR}px 50%`,
+                  rotate: FAN.tilt + (i - 3) * FAN.step,
+                  zIndex: i,
+                }}
                 initial={{ opacity: 0, x: 48, scale: 0.96 }}
                 animate={{ opacity: 1, x: 0, scale: 1 }}
                 transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
