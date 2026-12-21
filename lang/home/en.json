@@ -1,0 +1,135 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Manikam Web Solutions, a web agency from Niš, Serbia",
+      "title": "Website, web shop and software development",
+      "subtitle": "We help your business grow. We program custom websites and software, while SEO, Google Ads and social media help customers find you.",
+      "cta": "Book a meeting",
+      "cta2": "Send an inquiry",
+      "panel": "Services",
+      "partner": "Official Google Partner"
+    },
+    "intro": {
+      "title": "A web agency from Niš for websites, software and digital marketing",
+      "p1": "<strong>Manikam Web Solutions</strong> builds custom websites, web shops and software, and runs SEO, Google Ads and social media alongside them. We work with clients in Serbia and abroad.",
+      "p2": "We do not assemble websites in ready-made builders. We program them in Next.js, so they load fast and are ready for search engines, and with a CMS you can update them yourself.",
+      "related": {
+        "lead": "Start with:",
+        "site": "Website development",
+        "shop": "Webshop development",
+        "software": "Software development",
+        "seo": "SEO optimization"
+      }
+    },
+    "services": {
+      "title": "What we do",
+      "subtitle": "From the website to the ads, all in one place.",
+      "more": "See the service",
+      "items": {
+        "0": {
+          "title": "Website development",
+          "text": "Websites programmed in Next.js, from presentation sites to custom solutions, ready for Google and phones."
+        },
+        "1": {
+          "title": "Webshop development",
+          "text": "An online store tailored to your products, with options that make selling easier."
+        },
+        "2": {
+          "title": "Software development",
+          "text": "Software built around how you work, from idea to implementation, so you do less by hand."
+        },
+        "3": {
+          "title": "Website redesign and migration",
+          "text": "A modern look for an older site, keeping part of the content and moving safely to new hosting."
+        },
+        "4": {
+          "title": "SEO optimization",
+          "text": "Optimization of content, keywords and technical parts of your site for a better search position."
+        },
+        "5": {
+          "title": "Google Ads",
+          "text": "Campaigns that show you to people who are already searching for your service."
+        },
+        "6": {
+          "title": "Social media",
+          "text": "Profile management and content for Instagram and Facebook."
+        },
+        "7": {
+          "title": "Maintenance and hosting",
+          "text": "Regular site maintenance and hosting with a domain, through our partners."
+        }
+      }
+    },
+    "why": {
+      "title": "Why Manikam Web Solutions",
+      "items": {
+        "0": {
+          "title": "We program, we do not assemble",
+          "text": "We write websites in Next.js instead of using ready-made site builders."
+        },
+        "1": {
+          "title": "A site you can update yourself",
+          "text": "With a CMS you add and edit pages and content without technical knowledge, and we are here when you need support."
+        },
+        "2": {
+          "title": "Our own products",
+          "text": "We also develop our own digital solutions, such as the Taxi report app."
+        },
+        "3": {
+          "title": "Official Google Partner",
+          "text": "We work with local and international clients, and Google Ads campaigns are part of what we offer."
+        }
+      }
+    },
+    "cta": {
+      "title": "Tell us what you need",
+      "subtitle": "Call us or send an email and we will set up a meeting.",
+      "listTitle": "At the meeting",
+      "item1": "We show what we can do for your business",
+      "item2": "We go through your goals and your current site",
+      "item3": "We agree on the next step",
+      "whatsapp": "Contact via WhatsApp",
+      "phone": "+381641967267",
+      "email": "manikamwebsolutions@gmail.com"
+    },
+    "references": {
+      "title": "References",
+      "subtitle": "Websites we have built for clients.",
+      "visit": "Visit",
+      "more": "Show more"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": {
+        "0": {
+          "question": "How much does a website cost?",
+          "answer": "The price depends on scope: the number of pages, the features, and whether you need a CMS or an online store. Call us or send an inquiry and you will get a quote for your project."
+        },
+        "1": {
+          "question": "Do you only work with clients from Niš?",
+          "answer": "No. We work from Niš and collaborate with clients across Serbia and abroad."
+        },
+        "2": {
+          "question": "Can I edit the text and images on the site myself?",
+          "answer": "Yes. With a CMS you add and edit pages and content without technical knowledge, and we provide support when you need it."
+        },
+        "3": {
+          "question": "I already have a website. Can you refresh it?",
+          "answer": "Yes. A redesign changes the look and functionality of the site while keeping part of the existing content. If you change hosting providers, we handle a safe transfer of the site."
+        },
+        "4": {
+          "question": "Do you offer hosting and maintenance?",
+          "answer": "Yes. Through our partners we offer hosting and domains for the sites we build or redesign. Maintenance keeps the site working and up to current standards."
+        },
+        "5": {
+          "question": "Can I get SEO and ads along with a website?",
+          "answer": "Yes. We do SEO optimization, Google Ads campaigns and social media management, so the same team can run your website and your marketing."
+        },
+        "6": {
+          "question": "How do we get started?",
+          "answer": "Call us, send an email or fill in the contact form. We arrange a meeting where we go through your needs."
+        }
+      }
+    }
+  }
+}

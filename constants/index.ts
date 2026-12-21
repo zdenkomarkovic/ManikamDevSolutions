@@ -1,4 +1,3 @@
-import Reference from "@/components/Reference";
 
 export interface Reference {
   title: string;

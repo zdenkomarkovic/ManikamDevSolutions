@@ -1,0 +1,135 @@
+{
+  "home": {
+    "hero": {
+      "eyebrow": "Manikam Web Solutions, web agencija iz Niša",
+      "title": "Izrada sajtova, web shopova i softvera",
+      "subtitle": "Mi pomažemo vašem biznisu da raste. Programiramo sajtove i softver po meri, a SEO, Google Ads i društvene mreže pomažu da vas klijenti pronađu.",
+      "cta": "Zakažite sastanak",
+      "cta2": "Pošaljite upit",
+      "panel": "Usluge",
+      "partner": "Zvanični Google Partner"
+    },
+    "intro": {
+      "title": "Web agencija iz Niša za sajtove, softver i digitalni marketing",
+      "p1": "<strong>Manikam Web Solutions</strong> pravi sajtove, web shopove i softver po meri, a uz njih vodi SEO, Google Ads i društvene mreže. Radimo sa klijentima iz Srbije i inostranstva.",
+      "p2": "Sajtove ne sklapamo u gotovim alatima, nego ih programiramo u Next.js-u. Zato su brzi i spremni za pretraživače, a uz CMS ih možete sami da ažurirate.",
+      "related": {
+        "lead": "Počnite od:",
+        "site": "Izrada sajtova",
+        "shop": "Izrada web shopa",
+        "software": "Izrada softvera",
+        "seo": "SEO optimizacija"
+      }
+    },
+    "services": {
+      "title": "Šta radimo",
+      "subtitle": "Od sajta do oglasa, sve na jednom mestu.",
+      "more": "Pogledajte uslugu",
+      "items": {
+        "0": {
+          "title": "Izrada sajtova",
+          "text": "Sajtovi programirani u Next.js-u, od prezentacije do rešenja po meri, spremni za Google i telefone."
+        },
+        "1": {
+          "title": "Izrada web shopa",
+          "text": "Online prodavnica prilagođena vašim proizvodima, sa opcijama koje olakšavaju prodaju."
+        },
+        "2": {
+          "title": "Izrada softvera",
+          "text": "Softver po meri vašeg posla, od ideje do implementacije, da biste manje radili ručno."
+        },
+        "3": {
+          "title": "Redizajn i migracija",
+          "text": "Moderan izgled za stariji sajt, uz zadržavanje dela sadržaja i siguran prenos na novi hosting."
+        },
+        "4": {
+          "title": "SEO optimizacija",
+          "text": "Optimizacija sadržaja, ključnih reči i tehničkih delova sajta za bolju poziciju u pretrazi."
+        },
+        "5": {
+          "title": "Google oglašavanje",
+          "text": "Kampanje koje vas prikazuju ljudima koji već traže vašu uslugu."
+        },
+        "6": {
+          "title": "Društvene mreže",
+          "text": "Vođenje profila i sadržaj za Instagram i Facebook."
+        },
+        "7": {
+          "title": "Održavanje i hosting",
+          "text": "Redovno održavanje sajta i hosting sa domenom u saradnji sa partnerima."
+        }
+      }
+    },
+    "why": {
+      "title": "Zašto Manikam Web Solutions",
+      "items": {
+        "0": {
+          "title": "Programiramo, ne sklapamo",
+          "text": "Sajtove pišemo u Next.js-u umesto u gotovim alatima za izradu sajtova."
+        },
+        "1": {
+          "title": "Sajt koji sami ažurirate",
+          "text": "Uz CMS dodajete i menjate stranice i sadržaj bez tehničkog znanja, a mi smo tu kada vam zatreba podrška."
+        },
+        "2": {
+          "title": "Sopstvena rešenja",
+          "text": "Razvijamo i sopstvena digitalna rešenja, poput aplikacije Taxi report."
+        },
+        "3": {
+          "title": "Zvanični Google Partner",
+          "text": "Sarađujemo sa domaćim i stranim klijentima, a Google Ads kampanje su deo naše ponude."
+        }
+      }
+    },
+    "cta": {
+      "title": "Recite nam šta vam treba",
+      "subtitle": "Pozovite nas ili pošaljite mejl i dogovorićemo sastanak.",
+      "listTitle": "Na sastanku",
+      "item1": "Predstavljamo šta sve možemo da uradimo za vaš biznis",
+      "item2": "Prolazimo kroz vaše ciljeve i postojeći sajt",
+      "item3": "Dogovaramo sledeći korak",
+      "whatsapp": "Kontakt WhatsApp",
+      "phone": "+381641967267",
+      "email": "manikamwebsolutions@gmail.com"
+    },
+    "references": {
+      "title": "Reference",
+      "subtitle": "Sajtovi koje smo izradili za klijente.",
+      "visit": "Posetite sajt",
+      "more": "Prikaži još"
+    },
+    "faq": {
+      "title": "Česta pitanja",
+      "items": {
+        "0": {
+          "question": "Koliko košta izrada sajta?",
+          "answer": "Cena zavisi od obima: broja stranica, funkcionalnosti i toga da li vam trebaju CMS ili online prodavnica. Pozovite nas ili pošaljite upit i dobićete ponudu za vaš projekat."
+        },
+        "1": {
+          "question": "Da li radite samo za klijente iz Niša?",
+          "answer": "Ne. Radimo iz Niša, a sarađujemo sa klijentima iz cele Srbije i iz inostranstva."
+        },
+        "2": {
+          "question": "Mogu li sam da menjam tekstove i slike na sajtu?",
+          "answer": "Da. Uz CMS sami dodajete i menjate stranice i sadržaj bez tehničkog znanja, a mi pružamo podršku kada vam zatreba."
+        },
+        "3": {
+          "question": "Imam sajt. Možete li da ga osvežite?",
+          "answer": "Da. Redizajn menja izgled i funkcionalnost sajta uz zadržavanje dela postojećeg sadržaja. Ako menjate hosting provajdera, preuzimamo siguran prenos sajta."
+        },
+        "4": {
+          "question": "Nudite li hosting i održavanje?",
+          "answer": "Da. U saradnji sa partnerima nudimo hosting i domene za sajtove koje izradimo ili redizajniramo. Održavanje drži sajt funkcionalnim i u skladu sa novim standardima."
+        },
+        "5": {
+          "question": "Mogu li uz sajt da dobijem SEO i oglase?",
+          "answer": "Da. Radimo SEO optimizaciju, Google Ads kampanje i vođenje društvenih mreža, pa sajt i marketing može da vodi isti tim."
+        },
+        "6": {
+          "question": "Kako da počnemo?",
+          "answer": "Pozovite nas, pošaljite mejl ili popunite formu za kontakt. Dogovaramo sastanak na kom prolazimo kroz vaše potrebe."
+        }
+      }
+    }
+  }
+}
