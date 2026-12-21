@@ -177,7 +177,7 @@ export default function HomeHero() {
           <motion.p {...up(0)} className="mb-3 text-sm font-semibold text-orange-400 md:text-lg">
             {m("hero.eyebrow")}
           </motion.p>
-          <motion.h1 {...up(0.07)} className="text-4xl font-black leading-[1.03] tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] md:text-7xl">
+          <motion.h1 {...up(0.07)} className="text-4xl font-black leading-[1.03] tracking-tight [font-family:var(--font-geist-sans),Arial,sans-serif] [-webkit-text-stroke:1.5px_currentColor] [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] md:text-7xl md:[-webkit-text-stroke:2.5px_currentColor]">
             {m("hero.title")}
           </motion.h1>
           <motion.p {...up(0.14)} className="mt-5 max-w-2xl text-base text-gray-200 md:text-xl">
