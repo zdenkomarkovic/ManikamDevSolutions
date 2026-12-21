@@ -13,7 +13,7 @@ import { EASE, SERVICE_ICONS, serviceHrefs } from "./homeData";
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 
 // Lepeza: kartice su na luku kruga (7 x 7,5° = oko 1/8 kruga), a ceo luk je blago okrenut naviše.
-const FAN = { cardW: 300, innerR: 240, step: 7.5, tilt: -17, shiftY: -110 };
+const FAN = { cardW: 300, innerR: 240, step: 7.5, tilt: -17, shiftY: -290 };
 
 const SPRING = { type: "spring", stiffness: 260, damping: 22, mass: 0.6 } as const;
 
