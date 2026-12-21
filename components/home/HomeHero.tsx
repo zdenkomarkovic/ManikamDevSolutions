@@ -53,7 +53,7 @@ export default function HomeHero() {
       {!reduce && (
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 top-0 z-[5] hidden h-[520px] w-[520px] rounded-full bg-orange-500/35 blur-[90px] md:block"
+          className="pointer-events-none absolute left-0 top-0 z-[5] hidden h-[340px] w-[340px] rounded-full bg-orange-500/35 blur-[70px] md:block"
           style={{ x, y, opacity, translateX: "-50%", translateY: "-50%" }}
         />
       )}
