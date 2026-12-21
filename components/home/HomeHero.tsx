@@ -255,7 +255,7 @@ export default function HomeHero() {
           }}
         >
           <motion.ul
-            className="relative h-[500px] origin-right lg:scale-[0.8] xl:scale-100"
+            className="relative h-[500px] origin-right lg:scale-[0.92] xl:scale-[1.15]"
             style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d", width: FAN.w + FAN.innerR }}
           >
             {items.map(({ title, href, Icon }, i) => (
