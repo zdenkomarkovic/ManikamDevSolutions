@@ -2,42 +2,181 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { animate, motion, MotionValue, useMotionValue, useTransform } from "framer-motion";
 import { FaChevronLeft, FaChevronRight, FaExternalLinkAlt } from "react-icons/fa";
 import { reference1, reference2 } from "@/constants/index";
 import { useMessages } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
-import { EASE } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
+const STEP = 17; // ugao između susednih kartica na luku (stepeni)
+const RAD = Math.PI / 180;
+const VISIBLE = 4; // koliko kartica sa svake strane se iscrtava
 
-// Pregled referenci: veliki prikaz sajta u "prozoru pregledača" + lista svih sajtova.
-// Biranje sa liste, strelice na tastaturi i dugmad levo/desno menjaju prikaz.
+type Ref = { title: string; image: string; link: string };
+type Geom = { cw: number; ch: number; R: number; extra: number };
+
+const mod = (v: number, n: number) => ((v % n) + n) % n;
+const wrap = (v: number, n: number) => mod(v + n / 2, n) - n / 2;
+
+function Card({
+  i, n, pos, g, item, isCenter, onSelect, visit,
+}: {
+  i: number; n: number; pos: MotionValue<number>; g: Geom; item: Ref; isCenter: boolean; onSelect: (i: number) => void; visit: string;
+}) {
+  const d = useTransform(pos, (p) => wrap(i - p, n));
+  const x = useTransform(d, (v) => g.R * Math.sin(v * STEP * RAD) + Math.sign(v) * Math.min(1, Math.abs(v)) * g.extra);
+  const y = useTransform(d, (v) => g.R * (1 - Math.cos(v * STEP * RAD)));
+  const rotate = useTransform(d, (v) => v * STEP * 0.85);
+  const scale = useTransform(d, (v) => 1 - Math.min(Math.abs(v), 4) * 0.1);
+  const opacity = useTransform(d, (v) => Math.max(0, 1 - Math.max(0, Math.abs(v) - 2) / 1.6));
+  const zIndex = useTransform(d, (v) => 100 - Math.round(Math.abs(v) * 10));
+  const shade = useTransform(d, (v) => Math.min(0.55, Math.abs(v) * 0.22));
+
+  const frame = (
+    <>
+      <div className="flex items-center gap-2 border-b border-white/10 bg-[#171a22] px-3" style={{ height: g.ch * 0.09 + 8 }}>
+        <span className="flex gap-1" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-red-400/70" />
+          <span className="h-2 w-2 rounded-full bg-yellow-400/70" />
+          <span className="h-2 w-2 rounded-full bg-green-400/70" />
+        </span>
+        <span className="min-w-0 flex-1 truncate text-center text-[11px] font-medium text-gray-400">{item.title}</span>
+      </div>
+      <div className="relative" style={{ height: g.ch - (g.ch * 0.09 + 8) }}>
+        <Image
+          src={item.image}
+          fill
+          sizes="520px"
+          quality={70}
+          alt={`${item.title} - Manikam Web Solutions`}
+          draggable={false}
+          className="object-cover object-top"
+        />
+        <motion.span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#0b0d12]" style={{ opacity: shade }} />
+        {isCenter && (
+          <span className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/55 via-transparent to-transparent p-3 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+            <span className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-4 py-1.5 text-sm font-bold text-white">
+              {visit}
+              <FaExternalLinkAlt className="h-3 w-3" aria-hidden="true" />
+            </span>
+          </span>
+        )}
+      </div>
+    </>
+  );
+
+  const cls = `group block h-full w-full overflow-hidden rounded-2xl border bg-[#12141a] text-left shadow-2xl shadow-black/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
+    isCenter ? "border-orange-500/50" : "border-white/10"
+  }`;
+
+  return (
+    <motion.li
+      className="absolute left-1/2 top-0"
+      style={{ width: g.cw, height: g.ch, marginLeft: -g.cw / 2, x, y, rotate, scale, opacity, zIndex }}
+    >
+      {isCenter ? (
+        <a href={item.link} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} - ${visit}`} draggable={false} className={cls}>
+          {frame}
+        </a>
+      ) : (
+        <button type="button" onClick={() => onSelect(i)} aria-label={item.title} className={`${cls} cursor-pointer`}>
+          {frame}
+        </button>
+      )}
+    </motion.li>
+  );
+}
+
 export default function HomeReferences() {
   const intl = useMessages();
   const m = (k: string) => intl.formatMessage({ id: `home.references.${k}` });
   const all = useMemo(() => [...reference2, ...reference1], []);
   const n = all.length;
-  const [idx, setIdx] = useState(0);
-  const [dir, setDir] = useState(1);
-  const listRef = useRef<HTMLDivElement>(null);
-  const item = all[idx];
 
-  const go = (next: number) => {
-    const to = (next + n) % n;
-    setDir(next > idx ? 1 : -1);
-    setIdx(to);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const pos = useMotionValue(0);
+  const targetRef = useRef(0);
+  const movedRef = useRef(0);
+  const [center, setCenter] = useState(0);
+  const [w, setW] = useState(1000);
+
+  // Veličina prati širinu kontejnera
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const measure = () => setW(el.clientWidth);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const f = Math.min(1, Math.max(0.5, w / 1000));
+  const g: Geom = { cw: Math.round(480 * f), ch: Math.round(480 * f * 0.68), R: Math.round(880 * f), extra: Math.round(95 * f) };
+  const stageH = g.ch + Math.round(g.R * (1 - Math.cos(3 * STEP * RAD))) + 24;
+
+  useEffect(() => pos.on("change", (v) => setCenter(mod(Math.round(v), n))), [pos, n]);
+
+  const goTo = (target: number) => {
+    targetRef.current = target;
+    animate(pos, target, { type: "spring", stiffness: 140, damping: 22, mass: 0.9 });
+  };
+  const step = (delta: number) => goTo(Math.round(pos.get()) + delta);
+  const select = (i: number) => {
+    if (movedRef.current > 6) return;
+    step(wrap(i - Math.round(pos.get()), n));
   };
 
-  // Aktivna stavka ostaje vidljiva u listi (skroluje samo listu, ne stranicu)
+  // Prevlačenje: horizontalno vrti točak, puštanje se zakači za najbližu karticu
   useEffect(() => {
-    const box = listRef.current;
-    const el = box?.querySelector<HTMLElement>(`[data-i="${idx}"]`);
-    if (!box || !el) return;
-    const horizontal = box.scrollWidth > box.clientWidth + 4 && box.scrollHeight <= box.clientHeight + 4;
-    if (horizontal) box.scrollTo({ left: el.offsetLeft - box.clientWidth / 2 + el.clientWidth / 2, behavior: "smooth" });
-    else box.scrollTo({ top: el.offsetTop - box.clientHeight / 2 + el.clientHeight / 2, behavior: "smooth" });
-  }, [idx]);
+    const stage = stageRef.current;
+    if (!stage) return;
+    let dragging = false;
+    let startX = 0;
+    let startPos = 0;
+    const PX_PER_STEP = 130;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      dragging = true;
+      movedRef.current = 0;
+      startX = e.clientX;
+      startPos = pos.get();
+      stage.dataset.dragging = "true";
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      movedRef.current = Math.max(movedRef.current, Math.abs(dx));
+      if (movedRef.current > 6) pos.set(startPos - dx / PX_PER_STEP);
+    };
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      delete stage.dataset.dragging;
+      if (movedRef.current > 6) goTo(Math.round(pos.get()));
+      setTimeout(() => (movedRef.current = 0), 0);
+    };
+    const onClick = (e: MouseEvent) => {
+      if (movedRef.current > 6) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    stage.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+    stage.addEventListener("click", onClick, true);
+    return () => {
+      stage.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      stage.removeEventListener("click", onClick, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pos]);
 
   // Skok na #reference (link "Reference" u meniju)
   useEffect(() => {
@@ -47,129 +186,52 @@ export default function HomeReferences() {
   }, []);
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+    if (e.key === "ArrowRight") {
       e.preventDefault();
-      go(idx + 1);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      step(1);
+    } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      go(idx - 1);
+      step(-1);
     }
   };
 
-  const navBtn = `flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition duration-150 ease-out active:scale-[0.94] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400`;
+  const navBtn = `flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition duration-150 ease-out active:scale-[0.94] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400`;
+  const item = all[center];
+  const window_ = Array.from({ length: VISIBLE * 2 + 1 }, (_, k) => mod(center + k - VISIBLE, n));
 
   return (
     <div id="reference" className="scroll-mt-24" onKeyDown={onKey}>
       <SectionHeading title={m("title")} subtitle={m("subtitle")} />
 
-      <div className="grid gap-5 lg:grid-cols-[300px_1fr] lg:gap-8">
-        {/* Preview */}
-        <div className="lg:order-2">
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#12141a] shadow-2xl shadow-black/40">
-            {/* Traka pregledača */}
-            <div className="flex items-center gap-3 border-b border-white/10 bg-white/[0.04] px-4 py-3">
-              <span className="flex gap-1.5" aria-hidden="true">
-                <span className="h-3 w-3 rounded-full bg-red-400/70" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400/70" />
-                <span className="h-3 w-3 rounded-full bg-green-400/70" />
-              </span>
-              <span className="min-w-0 flex-1 truncate rounded-md bg-black/30 px-3 py-1 text-center text-xs font-medium text-gray-300 md:text-sm">
-                {item.title}
-              </span>
-            </div>
+      <div
+        ref={stageRef}
+        className="relative mx-auto w-full cursor-grab touch-pan-y select-none overflow-hidden data-[dragging=true]:cursor-grabbing"
+        style={{ height: stageH }}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500/10 blur-[110px]"
+        />
+        <ul className="absolute inset-x-0 top-0">
+          {window_.map((i) => (
+            <Card key={i} i={i} n={n} pos={pos} g={g} item={all[i]} isCenter={i === center} onSelect={select} visit={m("visit")} />
+          ))}
+        </ul>
+      </div>
 
-            <a
-              href={item.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${item.title} - ${m("visit")}`}
-              className="group relative block aspect-[16/10] overflow-hidden"
-            >
-              <AnimatePresence initial={false} mode="popLayout" custom={dir}>
-                <motion.div
-                  key={item.link}
-                  custom={dir}
-                  initial={{ opacity: 0, x: dir * 36, scale: 0.985 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: dir * -36 }}
-                  transition={{ duration: 0.28, ease: EASE }}
-                  className="absolute inset-0"
-                >
-                  <Image
-                    src={item.image}
-                    fill
-                    priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 800px"
-                    alt={`${item.title} - Manikam Web Solutions`}
-                    className={`object-cover object-top transition-[object-position] duration-[4500ms] ease-linear ${HOVER}:group-hover:object-bottom`}
-                  />
-                </motion.div>
-              </AnimatePresence>
-              <span className="pointer-events-none absolute inset-0 flex items-end justify-end bg-gradient-to-t from-black/50 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-200 [@media(hover:hover)_and_(pointer:fine)]:group-hover:opacity-100">
-                <span className="inline-flex items-center gap-2 rounded-full bg-orange-500 px-4 py-2 text-sm font-bold text-white">
-                  {m("visit")}
-                  <FaExternalLinkAlt className="h-3 w-3" aria-hidden="true" />
-                </span>
-              </span>
-            </a>
-          </div>
-
-          {/* Kontrole ispod prikaza */}
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <button type="button" onClick={() => go(idx - 1)} aria-label={m("prev")} className={navBtn}>
-              <FaChevronLeft className="h-4 w-4" aria-hidden="true" />
-            </button>
-            <div className="min-w-0 text-center">
-              <p className="truncate text-base font-bold text-white md:text-lg">{item.title}</p>
-              <p className="text-sm font-medium text-gray-400" aria-live="polite">
-                {idx + 1} / {n}
-              </p>
-            </div>
-            <button type="button" onClick={() => go(idx + 1)} aria-label={m("next")} className={navBtn}>
-              <FaChevronRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+      <div className="mt-2 flex items-center justify-center gap-5">
+        <button type="button" onClick={() => step(-1)} aria-label={m("prev")} className={navBtn}>
+          <FaChevronLeft className="h-4 w-4" aria-hidden="true" />
+        </button>
+        <div className="min-w-0 max-w-[60vw] text-center">
+          <p className="truncate text-lg font-bold text-white">{item.title}</p>
+          <p className="text-sm font-medium text-gray-400" aria-live="polite">
+            {center + 1} / {n}
+          </p>
         </div>
-
-        {/* Lista: vertikalna na računaru, horizontalna na telefonu */}
-        <div className="relative lg:order-1">
-          <div
-            ref={listRef}
-            role="listbox"
-            aria-label={m("title")}
-            className="flex gap-2 overflow-x-auto pb-2 lg:absolute lg:inset-0 lg:block lg:space-y-2 lg:overflow-y-auto lg:overflow-x-hidden lg:pb-0 lg:pr-2 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]"
-          >
-            {all.map((r, i) => {
-              const on = i === idx;
-              return (
-                <button
-                  key={r.link}
-                  type="button"
-                  role="option"
-                  aria-selected={on}
-                  data-i={i}
-                  onClick={() => go(i)}
-                  className={`flex shrink-0 items-center gap-3 rounded-xl border p-2 text-left transition duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 max-lg:w-[190px] lg:w-full ${
-                    on
-                      ? "border-orange-500/60 bg-orange-500/10"
-                      : `border-white/10 bg-white/[0.04] ${HOVER}:hover:border-white/25 ${HOVER}:hover:bg-white/[0.07]`
-                  }`}
-                >
-                  <Image
-                    src={r.image}
-                    width={96}
-                    height={64}
-                    quality={50}
-                    alt=""
-                    sizes="64px"
-                    className="h-11 w-16 shrink-0 rounded-md border border-white/10 object-cover object-top"
-                  />
-                  <span className={`min-w-0 flex-1 truncate text-sm font-semibold ${on ? "text-white" : "text-gray-300"}`}>{r.title}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <button type="button" onClick={() => step(1)} aria-label={m("next")} className={navBtn}>
+          <FaChevronRight className="h-4 w-4" aria-hidden="true" />
+        </button>
       </div>
 
       {/* Linkovi za pretraživače i čitače ekrana */}
