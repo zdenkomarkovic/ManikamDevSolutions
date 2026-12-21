@@ -2,12 +2,12 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaMapMarkerAlt, FaCode, FaGoogle } from "react-icons/fa";
+import { FaMapMarkerAlt, FaCode, FaBullhorn, FaLaptopCode, FaGoogle } from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
 import { EASE } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
-const FACT_ICONS = [FaMapMarkerAlt, FaCode, FaGoogle];
+const FACT_ICONS = [FaMapMarkerAlt, FaCode, FaBullhorn, FaLaptopCode, FaGoogle];
 
 export default function HomeAbout() {
   const intl = useMessages();
@@ -41,6 +41,8 @@ export default function HomeAbout() {
           <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-300 md:text-lg">
             <p>{m("p1")}</p>
             <p>{m("p2")}</p>
+            <p>{m("p3")}</p>
+            <p>{m("p4")}</p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-2">
             {FACT_ICONS.map((Icon, i) => (

@@ -36,7 +36,8 @@ const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Zdenko Marković",
-  jobTitle: "Founder",
+  jobTitle: "Founder, Web Developer",
+  knowsAbout: ["Web development", "Google Ads"],
   image: "https://www.manikamwebsolutions.com/zdenko.jpeg",
   worksFor: { "@type": "Organization", name: "Manikam Web Solutions", url: "https://www.manikamwebsolutions.com" },
 };

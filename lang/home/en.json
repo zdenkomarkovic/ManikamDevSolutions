@@ -134,16 +134,20 @@
     "about": {
       "title": "About us",
       "name": "Zdenko Marković",
-      "role": "Founder, Manikam Web Solutions",
+      "role": "Founder, web developer and Google Ads expert",
       "alt": "Zdenko Marković, founder of Manikam Web Solutions",
       "p1": "Manikam Web Solutions is a web agency from Niš, Serbia, founded by Zdenko Marković. We program websites, web shops and software in Next.js and work with clients in Serbia and abroad.",
       "p2": "Alongside development, we run SEO, Google Ads campaigns and social media, so the same team can handle your website and your marketing.",
       "facts": {
         "0": "Niš, Serbia",
-        "1": "Next.js",
-        "2": "Official Google Partner"
+        "1": "Web developer",
+        "2": "Google Ads expert",
+        "3": "Next.js",
+        "4": "Official Google Partner"
       },
-      "cta": "Book a meeting"
+      "cta": "Book a meeting",
+      "p3": "Zdenko is a web developer and a Google Ads expert. He writes the code for websites and software, and sets up and optimizes Google Ads campaigns.",
+      "p4": "Not sure what you need? Book a meeting and we will gladly show you what we can do for your business."
     }
   }
 }

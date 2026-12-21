@@ -134,16 +134,20 @@
     "about": {
       "title": "O nama",
       "name": "Zdenko Marković",
-      "role": "Osnivač, Manikam Web Solutions",
+      "role": "Osnivač, web developer i Google Ads stručnjak",
       "alt": "Zdenko Marković, osnivač Manikam Web Solutions",
       "p1": "Manikam Web Solutions je web agencija iz Niša, koju je osnovao Zdenko Marković. Sajtove, web shopove i softver programiramo u Next.js-u i radimo sa klijentima iz Srbije i inostranstva.",
       "p2": "Uz izradu vodimo i SEO, Google Ads kampanje i društvene mreže, pa sajt i marketing može da vodi isti tim.",
       "facts": {
         "0": "Niš, Srbija",
-        "1": "Next.js",
-        "2": "Zvanični Google Partner"
+        "1": "Web developer",
+        "2": "Google Ads stručnjak",
+        "3": "Next.js",
+        "4": "Zvanični Google Partner"
       },
-      "cta": "Zakažite sastanak"
+      "cta": "Zakažite sastanak",
+      "p3": "Zdenko je web developer i Google Ads stručnjak. Piše kod za sajtove i softver, a Google Ads kampanje postavlja i optimizuje.",
+      "p4": "Niste sigurni šta vam je potrebno? Zakažite sastanak, rado ćemo vam predstaviti šta sve možemo da uradimo za vaš biznis."
     }
   }
 }
