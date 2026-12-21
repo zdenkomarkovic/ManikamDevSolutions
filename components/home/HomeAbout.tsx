@@ -54,11 +54,19 @@ export default function HomeAbout() {
 
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-white md:text-5xl">{m("title")}</h2>
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-300 md:text-lg">
+          <p className="mt-6 text-xl font-semibold leading-snug text-white md:text-2xl">{m("lead")}</p>
+          <div className="mt-4 space-y-4 text-base leading-relaxed text-gray-300 md:text-lg">
             <p>{m("p1")}</p>
             <p>{m("p2")}</p>
-            <p>{m("p3")}</p>
           </div>
+          <ul className="mt-6 divide-y divide-white/10 border-y border-white/10">
+            {[0, 1, 2].map((i) => (
+              <li key={i} className="grid gap-1 py-4 md:grid-cols-[14rem_1fr] md:gap-6">
+                <p className="font-bold text-white">{m(`pillars.${i}.title`)}</p>
+                <p className="text-sm text-gray-400 md:text-base">{m(`pillars.${i}.text`)}</p>
+              </li>
+            ))}
+          </ul>
           <ul className="mt-6 flex flex-wrap gap-2">
             {FACT_ICONS.map((Icon, i) => (
               <li

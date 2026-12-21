@@ -60,27 +60,6 @@
         }
       }
     },
-    "why": {
-      "title": "Zašto Manikam Web Solutions",
-      "items": {
-        "0": {
-          "title": "Programiramo, ne sklapamo",
-          "text": "Sajtove pišemo u Next.js-u umesto u gotovim alatima za izradu sajtova."
-        },
-        "1": {
-          "title": "Sajt koji sami ažurirate",
-          "text": "Uz CMS dodajete i menjate stranice i sadržaj bez tehničkog znanja, a mi smo tu kada vam zatreba podrška."
-        },
-        "2": {
-          "title": "Sajt i marketing na jednom mestu",
-          "text": "SEO, Google Ads i društvene mreže vodi isti tim koji pravi vaš sajt."
-        },
-        "3": {
-          "title": "Zvanični Google Partner",
-          "text": "Sarađujemo sa domaćim i stranim klijentima, a Google Ads kampanje su deo naše ponude."
-        }
-      }
-    },
     "cta": {
       "title": "Recite nam šta vam treba",
       "subtitle": "Pozovite nas ili pošaljite mejl i dogovorićemo sastanak.",
@@ -136,17 +115,31 @@
       "name": "Zdenko Marković",
       "role": "Osnivač",
       "alt": "Zdenko Marković, osnivač Manikam Web Solutions",
-      "p1": "Manikam Web Solutions je web agencija iz Niša. Pravimo sajtove, web shopove i softver po meri i programiramo ih u Next.js-u, umesto da ih sklapamo u gotovim alatima.",
-      "p2": "Radimo sa klijentima iz Srbije i inostranstva. Uz izradu vodimo i SEO, Google Ads kampanje i društvene mreže, pa sajt i marketing može da vodi isti tim.",
+      "p1": "Manikam Web Solutions je web agencija iz Niša. Programiramo sajtove, web shopove i softver u Next.js-u, umesto da ih sklapamo u gotovim alatima, i radimo sa klijentima iz Srbije i inostranstva.",
+      "p2": "Od izrade i redizajna do SEO-a, Google Ads kampanja i društvenih mreža, sve vodi isti tim. Niste sigurni šta vam je potrebno? Zakažite sastanak i predstavićemo vam šta sve možemo da uradimo za vaš biznis.",
       "facts": {
         "0": "Niš, Srbija",
         "1": "Zvanični Google Partner"
       },
       "cta": "Zakažite sastanak",
-      "p3": "Sajt koji napravimo možete sami da ažurirate uz CMS, a kada vam zatreba pomoć, tu smo. Niste sigurni šta vam je potrebno? Zakažite sastanak i predstavićemo vam šta sve možemo da uradimo za vaš biznis.",
       "badges": {
         "0": "Web developer",
         "1": "Google Ads Expert"
+      },
+      "lead": "Sajtove i softver pravimo po meri vašeg biznisa, a ne po šablonu.",
+      "pillars": {
+        "0": {
+          "title": "Programirano po meri",
+          "text": "Svaki sajt pišemo u Next.js-u, umesto u gotovim alatima."
+        },
+        "1": {
+          "title": "Sajt koji sami ažurirate",
+          "text": "Uz CMS menjate stranice i sadržaj bez tehničkog znanja."
+        },
+        "2": {
+          "title": "Sajt i marketing, jedan tim",
+          "text": "SEO, Google Ads i društvene mreže vodi isti tim koji pravi sajt."
+        }
       }
     }
   }

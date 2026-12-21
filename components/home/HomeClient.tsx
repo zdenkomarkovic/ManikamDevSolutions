@@ -2,10 +2,9 @@
 
 import React from "react";
 import { MotionConfig } from "framer-motion";
-import { FaLaptopCode, FaSlidersH, FaGoogle, FaCode } from "react-icons/fa";
 import { MessagesProvider, useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
-import { Reveal, IntroBlock, SectionHeading, CardGrid, CtaPanel, FaqList } from "@/components/dark/DarkKit";
+import { Reveal, IntroBlock, CtaPanel, FaqList } from "@/components/dark/DarkKit";
 import HomeHero from "./HomeHero";
 import HomeServices from "./HomeServices";
 import HomeReferences from "./HomeReferences";
@@ -15,7 +14,6 @@ type MessageValue = string | { [key: string]: MessageValue };
 type Messages = Record<string, MessageValue>;
 
 const NS = "home";
-const WHY_ICONS = [FaCode, FaSlidersH, FaLaptopCode, FaGoogle];
 
 function Content() {
   const intl = useMessages();
@@ -49,14 +47,6 @@ function Content() {
         </Reveal>
 
         <HomeServices />
-
-        <div>
-          <SectionHeading title={m("why.title")} />
-          <CardGrid
-            cols={4}
-            items={WHY_ICONS.map((Icon, i) => ({ Icon, title: m(`why.items.${i}.title`), text: m(`why.items.${i}.text`) }))}
-          />
-        </div>
 
         <HomeAbout />
 

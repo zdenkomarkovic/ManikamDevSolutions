@@ -60,27 +60,6 @@
         }
       }
     },
-    "why": {
-      "title": "Why Manikam Web Solutions",
-      "items": {
-        "0": {
-          "title": "We program, we do not assemble",
-          "text": "We write websites in Next.js instead of using ready-made site builders."
-        },
-        "1": {
-          "title": "A site you can update yourself",
-          "text": "With a CMS you add and edit pages and content without technical knowledge, and we are here when you need support."
-        },
-        "2": {
-          "title": "Website and marketing in one place",
-          "text": "SEO, Google Ads and social media are handled by the same team that builds your site."
-        },
-        "3": {
-          "title": "Official Google Partner",
-          "text": "We work with local and international clients, and Google Ads campaigns are part of what we offer."
-        }
-      }
-    },
     "cta": {
       "title": "Tell us what you need",
       "subtitle": "Call us or send an email and we will set up a meeting.",
@@ -136,17 +115,31 @@
       "name": "Zdenko Marković",
       "role": "Founder",
       "alt": "Zdenko Marković, founder of Manikam Web Solutions",
-      "p1": "Manikam Web Solutions is a web agency from Niš, Serbia. We build custom websites, web shops and software, and we program them in Next.js instead of assembling them in ready-made builders.",
-      "p2": "We work with clients in Serbia and abroad. Alongside development, we run SEO, Google Ads campaigns and social media, so the same team can handle your website and your marketing.",
+      "p1": "Manikam Web Solutions is a web agency from Niš, Serbia. We program websites, web shops and software in Next.js instead of assembling them in ready-made builders, and we work with clients in Serbia and abroad.",
+      "p2": "From development and redesign to SEO, Google Ads campaigns and social media, one team handles it all. Not sure what you need? Book a meeting and we will show you what we can do for your business.",
       "facts": {
         "0": "Niš, Serbia",
         "1": "Official Google Partner"
       },
       "cta": "Book a meeting",
-      "p3": "You can update the site we build yourself with a CMS, and when you need help, we are here. Not sure what you need? Book a meeting and we will show you what we can do for your business.",
       "badges": {
         "0": "Web developer",
         "1": "Google Ads Expert"
+      },
+      "lead": "We build websites and software around your business, not from a template.",
+      "pillars": {
+        "0": {
+          "title": "Programmed to fit",
+          "text": "Every site is written in Next.js instead of ready-made builders."
+        },
+        "1": {
+          "title": "A site you update yourself",
+          "text": "With a CMS you edit pages and content without technical knowledge."
+        },
+        "2": {
+          "title": "Website and marketing, one team",
+          "text": "SEO, Google Ads and social media are handled by the same team that builds the site."
+        }
       }
     }
   }
