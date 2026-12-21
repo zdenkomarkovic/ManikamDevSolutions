@@ -25,29 +25,31 @@ export default function HomeAbout() {
           transition={{ duration: 0.6, ease: EASE }}
         >
           <div aria-hidden="true" className="absolute -inset-3 -z-0 rounded-[2rem] bg-gradient-to-br from-orange-600/60 to-orange-400/10 blur-xl" />
-          <ul className="absolute left-3 top-3 z-20 flex flex-col items-start gap-2">
+          <div className="relative">
+            <div className="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-white/15 bg-black/55 px-4 py-3 backdrop-blur-md">
+              <p className="text-lg font-bold text-white">{m("name")}</p>
+              <p className="text-sm font-medium text-orange-400">{m("role")}</p>
+            </div>
+            <Image
+              src="/zdenko.jpeg"
+              alt={m("alt")}
+              width={864}
+              height={1152}
+              sizes="(max-width: 768px) 80vw, 380px"
+              className="relative z-10 aspect-[3/4] w-full rounded-3xl border border-white/15 object-cover object-top shadow-2xl shadow-black/50"
+            />
+          </div>
+          <ul className="relative z-10 mt-4 flex flex-wrap justify-center gap-2">
             {BADGE_ICONS.map((Icon, i) => (
               <li
                 key={i}
-                className="flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md md:text-sm"
+                className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm font-semibold text-white backdrop-blur"
               >
                 <Icon className="text-orange-400" aria-hidden="true" />
                 {m(`badges.${i}`)}
               </li>
             ))}
           </ul>
-          <div className="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-white/15 bg-black/55 px-4 py-3 backdrop-blur-md">
-            <p className="text-lg font-bold text-white">{m("name")}</p>
-            <p className="text-sm font-medium text-orange-400">{m("role")}</p>
-          </div>
-          <Image
-            src="/zdenko.jpeg"
-            alt={m("alt")}
-            width={864}
-            height={1152}
-            sizes="(max-width: 768px) 80vw, 380px"
-            className="relative z-10 aspect-[3/4] w-full rounded-3xl border border-white/15 object-cover object-top shadow-2xl shadow-black/50"
-          />
         </motion.div>
 
         <div>
