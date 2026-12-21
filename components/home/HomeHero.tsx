@@ -31,7 +31,7 @@ export default function HomeHero() {
   return (
     <section className="relative min-h-[100dvh] w-full overflow-hidden bg-[#0b0d12] text-white">
       <Image src={heroImg} alt="" fill priority fetchPriority="high" className="object-cover" sizes="100vw" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12] via-black/65 to-black/50" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12]/95 via-black/30 to-black/10" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 -left-32 h-[480px] w-[480px] rounded-full bg-orange-600/25 blur-[140px]"
@@ -42,7 +42,7 @@ export default function HomeHero() {
           <motion.p {...up(0)} className="mb-3 text-sm font-semibold text-orange-400 md:text-lg">
             {m("hero.eyebrow")}
           </motion.p>
-          <motion.h1 {...up(0.07)} className="text-4xl font-black leading-[1.03] tracking-tight md:text-7xl">
+          <motion.h1 {...up(0.07)} className="text-4xl font-black leading-[1.03] tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] md:text-7xl">
             {m("hero.title")}
           </motion.h1>
           <motion.p {...up(0.14)} className="mt-5 max-w-2xl text-base text-gray-200 md:text-xl">
@@ -84,48 +84,62 @@ export default function HomeHero() {
             <span className="text-sm font-semibold text-gray-800">{m("hero.partner")}</span>
           </motion.a>
 
-          <nav aria-label={m("hero.panel")} className="mt-7 flex flex-wrap gap-2 lg:hidden">
-            {items.map((s) => (
-              <Link
-                key={s.href}
-                href={s.href}
-                className="rounded-full border border-white/20 bg-white/[0.07] px-3.5 py-1.5 text-xs font-medium text-gray-100 backdrop-blur transition-transform duration-150 ease-out active:scale-[0.97]"
-              >
-                {s.title}
-              </Link>
-            ))}
+          <nav aria-label={m("hero.panel")} className="mt-7 lg:hidden">
+            <ul className="grid grid-cols-2 gap-2">
+              {items.map(({ title, href, Icon }, i) => (
+                <motion.li
+                  key={href}
+                  className={i === items.length - 1 ? "col-span-2" : ""}
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: "spring", duration: 0.55, bounce: 0.2, delay: 0.35 + i * 0.06 }}
+                >
+                  <Link
+                    href={href}
+                    className="flex h-full items-center gap-2.5 rounded-xl border border-white/20 bg-white/[0.12] px-3 py-2.5 text-[13px] font-semibold leading-tight text-white backdrop-blur-md transition-transform duration-150 ease-out active:scale-[0.97]"
+                  >
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-orange-600 to-orange-400 text-xs">
+                      <Icon aria-hidden="true" />
+                    </span>
+                    {title}
+                  </Link>
+                </motion.li>
+              ))}
+            </ul>
           </nav>
         </div>
 
-        <motion.nav
-          {...up(0.2)}
-          aria-label={m("hero.panel")}
-          className="hidden rounded-3xl border border-white/15 bg-black/35 p-3 backdrop-blur-md lg:block"
-        >
-          <p className="px-4 pb-2 pt-3 text-sm font-semibold text-gray-300">{m("hero.panel")}</p>
-          <ul>
+        <nav aria-label={m("hero.panel")} className="hidden lg:block">
+          <ul className="space-y-3">
             {items.map(({ title, href, Icon }, i) => (
               <motion.li
                 key={href}
-                initial={{ opacity: 0, x: 12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, ease: EASE, delay: 0.35 + i * 0.045 }}
+                style={{ marginLeft: i % 2 ? 28 : 0 }}
+                initial={{ opacity: 0, x: 48, scale: 0.96 }}
+                animate={{ opacity: 1, x: 0, scale: 1 }}
+                transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
               >
                 <Link
                   href={href}
-                  className={`group flex items-center gap-3 rounded-xl px-4 py-3 text-lg font-semibold text-gray-100 transition-colors duration-150 ease-out ${HOVER}:hover:bg-white/10`}
+                  className={`group relative flex items-center gap-4 overflow-hidden rounded-2xl border border-white/20 bg-white/[0.12] px-4 py-3 text-lg font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:-translate-x-2 ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/[0.18]`}
                 >
-                  <Icon className="h-4 w-4 shrink-0 text-orange-400" aria-hidden="true" />
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
+                  />
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-base shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
+                    <Icon aria-hidden="true" />
+                  </span>
                   <span className="flex-1">{title}</span>
                   <FaArrowRight
-                    className={`h-3.5 w-3.5 text-gray-500 transition duration-200 ease-out ${HOVER}:group-hover:translate-x-1 ${HOVER}:group-hover:text-orange-400`}
+                    className={`h-3.5 w-3.5 text-white/60 transition duration-200 ease-out ${HOVER}:group-hover:translate-x-1 ${HOVER}:group-hover:text-orange-300`}
                     aria-hidden="true"
                   />
                 </Link>
               </motion.li>
             ))}
           </ul>
-        </motion.nav>
+        </nav>
       </div>
     </section>
   );

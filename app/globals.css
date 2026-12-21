@@ -293,3 +293,12 @@ html {
 .animate-scroll-left {
   animation: scroll-left 35s linear infinite;
 }
+
+@keyframes heroShine {
+  from { transform: translateX(0) skewX(-12deg); }
+  to { transform: translateX(300%) skewX(-12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="heroShine"] { animation: none !important; }
+}
