@@ -9,18 +9,6 @@
       "panel": "Services",
       "partner": "Official Google Partner"
     },
-    "intro": {
-      "title": "A web agency from Niš for websites, software and digital marketing",
-      "p1": "<strong>Manikam Web Solutions</strong> builds custom websites, web shops and software, and runs SEO, Google Ads and social media alongside them. We work with clients in Serbia and abroad.",
-      "p2": "We do not assemble websites in ready-made builders. We program them in Next.js, so they load fast and are ready for search engines, and with a CMS you can update them yourself.",
-      "related": {
-        "lead": "Start with:",
-        "site": "Website development",
-        "shop": "Webshop development",
-        "software": "Software development",
-        "seo": "SEO optimization"
-      }
-    },
     "services": {
       "title": "What we do",
       "subtitle": "From the website to the ads, all in one place.",

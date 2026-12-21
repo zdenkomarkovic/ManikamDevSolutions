@@ -9,18 +9,6 @@
       "panel": "Usluge",
       "partner": "Zvanični Google Partner"
     },
-    "intro": {
-      "title": "Web agencija iz Niša za sajtove, softver i digitalni marketing",
-      "p1": "<strong>Manikam Web Solutions</strong> pravi sajtove, web shopove i softver po meri, a uz njih vodi SEO, Google Ads i društvene mreže. Radimo sa klijentima iz Srbije i inostranstva.",
-      "p2": "Sajtove ne sklapamo u gotovim alatima, nego ih programiramo u Next.js-u. Zato su brzi i spremni za pretraživače, a uz CMS ih možete sami da ažurirate.",
-      "related": {
-        "lead": "Počnite od:",
-        "site": "Izrada sajtova",
-        "shop": "Izrada web shopa",
-        "software": "Izrada softvera",
-        "seo": "SEO optimizacija"
-      }
-    },
     "services": {
       "title": "Šta radimo",
       "subtitle": "Od sajta do oglasa, sve na jednom mestu.",
