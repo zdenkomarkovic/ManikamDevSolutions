@@ -1,54 +1,128 @@
 "use client";
 
+import { useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, MotionValue, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { FaArrowRight } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
-import { EASE, SERVICE_ICONS, serviceHrefs } from "./homeData";
+import { SERVICE_ICONS, serviceHrefs } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
+const ROTATIONS = [-11, 8, -6, 12, -9, 7, -13, 10];
+const STAGGER = 0.06;
+
+type CardProps = {
+  index: number;
+  total: number;
+  href: string;
+  title: string;
+  text: string;
+  more: string;
+  Icon: (typeof SERVICE_ICONS)[number];
+  progress?: MotionValue<number>;
+};
+
+function ServiceCard({ index, total, href, title, text, more, Icon, progress }: CardProps) {
+  const liRef = useRef<HTMLLIElement>(null);
+  const dx = useMotionValue(0);
+  const dy = useMotionValue(0);
+  const [ready, setReady] = useState(!progress);
+  const fallback = useMotionValue(1);
+
+  // Svaka kartica ide od svoje pozicije do centra mreže (špil) i nazad kroz skrol
+  const t = useTransform(progress ?? fallback, (v) => {
+    const span = 1 - STAGGER * (total - 1);
+    return Math.min(1, Math.max(0, (v - index * STAGGER) / span));
+  });
+  const e = useTransform(t, (v) => 1 - Math.pow(1 - v, 3)); // ease-out
+  const x = useTransform([e, dx], ([ev, d]: number[]) => (1 - ev) * d);
+  const y = useTransform([e, dy], ([ev, d]: number[]) => (1 - ev) * d);
+  const rotate = useTransform(e, (v) => (1 - v) * ROTATIONS[index % ROTATIONS.length]);
+  const scale = useTransform(e, (v) => 0.86 + 0.14 * v);
+
+  useLayoutEffect(() => {
+    if (!progress) return;
+    const li = liRef.current;
+    const ul = li?.parentElement;
+    if (!li || !ul) return;
+    const measure = () => {
+      // offsetLeft/Top ignorišu transform, pa merimo čist raspored mreže
+      dx.set(ul.clientWidth / 2 - (li.offsetLeft + li.offsetWidth / 2));
+      dy.set(ul.clientHeight / 2 - (li.offsetTop + li.offsetHeight / 2));
+      setReady(true);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(ul);
+    return () => ro.disconnect();
+  }, [progress, dx, dy]);
+
+  return (
+    <motion.li
+      ref={liRef}
+      style={progress ? { x, y, rotate, scale, zIndex: index, opacity: ready ? 1 : 0 } : undefined}
+    >
+      <Link
+        href={href}
+        onPointerMove={(ev) => {
+          if (ev.pointerType !== "mouse") return;
+          const r = ev.currentTarget.getBoundingClientRect();
+          ev.currentTarget.style.setProperty("--mx", `${ev.clientX - r.left}px`);
+          ev.currentTarget.style.setProperty("--my", `${ev.clientY - r.top}px`);
+        }}
+        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12141a]/90 p-6 backdrop-blur transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:-translate-y-1 ${HOVER}:hover:border-orange-500/50`}
+      >
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 ${HOVER}:group-hover:opacity-100`}
+          style={{ background: "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(249,115,22,0.22), transparent 70%)" }}
+        />
+        <div className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-xl text-white shadow-lg shadow-orange-600/25">
+          <Icon aria-hidden="true" />
+        </div>
+        <h3 className="relative mb-2 text-lg font-bold text-white">{title}</h3>
+        <p className="relative flex-1 text-sm leading-relaxed text-gray-400">{text}</p>
+        <span className="relative mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-400">
+          {more}
+          <FaArrowRight
+            className={`h-3 w-3 transition-transform duration-200 ease-out ${HOVER}:group-hover:translate-x-1`}
+            aria-hidden="true"
+          />
+        </span>
+      </Link>
+    </motion.li>
+  );
+}
 
 export default function HomeServices() {
   const intl = useMessages();
   const locale = useCurrentLocale();
+  const reduce = useReducedMotion();
   const m = (k: string) => intl.formatMessage({ id: `home.${k}` });
   const hrefs = serviceHrefs(locale);
+  const ulRef = useRef<HTMLUListElement>(null);
+
+  const { scrollYProgress } = useScroll({ target: ulRef, offset: ["start 90%", "start 30%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.001 });
 
   return (
     <div>
       <SectionHeading title={m("services.title")} subtitle={m("services.subtitle")} />
-      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
-        {hrefs.map((href, i) => {
-          const Icon = SERVICE_ICONS[i];
-          return (
-            <motion.li
-              key={href}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.45, ease: EASE, delay: (i % 4) * 0.06 }}
-            >
-              <Link
-                href={href}
-                className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:-translate-y-1 ${HOVER}:hover:border-orange-500/50 ${HOVER}:hover:bg-white/[0.07]`}
-              >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-xl text-white shadow-lg shadow-orange-600/25">
-                  <Icon aria-hidden="true" />
-                </div>
-                <h3 className="mb-2 text-lg font-bold text-white">{m(`services.items.${i}.title`)}</h3>
-                <p className="flex-1 text-sm leading-relaxed text-gray-400">{m(`services.items.${i}.text`)}</p>
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-400">
-                  {m("services.more")}
-                  <FaArrowRight
-                    className={`h-3 w-3 transition-transform duration-200 ease-out ${HOVER}:group-hover:translate-x-1`}
-                    aria-hidden="true"
-                  />
-                </span>
-              </Link>
-            </motion.li>
-          );
-        })}
+      <ul ref={ulRef} className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
+        {hrefs.map((href, i) => (
+          <ServiceCard
+            key={href}
+            index={i}
+            total={hrefs.length}
+            href={href}
+            title={m(`services.items.${i}.title`)}
+            text={m(`services.items.${i}.text`)}
+            more={m("services.more")}
+            Icon={SERVICE_ICONS[i]}
+            progress={reduce ? undefined : progress}
+          />
+        ))}
       </ul>
     </div>
   );
