@@ -12,8 +12,12 @@ import { EASE, SERVICE_ICONS, serviceHrefs } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 
-// Lepeza: kartice su na luku kruga (7 x 7,5° = oko 1/8 kruga), a ceo luk je blago okrenut naviše.
-const FAN = { cardW: 300, innerR: 240, step: 7.5, tilt: -17, shiftY: -290 };
+// Raspored: kartice su paralelne, sa jednakim razmakom, pomerene po luku kruga,
+// a ceo niz je blago okrenut naviše (uži kraj sa strelicom je gore).
+const CARD = { w: 300, h: 52, gap: 14, arcR: 450, tilt: -12, shiftY: -185 };
+const STEP = CARD.h + CARD.gap;
+// Oblik kartice: levi kraj zaobljen, desni (sa strelicom) uži i zaobljen
+const CARD_PATH = "M16 0 L290 10.6 Q300 11 300 21 L300 31 Q300 41 290 41.4 L16 52 Q0 52 0 36 L0 16 Q0 0 16 0 Z";
 
 const SPRING = { type: "spring", stiffness: 260, damping: 22, mass: 0.6 } as const;
 
@@ -55,20 +59,36 @@ function ServiceCard({
     >
       <Link
         href={href}
-        className={`group relative flex items-center gap-4 overflow-hidden rounded-l-2xl rounded-r-md border border-white/20 bg-white/[0.12] py-2 pl-3 pr-10 text-base font-semibold text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 ease-out [clip-path:polygon(0_0,100%_22%,100%_78%,0_100%)] active:scale-[0.98] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/[0.18] ${HOVER}:hover:shadow-orange-600/20`}
+        style={{ width: CARD.w, height: CARD.h }}
+        className="group relative block text-base font-semibold text-white drop-shadow-[0_6px_14px_rgba(0,0,0,0.25)] transition-transform duration-200 ease-out active:scale-[0.98]"
       >
         <span
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
-        />
-        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-sm shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
-          <Icon aria-hidden="true" />
+          className={`absolute inset-0 overflow-hidden bg-white/[0.14] backdrop-blur-md transition-colors duration-200 ${HOVER}:group-hover:bg-white/[0.22]`}
+          style={{ clipPath: `path('${CARD_PATH}')` }}
+        >
+          <span
+            className={`pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 ${HOVER}:group-hover:animate-[heroShine_0.9s_ease-out] ${HOVER}:group-hover:opacity-100`}
+          />
         </span>
-        <span className="flex-1">{title}</span>
-        <FaArrowRight
-          className={`h-3.5 w-3.5 text-white/60 transition duration-200 ease-out ${HOVER}:group-hover:translate-x-1 ${HOVER}:group-hover:text-orange-300`}
-          aria-hidden="true"
-        />
+        <svg aria-hidden="true" width={CARD.w} height={CARD.h} className="pointer-events-none absolute inset-0 overflow-visible">
+          <path
+            d={CARD_PATH}
+            fill="none"
+            strokeWidth="1"
+            className={`stroke-white/25 transition-colors duration-200 ${HOVER}:group-hover:stroke-orange-400`}
+          />
+        </svg>
+        <span className="relative z-10 flex h-full items-center gap-3 pl-3 pr-7">
+          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-sm shadow-md shadow-orange-600/30 transition-transform duration-300 ease-out ${HOVER}:group-hover:rotate-6 ${HOVER}:group-hover:scale-110`}>
+            <Icon aria-hidden="true" />
+          </span>
+          <span className="flex-1">{title}</span>
+          <FaArrowRight
+            className={`h-3 w-3 shrink-0 text-white/70 transition duration-200 ease-out ${HOVER}:group-hover:translate-x-1 ${HOVER}:group-hover:text-orange-300`}
+            aria-hidden="true"
+          />
+        </span>
       </Link>
     </motion.div>
   );
@@ -199,34 +219,38 @@ export default function HomeHero() {
           }}
         >
           <motion.ul
-            className="relative h-[500px] origin-right lg:scale-[0.8] xl:scale-100"
-            style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d", width: FAN.cardW + FAN.innerR }}
+            className="relative origin-right lg:scale-[0.85] xl:scale-100"
+            style={{
+              rotate: CARD.tilt,
+              rotateX: groupRotX,
+              rotateY: groupRotY,
+              transformStyle: "preserve-3d",
+              width: CARD.w + 70,
+              height: STEP * items.length,
+            }}
           >
-            {items.map(({ title, href, Icon }, i) => (
-              <motion.li
-                key={href}
-                className="absolute"
-                style={{
-                  right: FAN.innerR,
-                  top: `calc(50% - 26px + ${FAN.shiftY}px)`,
-                  width: FAN.cardW,
-                  transformOrigin: `${FAN.cardW + FAN.innerR}px 50%`,
-                  rotate: FAN.tilt + (i - 3) * FAN.step,
-                  zIndex: i,
-                }}
-                initial={{ opacity: 0, x: 48, scale: 0.96 }}
-                animate={{ opacity: 1, x: 0, scale: 1 }}
-                transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
-              >
-                <ServiceCard
-                  title={title}
-                  href={href}
-                  Icon={Icon}
-                  offset={waveOffset(i)}
-                  onHover={(on) => setHovered(on ? i : (h) => (h === i ? null : h))}
-                />
-              </motion.li>
-            ))}
+            {items.map(({ title, href, Icon }, i) => {
+              const y = (i - (items.length - 1) / 2) * STEP;
+              const arcX = CARD.arcR - Math.sqrt(CARD.arcR ** 2 - y ** 2);
+              return (
+                <motion.li
+                  key={href}
+                  className="absolute"
+                  style={{ right: arcX, top: `calc(50% - ${CARD.h / 2}px + ${y + CARD.shiftY}px)`, width: CARD.w }}
+                  initial={{ opacity: 0, x: 48, scale: 0.96 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  transition={{ type: "spring", duration: 0.7, bounce: 0.22, delay: 0.3 + i * 0.07 }}
+                >
+                  <ServiceCard
+                    title={title}
+                    href={href}
+                    Icon={Icon}
+                    offset={waveOffset(i)}
+                    onHover={(on) => setHovered(on ? i : (h) => (h === i ? null : h))}
+                  />
+                </motion.li>
+              );
+            })}
           </motion.ul>
         </nav>
       </div>
