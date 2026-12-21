@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { FaArrowRight, FaPhone } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import heroImg from "../../public/images/laptop.jpg";
@@ -22,6 +22,14 @@ export default function HomeHero() {
     href: hrefs[i],
     Icon: SERVICE_ICONS[i],
   }));
+  const reduce = useReducedMotion();
+  const mx = useMotionValue(-1000);
+  const my = useMotionValue(-1000);
+  const glowOpacity = useMotionValue(0);
+  const spring = { stiffness: 90, damping: 20, mass: 0.6 };
+  const x = useSpring(mx, spring);
+  const y = useSpring(my, spring);
+  const opacity = useSpring(glowOpacity, { stiffness: 120, damping: 24 });
   const up = (delay: number) => ({
     initial: { opacity: 0, y: 16 },
     animate: { opacity: 1, y: 0 },
@@ -29,9 +37,26 @@ export default function HomeHero() {
   });
 
   return (
-    <section className="relative min-h-[100dvh] w-full overflow-hidden bg-[#0b0d12] text-white">
+    <section
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#0b0d12] text-white"
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse" || reduce) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set(e.clientX - r.left);
+        my.set(e.clientY - r.top);
+        glowOpacity.set(1);
+      }}
+      onPointerLeave={() => glowOpacity.set(0)}
+    >
       <Image src={heroImg} alt="" fill priority fetchPriority="high" className="object-cover" sizes="100vw" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d12]/95 via-black/30 to-black/10" />
+      {!reduce && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-0 z-[5] hidden h-[520px] w-[520px] rounded-full bg-orange-500/35 blur-[90px] md:block"
+          style={{ x, y, opacity, translateX: "-50%", translateY: "-50%" }}
+        />
+      )}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 -left-32 h-[480px] w-[480px] rounded-full bg-orange-600/25 blur-[140px]"
