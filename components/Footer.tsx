@@ -100,10 +100,11 @@ export default function Footer({
   const pillClass = "flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-gray-300 transition hover:-translate-y-0.5 hover:border-orange-400/60 hover:text-white";
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0d12]">
+    <>
+    <footer className="relative overflow-hidden border-t border-white/10 bg-[#0b0d12] [clip-path:inset(0)]">
       <div className="h-[3px] bg-gradient-to-r from-orange-600 via-orange-400 to-orange-600" />
       {/* Ogroman natpis brenda kao pozadina footera */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 select-none overflow-hidden text-center">
+      <div aria-hidden="true" className="pointer-events-none fixed inset-x-0 bottom-0 z-0 select-none overflow-hidden text-center">
         <span className="mb-[1.5vw] block bg-gradient-to-b from-white/[0.10] via-orange-500/[0.07] to-transparent bg-clip-text text-[16vw] font-black uppercase leading-[0.9] tracking-tight text-transparent">
           Manikam
         </span>
@@ -234,24 +235,25 @@ export default function Footer({
       </div>
 
 
-      <AnimatePresence>
-        {showTop && (
-          <motion.button
-            type="button"
-            key="to-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label={en ? "Back to top" : "Nazad na vrh"}
-            initial={{ opacity: 0, scale: 0.6, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.6, y: 20 }}
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.92 }}
-            className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-600 to-orange-400 text-lg text-white shadow-lg shadow-orange-600/40 ring-1 ring-white/20 md:bottom-8 md:right-8"
-          >
-            <FaArrowUp />
-          </motion.button>
-        )}
-      </AnimatePresence>
     </footer>
+    <AnimatePresence>
+      {showTop && (
+        <motion.button
+          type="button"
+          key="to-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label={en ? "Back to top" : "Nazad na vrh"}
+          initial={{ opacity: 0, scale: 0.6, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.6, y: 20 }}
+          whileHover={{ y: -4 }}
+          whileTap={{ scale: 0.92 }}
+          className="fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-600 to-orange-400 text-lg text-white shadow-lg shadow-orange-600/40 ring-1 ring-white/20 md:bottom-8 md:right-8"
+        >
+          <FaArrowUp />
+        </motion.button>
+      )}
+    </AnimatePresence>
+    </>
   );
 }
