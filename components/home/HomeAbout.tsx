@@ -7,7 +7,8 @@ import { useMessages } from "@/lib/MessagesContext";
 import { EASE } from "./homeData";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
-const FACT_ICONS = [FaMapMarkerAlt, FaCode, FaBullhorn, FaLaptopCode, FaGoogle];
+const FACT_ICONS = [FaMapMarkerAlt, FaGoogle];
+const BADGE_ICONS = [FaCode, FaBullhorn, FaLaptopCode];
 
 export default function HomeAbout() {
   const intl = useMessages();
@@ -24,6 +25,21 @@ export default function HomeAbout() {
           transition={{ duration: 0.6, ease: EASE }}
         >
           <div aria-hidden="true" className="absolute -inset-3 -z-0 rounded-[2rem] bg-gradient-to-br from-orange-600/60 to-orange-400/10 blur-xl" />
+          <ul className="absolute left-3 top-3 z-20 flex flex-col items-start gap-2">
+            {BADGE_ICONS.map((Icon, i) => (
+              <li
+                key={i}
+                className="flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md md:text-sm"
+              >
+                <Icon className="text-orange-400" aria-hidden="true" />
+                {m(`badges.${i}`)}
+              </li>
+            ))}
+          </ul>
+          <div className="absolute inset-x-3 bottom-3 z-20 rounded-2xl border border-white/15 bg-black/55 px-4 py-3 backdrop-blur-md">
+            <p className="text-lg font-bold text-white">{m("name")}</p>
+            <p className="text-sm font-medium text-orange-400">{m("role")}</p>
+          </div>
           <Image
             src="/zdenko.jpeg"
             alt={m("alt")}
@@ -36,13 +52,10 @@ export default function HomeAbout() {
 
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-white md:text-5xl">{m("title")}</h2>
-          <p className="mt-6 text-xl font-bold text-white md:text-2xl">{m("name")}</p>
-          <p className="text-sm font-medium text-orange-400 md:text-base">{m("role")}</p>
-          <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-300 md:text-lg">
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-gray-300 md:text-lg">
             <p>{m("p1")}</p>
             <p>{m("p2")}</p>
             <p>{m("p3")}</p>
-            <p>{m("p4")}</p>
           </div>
           <ul className="mt-6 flex flex-wrap gap-2">
             {FACT_ICONS.map((Icon, i) => (
