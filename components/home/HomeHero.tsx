@@ -15,7 +15,12 @@ const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 // Lepeza na luku kruga (7 x 7,5° = oko 1/8 kruga), ceo luk je okrenut naviše.
 // Kartice su klinaste: uske uz središte (tu su strelice), široke spolja, tako da je
 // razmak između susednih kartica isti na oba kraja.
-const FAN = { w: 300, innerR: 240, step: 7.5, tilt: -26, shiftY: -290, gap: 8, rOuter: 14, rInner: 6 };
+const FAN = { w: 300, innerR: 164, step: 8.73, tilt: -26, shiftY: -290, gap: 8, rOuter: 14, rInner: 6 };
+// Skraćeni unutrašnji poluprečnik (uži kraj sa strelicom, manji radijus). Da središnja kartica
+// ostane na istom mestu, ceo niz se pomera po njenoj osi za razliku prema starih 240 px.
+const BASE_INNER_R = 240;
+const PIVOT_SHIFT = BASE_INNER_R - FAN.innerR;
+const TILT_RAD = (Math.abs(FAN.tilt) * Math.PI) / 180;
 const ALPHA = (FAN.step / 2) * (Math.PI / 180);
 const halfAt = (r: number) => r * Math.tan(ALPHA) - FAN.gap / (2 * Math.cos(ALPHA));
 const HO = 2 * halfAt(FAN.innerR + FAN.w); // visina spoljnog (levog) kraja
@@ -254,9 +259,17 @@ export default function HomeHero() {
             gy.set(0);
           }}
         >
+          <div className="origin-right lg:scale-[0.92] xl:scale-[1.15]">
           <motion.ul
-            className="relative h-[500px] origin-right lg:scale-[0.92] xl:scale-[1.15]"
-            style={{ rotateX: groupRotX, rotateY: groupRotY, transformStyle: "preserve-3d", width: FAN.w + FAN.innerR }}
+            className="relative h-[500px] origin-right"
+            style={{
+              x: -PIVOT_SHIFT * Math.cos(TILT_RAD),
+              y: PIVOT_SHIFT * Math.sin(TILT_RAD),
+              rotateX: groupRotX,
+              rotateY: groupRotY,
+              transformStyle: "preserve-3d",
+              width: FAN.w + FAN.innerR,
+            }}
           >
             {items.map(({ title, href, Icon }, i) => (
               <motion.li
@@ -284,6 +297,7 @@ export default function HomeHero() {
               </motion.li>
             ))}
           </motion.ul>
+          </div>
         </nav>
       </div>
     </section>
