@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandBackdrop } from "@/components/dark/DarkKit";
 import React from "react";
 import { motion } from "framer-motion";
 import HeroWebshop from "@/components/web-shop/HeroWebshop";
@@ -36,7 +37,8 @@ const Reveal = ({ children }: { children: React.ReactNode }) => (
 const IzradaWebShopaClient = ({ locale, messages }: Props) => {
   return (
     <MessagesProvider locale={locale} messages={messages}>
-      <div className="relative overflow-x-clip bg-[#0b0d12] text-gray-300">
+      <div className="relative overflow-x-clip text-gray-300">
+      <BrandBackdrop />
         {/* Ambijentalni sjaj u pozadini */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-orange-600/20 blur-[140px]" />
