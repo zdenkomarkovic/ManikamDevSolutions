@@ -106,7 +106,7 @@ export default function HomeReferences() {
 
   const f = Math.min(1, Math.max(0.5, w / 1000));
   const g: Geom = { cw: Math.round(460 * f), ch: Math.round(460 * f * 0.625), R: Math.round(1500 * f), extra: Math.round(112 * f) };
-  const stageH = g.ch + Math.round(g.R * (1 - Math.cos(3 * STEP * RAD))) + 24;
+  const stageH = g.ch + Math.round(g.R * (1 - Math.cos(2.4 * STEP * RAD))) + 6;
 
   useEffect(() => pos.on("change", (v) => setCenter(mod(Math.round(v), n))), [pos, n]);
 
