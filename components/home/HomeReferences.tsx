@@ -14,7 +14,7 @@ const RAD = Math.PI / 180;
 const VISIBLE = 4; // koliko kartica sa svake strane se iscrtava
 
 type Ref = { title: string; image: string; link: string };
-type Geom = { cw: number; ch: number; R: number; extra: number };
+type Geom = { cw: number; ch: number; R: number; extra: number; grow: number };
 
 const mod = (v: number, n: number) => ((v % n) + n) % n;
 const wrap = (v: number, n: number) => mod(v + n / 2, n) - n / 2;
@@ -64,8 +64,8 @@ function Card({
 
   return (
     <motion.li
-      className="absolute left-1/2 top-0"
-      style={{ width: g.cw, height: g.ch, marginLeft: -g.cw / 2, x, y, rotate, scale, opacity, zIndex }}
+      className="absolute left-1/2"
+      style={{ top: -g.grow, width: g.cw, height: g.ch, marginLeft: -g.cw / 2, x, y, rotate, scale, opacity, zIndex }}
     >
       {isCenter ? (
         <a href={item.link} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} - ${visit}`} draggable={false} className={cls}>
@@ -105,8 +105,11 @@ export default function HomeReferences() {
   }, []);
 
   const f = Math.min(1, Math.max(0.5, w / 1000));
-  const g: Geom = { cw: Math.round(460 * f), ch: Math.round(460 * f * 0.625), R: Math.round(1500 * f), extra: Math.round(112 * f) };
-  const stageH = g.ch + Math.round(g.R * (1 - Math.cos(2.4 * STEP * RAD))) + 6;
+  const SIZE = 1.1; // uvećanje kartica; središta ostaju na istim mestima
+  const ch0 = Math.round(460 * f * 0.625);
+  const ch = Math.round(ch0 * SIZE);
+  const g: Geom = { cw: Math.round(460 * f * SIZE), ch, R: Math.round(1500 * f), extra: Math.round(112 * f), grow: Math.round((ch - ch0) / 2) };
+  const stageH = ch0 + Math.round(g.R * (1 - Math.cos(2.4 * STEP * RAD))) + 6 + g.grow;
 
   useEffect(() => pos.on("change", (v) => setCenter(mod(Math.round(v), n))), [pos, n]);
 
@@ -197,7 +200,7 @@ export default function HomeReferences() {
 
       <div
         ref={stageRef}
-        className="relative mx-auto w-full cursor-grab touch-pan-y select-none overflow-hidden data-[dragging=true]:cursor-grabbing"
+        className="relative mx-auto w-full cursor-grab touch-pan-y select-none overflow-x-clip data-[dragging=true]:cursor-grabbing"
         style={{ height: stageH }}
       >
         <div
