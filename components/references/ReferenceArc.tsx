@@ -189,7 +189,7 @@ export default function ReferenceArc({ items, visit, prev, next }: { items: Ref[
 
       <div
         ref={stageRef}
-        className="relative mx-auto w-full cursor-grab touch-pan-y select-none overflow-x-clip data-[dragging=true]:cursor-grabbing"
+        className="relative isolate mx-auto w-full cursor-grab touch-pan-y select-none overflow-x-clip data-[dragging=true]:cursor-grabbing"
         style={{ height: stageH }}
       >
         <div
