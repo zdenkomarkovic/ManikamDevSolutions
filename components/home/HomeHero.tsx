@@ -218,30 +218,6 @@ export default function HomeHero() {
             />
             <span className="text-sm font-semibold text-gray-800">{m("hero.partner")}</span>
           </motion.a>
-
-          <nav aria-label={m("hero.panel")} className="mt-7 lg:hidden">
-            <ul className="grid grid-cols-2 gap-2">
-              {items.map(({ title, href, Icon }, i) => (
-                <motion.li
-                  key={href}
-                  className={i === items.length - 1 ? "col-span-2" : ""}
-                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  transition={{ type: "spring", duration: 0.55, bounce: 0.2, delay: 0.35 + i * 0.06 }}
-                >
-                  <Link
-                    href={href}
-                    className="flex h-full items-center gap-2.5 rounded-xl border border-white/20 bg-white/[0.12] px-3 py-2.5 text-[13px] font-semibold leading-tight text-white backdrop-blur-md transition-transform duration-150 ease-out active:scale-[0.97]"
-                  >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-orange-600 to-orange-400 text-xs">
-                      <Icon aria-hidden="true" />
-                    </span>
-                    {title}
-                  </Link>
-                </motion.li>
-              ))}
-            </ul>
-          </nav>
         </div>
 
         <nav
