@@ -5,7 +5,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { Facebook, Instagram } from "lucide-react";
-import { privacyHref } from "@/locales/localeLinks";
+import Image from "next/image";
+import { privacyHref, homeHref } from "@/locales/localeLinks";
+import logoMark from "../public/images/logo-mark.png";
 import { FaPhone } from "react-icons/fa6";
 import { FaViber, FaWhatsapp, FaMapMarkerAlt, FaArrowUp } from "react-icons/fa";
 import { TfiEmail } from "react-icons/tfi";
@@ -116,11 +118,18 @@ export default function Footer({
         <div className="grid grid-cols-1 gap-10 p-2 text-center sm:grid-cols-2 md:p-6 md:text-left lg:grid-cols-[1.4fr_1fr_0.8fr_1.2fr] lg:gap-8">
           {/* Brend */}
           <div className="flex flex-col items-center md:items-start sm:col-span-2 lg:col-span-1">
-            <h3 className="text-2xl font-extrabold tracking-tight">
-              Manikam{" "}
-              <span className="bg-gradient-to-r from-orange-600 to-orange-400 bg-clip-text text-transparent">Web</span>{" "}
-              Solutions
-            </h3>
+            <Link
+              href={homeHref(en ? "en" : "sr")}
+              className="flex items-center gap-3 rounded-xl transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+            >
+              <Image src={logoMark} alt="Manikam Web Solutions logo" height={48} className="h-12 w-auto" />
+              <span className="flex flex-col text-left leading-none [font-family:var(--font-geist-sans),Arial,sans-serif]">
+                <span className="text-[26px] font-black uppercase tracking-[0.04em]">Manikam</span>
+                <span className="mt-1 bg-gradient-to-r from-orange-500 to-amber-300 bg-clip-text text-[11px] font-bold uppercase tracking-[0.34em] text-transparent">
+                  Web Solutions
+                </span>
+              </span>
+            </Link>
             <p className="mt-3 max-w-xs text-gray-400">{tagline}</p>
             <a
               href="https://www.google.com/partners/agency?id=4348297071"
