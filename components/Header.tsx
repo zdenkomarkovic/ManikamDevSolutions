@@ -98,13 +98,13 @@ export default function Header() {
       }`}
     >
       <nav className="container mx-auto px-4 py-2.5 md:px-16" aria-label={locale === "en" ? "Main navigation" : "Glavna navigacija"}>
-        <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center justify-between gap-2 md:gap-4">
           {/* Logo */}
           <Link
             href={homeHref(locale)}
             className="flex shrink-0 items-center gap-3 rounded-full transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
           >
-            <Image src={logo} alt="Manikam Web Solutions logo" sizes="90px" className="h-12 w-auto" priority />
+            <Image src={logo} alt="Manikam Web Solutions logo" sizes="90px" className="h-10 w-auto md:h-12" priority />
             <span className="hidden flex-col leading-none [font-family:var(--font-geist-sans),Arial,sans-serif] md:flex">
               <span className="text-[22px] font-black uppercase tracking-[0.04em]">Manikam</span>
               <span className="mt-1 bg-gradient-to-r from-orange-500 to-amber-300 bg-clip-text text-[10px] font-bold uppercase tracking-[0.34em] text-transparent">
@@ -190,20 +190,20 @@ export default function Header() {
           </div>
 
           {/* Telefon + jezik + hamburger */}
-          <div className="flex items-center gap-2 md:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 md:gap-3">
             <a
               href={`tel:${PHONE}`}
               onClick={() => window.gtag_report_conversion?.(`tel:${PHONE}`)}
-              className={`flex items-center gap-2 rounded-full bg-gradient-to-r from-orange-600 to-orange-400 px-3 py-2 text-sm font-bold text-white shadow-lg shadow-orange-600/25 transition-transform duration-150 ease-out active:scale-[0.97] md:px-4 md:text-[15px] ${HOVER}:hover:-translate-y-0.5`}
+              className={`flex items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-orange-600 to-orange-400 px-3 py-2 text-[13px] font-bold text-white shadow-lg shadow-orange-600/25 transition-transform duration-150 ease-out active:scale-[0.97] md:gap-2 md:px-4 md:text-[15px] ${HOVER}:hover:-translate-y-0.5`}
             >
               <FaPhone className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="max-[380px]:hidden">{PHONE_PRETTY}</span>
+              <span className="max-[359px]:hidden">{PHONE_PRETTY}</span>
             </a>
             <Link
               href={switchHref}
               hrefLang={switchLocale}
               aria-label={switchLocale === "en" ? "Switch to English" : "Prebaci na srpski"}
-              className={`rounded-full border border-white/25 bg-white/[0.06] px-3 py-1.5 text-xs font-bold uppercase transition-colors duration-150 active:scale-[0.97] md:text-sm ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:text-orange-300`}
+              className={`rounded-full border border-white/25 bg-white/[0.06] px-2.5 py-1.5 text-xs font-bold uppercase transition-colors duration-150 active:scale-[0.97] md:text-sm ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:text-orange-300`}
             >
               {switchLocale}
             </Link>
@@ -213,7 +213,7 @@ export default function Header() {
               aria-label={isMenuOpen ? (locale === "en" ? "Close menu" : "Zatvori meni") : locale === "en" ? "Open menu" : "Otvori meni"}
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
-              className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white/[0.06] transition-transform duration-150 ease-out active:scale-[0.94] md:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/20 md:h-10 md:w-10 bg-white/[0.06] transition-transform duration-150 ease-out active:scale-[0.94] md:hidden"
             >
               {isMenuOpen ? <AiOutlineClose className="h-5 w-5" /> : <RxHamburgerMenu className="h-5 w-5" />}
             </button>
