@@ -35,15 +35,7 @@ function Card({
 
   const frame = (
     <>
-      <div className="flex items-center gap-2 border-b border-white/10 bg-[#171a22] px-3" style={{ height: g.ch * 0.09 + 8 }}>
-        <span className="flex gap-1" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-red-400/70" />
-          <span className="h-2 w-2 rounded-full bg-yellow-400/70" />
-          <span className="h-2 w-2 rounded-full bg-green-400/70" />
-        </span>
-        <span className="min-w-0 flex-1 truncate text-center text-[11px] font-medium text-gray-400">{item.title}</span>
-      </div>
-      <div className="relative" style={{ height: g.ch - (g.ch * 0.09 + 8) }}>
+      <div className="relative" style={{ height: g.ch }}>
         <Image
           src={item.image}
           fill
@@ -113,7 +105,7 @@ export default function HomeReferences() {
   }, []);
 
   const f = Math.min(1, Math.max(0.5, w / 1000));
-  const g: Geom = { cw: Math.round(460 * f), ch: Math.round(460 * f * 0.68), R: Math.round(880 * f), extra: Math.round(112 * f) };
+  const g: Geom = { cw: Math.round(460 * f), ch: Math.round(460 * f * 0.625), R: Math.round(880 * f), extra: Math.round(112 * f) };
   const stageH = g.ch + Math.round(g.R * (1 - Math.cos(3 * STEP * RAD))) + 24;
 
   useEffect(() => pos.on("change", (v) => setCenter(mod(Math.round(v), n))), [pos, n]);

@@ -8,7 +8,7 @@ export interface Reference {
 export const reference1: Reference[] = [
   {
     title: "kreditnisavetniksrbija.rs",
-    image: "/images/SS11.png",
+    image: "/images/ref/kreditnisavetniksrbija-rs.jpg",
     link: "https://www.kreditnisavetniksrbija.rs/",
   },
   {
@@ -18,28 +18,28 @@ export const reference1: Reference[] = [
   },
   {
     title: "separei.rs",
-    image: "/images/SS4.png",
+    image: "/images/ref/separei-rs.jpg",
     link: "https://www.separei.rs/",
   },
 
   {
     title: "dekorativneciglice.rs",
-    image: "/images/SS5.png",
+    image: "/images/ref/dekorativneciglice-rs.jpg",
     link: "https://www.dekorativneciglice.rs/",
   },
   {
     title: "taxinis.rs",
-    image: "/images/SS2.png",
+    image: "/images/ref/taxinis-rs.jpg",
     link: "https://www.taxinis.rs/",
   },
   {
     title: "celicnekonstrukcije.rs",
-    image: "/images/SS12.png",
+    image: "/images/ref/celicnekonstrukcije-rs.jpg",
     link: "https://www.celicnekonstrukcije.rs/",
   },
   {
     title: "kombiprevozputnikapozega.rs",
-    image: "/images/SS9.png",
+    image: "/images/ref/kombiprevozputnikapozega-rs.jpg",
     link: "https://www.kombiprevozputnikapozega.rs/",
   },
   {
@@ -49,12 +49,12 @@ export const reference1: Reference[] = [
   },
   {
     title: "luckyfitness.rs",
-    image: "/images/SS8.png",
+    image: "/images/ref/luckyfitness-rs.jpg",
     link: "https://www.luckyfitness.rs/",
   },
   {
     title: "slep-cacak.rs",
-    image: "/images/SS6.png",
+    image: "/images/ref/slep-cacak-rs.jpg",
     link: "https://www.slep-cacak.rs/",
   },
 
@@ -66,108 +66,108 @@ export const reference1: Reference[] = [
 
   {
     title: "alpinistickiradovi.rs",
-    image: "/images/SS10.png",
+    image: "/images/ref/alpinistickiradovi-rs.jpg",
     link: "https://www.alpinistickiradovi.rs/",
   },
 ];
 export const reference2: Reference[] = [
   {
     title: "pbarchitect.rs",
-    image: "/images/reference (24).png",
+    image: "/images/ref/pbarchitect-rs.jpg",
     link: "https://www.pbarchitect.rs/en",
   },
   {
     title: "villamaremar.com",
-    image: "/images/reference (26).png",
+    image: "/images/ref/villamaremar-com.jpg",
     link: "https://www.villamaremar.com/",
   },
   {
     title: "postarcade.de",
-    image: "/images/reference (25).png",
+    image: "/images/ref/postarcade-de.jpg",
     link: "https://www.postarcade.de/",
   },
   {
     title: "dicamo-dogs.com",
-    image: "/images/reference (20).png",
+    image: "/images/ref/dicamo-dogs-com.jpg",
     link: "https://www.dicamo-dogs.com/",
   },
   {
     title: "zenskecarapebg.rs",
-    image: "/images/reference (23).png",
+    image: "/images/ref/zenskecarapebg-rs.jpg",
     link: "https://www.zenskecarapebg.rs/",
   },
   {
     title: "nimfaizpodsvesti.com",
-    image: "/images/reference (19).png",
+    image: "/images/ref/nimfaizpodsvesti-com.jpg",
     link: "https://www.nimfaizpodsvesti.com/",
   },
   {
     title: "psihoterapijavladana.rs",
-    image: "/images/reference (21).png",
+    image: "/images/ref/psihoterapijavladana-rs.jpg",
     link: "https://www.psihoterapijavladana.rs/",
   },
 
   {
     title: "terenskesestre.rs",
-    image: "/images/reference (16).png",
+    image: "/images/ref/terenskesestre-rs.jpg",
     link: "https://www.terenskesestre.rs/",
   },
   {
     title: "vesnaparojcic.com",
-    image: "/images/reference (17).png",
+    image: "/images/ref/vesnaparojcic-com.jpg",
     link: "https://www.vesnaparojcic.com/",
   },
   {
     title: "udruzenjeops.rs",
-    image: "/images/reference (30).png",
+    image: "/images/ref/udruzenjeops-rs.jpg",
     link: "https://www.udruzenjeops.rs/",
   },
   {
     title: "slepsluzbabucko.rs",
-    image: "/images/reference (29).png",
+    image: "/images/ref/slepsluzbabucko-rs.jpg",
     link: "https://www.slepsluzbabucko.rs/",
   },
   {
     title: "nspasicgradnja.rs",
-    image: "/images/reference (28).png",
+    image: "/images/ref/nspasicgradnja-rs.jpg",
     link: "https://www.nspasicgradnja.rs/",
   },
   {
     title: "upravnikbeocity.com",
-    image: "/images/reference (27).png",
+    image: "/images/ref/upravnikbeocity-com.jpg",
     link: "https://www.upravnikbeocity.com/",
   },
 
   {
     title: "frioni.rs",
-    image: "/images/reference (22).png",
+    image: "/images/ref/frioni-rs.jpg",
     link: "https://frioni.rs/",
   },
 
   {
     title: "naturkop.rs",
-    image: "/images/reference (18).png",
+    image: "/images/ref/naturkop-rs.jpg",
     link: "https://www.naturkop.rs/",
   },
 
   {
     title: "hatta.ai",
-    image: "/images/reference (14).jpg",
+    image: "/images/ref/hatta-ai.jpg",
     link: "https://hatta.ai/",
   },
   {
     title: "microhairclinic.si",
-    image: "/images/reference (13).jpg",
+    image: "/images/ref/microhairclinic-si.jpg",
     link: "https://microhairclinic.si/en",
   },
   {
     title: "ketering.rs",
-    image: "/images/reference (12).jpg",
+    image: "/images/ref/ketering-rs.jpg",
     link: "https://ketering-two.vercel.app/",
   },
   {
     title: "pustolovi.rs",
-    image: "/images/reference (11).jpg",
+    image: "/images/ref/pustolovi-rs.jpg",
     link: "https://pustolovi.vercel.app/",
   },
   {
@@ -177,22 +177,22 @@ export const reference2: Reference[] = [
   },
   {
     title: "aluipvcstolarija.com",
-    image: "/images/reference (9).jpg",
+    image: "/images/ref/aluipvcstolarija-com.jpg",
     link: "https://aluipvcstolarija.com/",
   },
   {
     title: "ciscenjenovisad.rs",
-    image: "/images/reference (8).jpg",
+    image: "/images/ref/ciscenjenovisad-rs.jpg",
     link: "https://www.ciscenjenovisad.rs/",
   },
   {
     title: "zastitanaradu.rs",
-    image: "/images/reference (7).jpg",
+    image: "/images/ref/zastitanaradu-rs.jpg",
     link: "https://www.zastitanaradu.rs/",
   },
   {
     title: "fgc.rs",
-    image: "/images/reference (6).jpg",
+    image: "/images/ref/fgc-rs.jpg",
     link: "https://fgc.rs/",
   },
   {
@@ -207,7 +207,7 @@ export const reference2: Reference[] = [
   },
   {
     title: "servisracunaramgm.rs",
-    image: "/images/reference (2).jpg",
+    image: "/images/ref/servisracunaramgm-rs.jpg",
     link: "https://servisracunaramgm.rs",
   },
 
