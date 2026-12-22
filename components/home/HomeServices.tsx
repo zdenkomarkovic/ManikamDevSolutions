@@ -7,6 +7,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
 import { SERVICE_ICONS, serviceHrefs } from "./homeData";
+import HomeServicesHub from "./HomeServicesHub";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 const ROTATIONS = [-11, 8, -6, 12, -9, 7, -13, 10];
@@ -109,7 +110,10 @@ export default function HomeServices() {
   return (
     <div>
       <SectionHeading title={m("services.title")} subtitle={m("services.subtitle")} />
-      <ul ref={ulRef} className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:grid-cols-4">
+      <div className="hidden lg:block">
+        <HomeServicesHub />
+      </div>
+      <ul ref={ulRef} className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:hidden">
         {hrefs.map((href, i) => (
           <ServiceCard
             key={href}
