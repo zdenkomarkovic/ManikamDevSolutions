@@ -201,4 +201,149 @@ export const reference2: Reference[] = [
     image: "/images/ref/vinarijaaleks-co-rs.jpg",
     link: "https://www.vinarijaaleks.co.rs/",
   },
+  {
+    title: "pajatrava.rs",
+    image: "/images/ref/pajatrava-rs.jpg",
+    link: "https://www.pajatrava.rs/",
+  },
+  {
+    title: "kmf21.rs",
+    image: "/images/ref/kmf21-rs.jpg",
+    link: "https://www.kmf21.rs/",
+  },
+  {
+    title: "slavijano.com",
+    image: "/images/ref/slavijano-com.jpg",
+    link: "https://www.slavijano.com/",
+  },
+  {
+    title: "nikomilbg.com",
+    image: "/images/ref/nikomilbg-com.jpg",
+    link: "https://nikomilbg.com/",
+  },
+  {
+    title: "legendsalon.rs",
+    image: "/images/ref/legendsalon-rs.jpg",
+    link: "https://www.legendsalon.rs/",
+  },
+  {
+    title: "herbahouse.rs",
+    image: "/images/ref/herbahouse-rs.jpg",
+    link: "https://www.herbahouse.rs/",
+  },
+  {
+    title: "beautyzvoncica.rs",
+    image: "/images/ref/beautyzvoncica-rs.jpg",
+    link: "https://www.beautyzvoncica.rs/",
+  },
+  {
+    title: "molerajnis.rs",
+    image: "/images/ref/molerajnis-rs.jpg",
+    link: "https://www.molerajnis.rs/",
+  },
+  {
+    title: "chogan.rs",
+    image: "/images/ref/chogan-rs.jpg",
+    link: "https://www.chogan.rs/",
+  },
+  {
+    title: "gradjevinskimaliradovi.rs",
+    image: "/images/ref/gradjevinskimaliradovi-rs.jpg",
+    link: "https://www.gradjevinskimaliradovi.rs/",
+  },
+  {
+    title: "metalne-konstrukcije.rs",
+    image: "/images/ref/metalne-konstrukcije-rs.jpg",
+    link: "https://www.metalne-konstrukcije.rs/",
+  },
+  {
+    title: "strada46.rs",
+    image: "/images/ref/strada46-rs.jpg",
+    link: "https://www.strada46.rs/",
+  },
+  {
+    title: "harisnekretnine.rs",
+    image: "/images/ref/harisnekretnine-rs.jpg",
+    link: "https://www.harisnekretnine.rs/",
+  },
+  {
+    title: "odgusenjekanalizacije-beograd.rs",
+    image: "/images/ref/odgusenjekanalizacije-beograd-rs.jpg",
+    link: "https://www.odgusenjekanalizacije-beograd.rs/",
+  },
+  {
+    title: "adaptacijastanovanis.com",
+    image: "/images/ref/adaptacijastanovanis-com.jpg",
+    link: "https://www.adaptacijastanovanis.com/",
+  },
+  {
+    title: "havonext.com",
+    image: "/images/ref/havonext-com.jpg",
+    link: "https://www.havonext.com/",
+  },
+  {
+    title: "tepihservisandric.rs",
+    image: "/images/ref/tepihservisandric-rs.jpg",
+    link: "https://www.tepihservisandric.rs/",
+  },
+  {
+    title: "karseellsrbija.rs",
+    image: "/images/ref/karseellsrbija-rs.jpg",
+    link: "https://www.karseellsrbija.rs/",
+  },
+  {
+    title: "bizniscargo.rs",
+    image: "/images/ref/bizniscargo-rs.jpg",
+    link: "https://www.bizniscargo.rs/",
+  },
+  {
+    title: "nekretninemimma.rs",
+    image: "/images/ref/nekretninemimma-rs.jpg",
+    link: "https://www.nekretninemimma.rs/",
+  },
+  {
+    title: "bzv.rs",
+    image: "/images/ref/bzv-rs.jpg",
+    link: "https://www.bzv.rs/",
+  },
+  {
+    title: "ciscenje-beograd.rs",
+    image: "/images/ref/ciscenje-beograd-rs.jpg",
+    link: "https://www.ciscenje-beograd.rs/",
+  },
+  {
+    title: "ivanapericin.com",
+    image: "/images/ref/ivanapericin-com.jpg",
+    link: "https://www.ivanapericin.com/",
+  },
+  {
+    title: "pvcstolarijapixal.rs",
+    image: "/images/ref/pvcstolarijapixal-rs.jpg",
+    link: "https://www.pvcstolarijapixal.rs/",
+  },
+  {
+    title: "logoterapeut.rs",
+    image: "/images/ref/logoterapeut-rs.jpg",
+    link: "https://www.logoterapeut.rs/",
+  },
+  {
+    title: "majstornis.rs",
+    image: "/images/ref/majstornis-rs.jpg",
+    link: "https://majstornis.rs/",
+  },
+  {
+    title: "svinavagu.rs",
+    image: "/images/ref/svinavagu-rs.jpg",
+    link: "https://www.svinavagu.rs/",
+  },
+  {
+    title: "servisracunara.rs",
+    image: "/images/ref/servisracunara-rs.jpg",
+    link: "https://servisracunara.rs/",
+  },
+  {
+    title: "iznajmljivanjeskelanis.rs",
+    image: "/images/ref/iznajmljivanjeskelanis-rs.jpg",
+    link: "https://www.iznajmljivanjeskelanis.rs/",
+  },
 ];
