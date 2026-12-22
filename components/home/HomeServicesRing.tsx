@@ -7,7 +7,8 @@ import { FaArrowRight } from "react-icons/fa";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { SERVICE_ICONS, serviceHrefs } from "./homeData";
 
-const R = 43; // poluprečnik prstena u % širine
+const R = 38; // poluprečnik prstena u % širine
+const CY = 47; // vertikalni centar prstena u % (malo iznad sredine, da ispod stane natpis donjeg čvora)
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 // Verzija "sazvežđa" za telefon i tablet: usluge su ikonice na prstenu,
@@ -33,15 +34,15 @@ export default function HomeServicesRing() {
 
   const pts = hrefs.map((_, i) => {
     const a = ((-90 + (360 / n) * i) * Math.PI) / 180;
-    return { x: 50 + R * Math.cos(a), y: 50 + R * Math.sin(a) };
+    return { x: 50 + R * Math.cos(a), y: CY + R * Math.sin(a) };
   });
   const ActiveIcon = SERVICE_ICONS[active];
 
   return (
-    <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[440px]">
+    <div ref={ref} className="relative mx-auto aspect-square w-full max-w-[440px] px-0">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500/10 blur-[70px]"
+        className="pointer-events-none absolute left-1/2 top-[47%] h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-500/10 blur-[70px]"
       />
 
       <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
@@ -51,11 +52,11 @@ export default function HomeServicesRing() {
             <stop offset="1" stopColor="#fb923c" />
           </linearGradient>
         </defs>
-        <circle cx="50" cy="50" r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.4" strokeDasharray="1 2" />
+        <circle cx="50" cy={CY} r={R} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="0.4" strokeDasharray="1 2" />
         {pts.map((p, i) => (
           <motion.path
             key={i}
-            d={`M50 50 L${p.x} ${p.y}`}
+            d={`M50 ${CY} L${p.x} ${p.y}`}
             fill="none"
             strokeLinecap="round"
             initial={{ pathLength: reduce ? 1 : 0, opacity: 0 }}
@@ -73,7 +74,7 @@ export default function HomeServicesRing() {
       {/* Središnja kartica: vodi na stranicu aktivne usluge */}
       <Link
         href={hrefs[active]}
-        className="absolute left-1/2 top-1/2 z-10 flex h-[44%] w-[48%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12141a]/90 p-2.5 text-center shadow-2xl shadow-black/40 backdrop-blur active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
+        className="absolute left-1/2 top-[47%] z-10 flex h-[42%] w-[44%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#12141a]/90 p-2.5 text-center shadow-2xl shadow-black/40 backdrop-blur active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400"
       >
         <motion.span
           key={active}
@@ -114,11 +115,18 @@ export default function HomeServicesRing() {
                 : "border-white/15 bg-[#12141a]/90 text-orange-300"
             }`}
             style={{ x: "-50%", y: "-50%" }}
-            initial={{ left: "50%", top: "50%", opacity: 0, scale: 0.4 }}
+            initial={{ left: "50%", top: `${CY}%`, opacity: 0, scale: 0.4 }}
             animate={inView ? { left: `${pts[i].x}%`, top: `${pts[i].y}%`, opacity: 1, scale: on ? 1.15 : 1 } : undefined}
             transition={{ type: "spring", duration: reduce ? 0.01 : 0.7, bounce: 0.25, delay: reduce ? 0 : 0.2 + i * 0.07 }}
           >
             <Icon aria-hidden="true" />
+            <span
+              className={`pointer-events-none absolute left-1/2 w-[76px] -translate-x-1/2 text-center text-[10px] font-semibold leading-tight ${
+                i === 1 || i === n - 1 ? "bottom-full mb-1.5" : "top-full mt-1.5"
+              } ${on ? "text-white" : "text-gray-400"}`}
+            >
+              {m(`services.items.${i}.title`)}
+            </span>
           </motion.button>
         );
       })}
