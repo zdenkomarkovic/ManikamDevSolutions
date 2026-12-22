@@ -43,11 +43,6 @@ export const reference1: Reference[] = [
     link: "https://www.kombiprevozputnikapozega.rs/",
   },
   {
-    title: "sushiwasabi.rs",
-    image: "/images/SS7.png",
-    link: "https://www.sushiwasabi.rs/",
-  },
-  {
     title: "luckyfitness.rs",
     image: "/images/ref/luckyfitness-rs.jpg",
     link: "https://www.luckyfitness.rs/",
@@ -58,11 +53,6 @@ export const reference1: Reference[] = [
     link: "https://www.slep-cacak.rs/",
   },
 
-  {
-    title: "celicne-konstrukcije.rs",
-    image: "/images/SS13.png",
-    link: "https://www.celicne-konstrukcije.rs/",
-  },
 
   {
     title: "alpinistickiradovi.rs",
@@ -171,11 +161,6 @@ export const reference2: Reference[] = [
     link: "https://pustolovi.vercel.app/",
   },
   {
-    title: "slep-beograd.rs",
-    image: "/images/reference (10).jpg",
-    link: "https://slep-beograd.rs/",
-  },
-  {
     title: "aluipvcstolarija.com",
     image: "/images/ref/aluipvcstolarija-com.jpg",
     link: "https://aluipvcstolarija.com/",
@@ -196,24 +181,9 @@ export const reference2: Reference[] = [
     link: "https://fgc.rs/",
   },
   {
-    title: "izrada-bazena.rs",
-    image: "/images/reference (5).jpg",
-    link: "https://www.izrada-bazena.rs/",
-  },
-  {
-    title: "kucaznanja.edu.rs",
-    image: "/images/reference (3).jpg",
-    link: "https://kucaznanja.edu.rs",
-  },
-  {
     title: "servisracunaramgm.rs",
     image: "/images/ref/servisracunaramgm-rs.jpg",
     link: "https://servisracunaramgm.rs",
   },
 
-  {
-    title: "blisscollectionofficial.rs",
-    image: "/images/reference (15).jpg",
-    link: "https://www.blisscollectionofficial.rs/",
-  },
 ];
