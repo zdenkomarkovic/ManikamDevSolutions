@@ -3,19 +3,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { motion, MotionValue, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
-/** true na ekranima od tableta naviše; na telefonu se špil ne koristi (kartice samo izlaze jedna po jedna) */
-export function useWide() {
-  const [wide, setWide] = useState(false);
-  useLayoutEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const on = () => setWide(mq.matches);
-    on();
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, []);
-  return wide;
-}
-
 const ROTATIONS = [-11, 8, -6, 12, -9, 7, -13, 10];
 const STAGGER = 0.06;
 
@@ -76,12 +63,10 @@ function DealItem({
   );
 }
 
-/** Mreža kartica koja se pri skrolu „deli" iz špila na svoja mesta. Deca su kartice. */
+/** Mreža kartica koja se pri skrolu „deli" iz špila na svoja mesta (isto na svim ekranima). Deca su kartice. */
 export default function DealGrid({ className, children }: { className: string; children: React.ReactNode }) {
   const reduce = useReducedMotion();
-  const wide = useWide();
   const ref = useRef<HTMLDivElement>(null);
-  const animated = !reduce && wide;
   const items = React.Children.toArray(children);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 90%", "start 30%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.001 });
@@ -89,7 +74,14 @@ export default function DealGrid({ className, children }: { className: string; c
   return (
     <div ref={ref} className={`relative ${className}`}>
       {items.map((child, i) => (
-        <DealItem key={`${animated ? "deal" : "plain"}-${(child as React.ReactElement).key ?? i}`} index={i} total={items.length} progress={animated ? progress : undefined} reveal={!animated} calm={!!reduce}>
+        <DealItem
+          key={`${reduce ? "calm" : "deck"}-${(child as React.ReactElement).key ?? i}`}
+          index={i}
+          total={items.length}
+          progress={reduce ? undefined : progress}
+          reveal={!!reduce}
+          calm
+        >
           {child}
         </DealItem>
       ))}

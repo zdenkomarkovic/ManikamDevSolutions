@@ -8,7 +8,6 @@ import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
 import { SERVICE_ICONS, serviceHrefs } from "./homeData";
 import HomeServicesHub from "./HomeServicesHub";
-import { useWide } from "@/components/dark/DealGrid";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 const ROTATIONS = [-11, 8, -6, 12, -9, 7, -13, 10];
@@ -111,7 +110,6 @@ export default function HomeServices() {
   const intl = useMessages();
   const locale = useCurrentLocale();
   const reduce = useReducedMotion();
-  const wide = useWide();
   const m = (k: string) => intl.formatMessage({ id: `home.${k}` });
   const hrefs = serviceHrefs(locale);
   const ulRef = useRef<HTMLUListElement>(null);
@@ -128,7 +126,7 @@ export default function HomeServices() {
       <ul ref={ulRef} className="relative grid grid-cols-2 gap-3 md:gap-5 lg:hidden">
         {hrefs.map((href, i) => (
           <ServiceCard
-            key={`${reduce || !wide ? "plain" : "deal"}-${href}`}
+            key={`${reduce ? "calm" : "deck"}-${href}`}
             index={i}
             total={hrefs.length}
             href={href}
@@ -136,9 +134,9 @@ export default function HomeServices() {
             text={m(`services.items.${i}.short`)}
             more={m("services.more")}
             Icon={SERVICE_ICONS[i]}
-            progress={reduce || !wide ? undefined : progress}
-            reveal={!(wide && !reduce)}
-            calm={!!reduce}
+            progress={reduce ? undefined : progress}
+            reveal={!!reduce}
+            calm
           />
         ))}
       </ul>
