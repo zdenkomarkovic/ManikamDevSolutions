@@ -86,6 +86,7 @@ export default function ReferenceArc({ items, visit, prev, next }: { items: Ref[
   const stageRef = useRef<HTMLDivElement>(null);
   const pos = useMotionValue(0);
   const targetRef = useRef(0);
+  const animRef = useRef<{ stop: () => void } | null>(null);
   const movedRef = useRef(0);
   const [center, setCenter] = useState(0);
   const [w, setW] = useState(1000);
@@ -112,7 +113,8 @@ export default function ReferenceArc({ items, visit, prev, next }: { items: Ref[
 
   const goTo = (target: number) => {
     targetRef.current = target;
-    animate(pos, target, { type: "spring", stiffness: 140, damping: 22, mass: 0.9 });
+    animRef.current?.stop();
+    animRef.current = animate(pos, target, { type: "spring", stiffness: 140, damping: 22, mass: 0.9 });
   };
   const step = (delta: number) => goTo(Math.round(pos.get()) + delta);
   const select = (i: number) => {
@@ -132,6 +134,7 @@ export default function ReferenceArc({ items, visit, prev, next }: { items: Ref[
       if (e.pointerType === "mouse" && e.button !== 0) return;
       dragging = true;
       movedRef.current = 0;
+      animRef.current?.stop(); // zaustavi pokrenutu animaciju da se ne bori sa prstom
       startX = e.clientX;
       startPos = pos.get();
       stage.dataset.dragging = "true";
@@ -140,13 +143,14 @@ export default function ReferenceArc({ items, visit, prev, next }: { items: Ref[
       if (!dragging) return;
       const dx = e.clientX - startX;
       movedRef.current = Math.max(movedRef.current, Math.abs(dx));
-      if (movedRef.current > 6) pos.set(startPos - dx / PX_PER_STEP);
+      // Najviše 3 kartice po jednom potezu, da jak zamah ne preskoči ogroman broj slika
+      if (movedRef.current > 6) pos.set(startPos - Math.max(-3, Math.min(3, dx / PX_PER_STEP)));
     };
     const onUp = () => {
       if (!dragging) return;
       dragging = false;
       delete stage.dataset.dragging;
-      if (movedRef.current > 6) goTo(Math.round(pos.get()));
+      goTo(Math.round(pos.get()));
       setTimeout(() => (movedRef.current = 0), 0);
     };
     const onClick = (e: MouseEvent) => {
