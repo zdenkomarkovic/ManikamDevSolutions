@@ -171,4 +171,34 @@ export const reference2: Reference[] = [
     link: "https://servisracunaramgm.rs",
   },
 
+  {
+    title: "majstor-bg.rs",
+    image: "/images/ref/majstor-bg-rs.jpg",
+    link: "https://www.majstor-bg.rs/",
+  },
+  {
+    title: "privatni-detektiv.rs",
+    image: "/images/ref/privatni-detektiv-rs.jpg",
+    link: "https://www.privatni-detektiv.rs/",
+  },
+  {
+    title: "cisti-dom.rs",
+    image: "/images/ref/cisti-dom-rs.jpg",
+    link: "https://www.cisti-dom.rs/",
+  },
+  {
+    title: "dekorativnakeramika.rs",
+    image: "/images/ref/dekorativnakeramika-rs.jpg",
+    link: "https://dekorativnakeramika.rs/",
+  },
+  {
+    title: "patikezatrcanje.rs",
+    image: "/images/ref/patikezatrcanje-rs.jpg",
+    link: "https://www.patikezatrcanje.rs/",
+  },
+  {
+    title: "vinarijaaleks.co.rs",
+    image: "/images/ref/vinarijaaleks-co-rs.jpg",
+    link: "https://www.vinarijaaleks.co.rs/",
+  },
 ];
