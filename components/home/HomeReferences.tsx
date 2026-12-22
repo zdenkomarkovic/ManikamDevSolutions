@@ -105,7 +105,7 @@ export default function HomeReferences() {
   }, []);
 
   const f = Math.min(1, Math.max(0.5, w / 1000));
-  const SIZE = 1.1; // uvećanje kartica; središta ostaju na istim mestima
+  const SIZE = 1.2; // uvećanje kartica; središta ostaju na istim mestima
   const ch0 = Math.round(460 * f * 0.625);
   const ch = Math.round(ch0 * SIZE);
   const g: Geom = { cw: Math.round(460 * f * SIZE), ch, R: Math.round(1500 * f), extra: Math.round(112 * f), grow: Math.round((ch - ch0) / 2) };
