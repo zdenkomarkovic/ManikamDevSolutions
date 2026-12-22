@@ -26,7 +26,9 @@ function Card({
   const y = useTransform(d, (v) => g.R * (1 - Math.cos(v * STEP * RAD)));
   const rotate = useTransform(d, (v) => v * STEP * 0.85);
   const scale = useTransform(d, (v) => 1 - Math.min(Math.abs(v), 4) * 0.095);
-  const opacity = useTransform(d, (v) => Math.max(0, 1 - Math.max(0, Math.abs(v) - 2) / 1.6));
+  // Kod malog broja kartica izbledi do nule pre nego što kartica "preskoči" na drugu stranu kruga
+  const fade = Math.max(0.5, Math.min(1.6, n / 2 - 2));
+  const opacity = useTransform(d, (v) => Math.max(0, 1 - Math.max(0, Math.abs(v) - 2) / fade));
   const zIndex = useTransform(d, (v) => 100 - Math.round(Math.abs(v) * 10));
   const shade = useTransform(d, (v) => Math.min(0.55, Math.abs(v) * 0.22));
 
@@ -180,7 +182,7 @@ export default function ReferenceArc({ items, visit, prev, next }: { items: Ref[
 
   const navBtn = `flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition duration-150 ease-out active:scale-[0.94] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400`;
   const item = all[center];
-  const window_ = Array.from({ length: VISIBLE * 2 + 1 }, (_, k) => mod(center + k - VISIBLE, n));
+  const window_ = [...new Set(Array.from({ length: VISIBLE * 2 + 1 }, (_, k) => mod(center + k - VISIBLE, n)))];
 
   return (
     <div onKeyDown={onKey}>
