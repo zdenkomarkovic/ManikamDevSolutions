@@ -24,9 +24,10 @@ type CardProps = {
   Icon: (typeof SERVICE_ICONS)[number];
   progress?: MotionValue<number>;
   reveal?: boolean;
+  calm?: boolean;
 };
 
-function ServiceCard({ index, total, href, title, text, more, Icon, progress, reveal }: CardProps) {
+function ServiceCard({ index, total, href, title, text, more, Icon, progress, reveal, calm }: CardProps) {
   const liRef = useRef<HTMLLIElement>(null);
   const dx = useMotionValue(0);
   const dy = useMotionValue(0);
@@ -67,7 +68,7 @@ function ServiceCard({ index, total, href, title, text, more, Icon, progress, re
       style={progress ? { x, y, rotate, scale, zIndex: index, opacity: ready ? 1 : 0 } : undefined}
       {...(!progress && reveal
         ? {
-            initial: { opacity: 0, y: 36 },
+            initial: { opacity: 0, y: calm ? 0 : 36 },
             whileInView: { opacity: 1, y: 0 },
             viewport: { once: true, amount: 0.1, margin: "0px 0px -40px 0px" },
             transition: { duration: 0.5, delay: (index % 2) * 0.08, ease: [0.23, 1, 0.32, 1] as const },
@@ -136,7 +137,8 @@ export default function HomeServices() {
             more={m("services.more")}
             Icon={SERVICE_ICONS[i]}
             progress={reduce || !wide ? undefined : progress}
-            reveal={!reduce && !wide}
+            reveal={!(wide && !reduce)}
+            calm={!!reduce}
           />
         ))}
       </ul>
