@@ -16,35 +16,43 @@
       "items": {
         "0": {
           "title": "Izrada sajtova",
-          "text": "Sajtovi programirani u Next.js-u, od prezentacije do rešenja po meri, spremni za Google i telefone."
+          "text": "Sajtovi programirani u Next.js-u, od prezentacije do rešenja po meri, spremni za Google i telefone.",
+          "short": "Programirani sajtovi po meri"
         },
         "1": {
           "title": "Izrada web shopa",
-          "text": "Online prodavnica prilagođena vašim proizvodima, sa opcijama koje olakšavaju prodaju."
+          "text": "Online prodavnica prilagođena vašim proizvodima, sa opcijama koje olakšavaju prodaju.",
+          "short": "Online prodavnica za vaše proizvode"
         },
         "2": {
           "title": "Izrada softvera",
-          "text": "Softver po meri vašeg posla, od ideje do implementacije, da biste manje radili ručno."
+          "text": "Softver po meri vašeg posla, od ideje do implementacije, da biste manje radili ručno.",
+          "short": "Softver po meri vašeg posla"
         },
         "3": {
           "title": "Redizajn i migracija",
-          "text": "Moderan izgled za stariji sajt, uz zadržavanje dela sadržaja i siguran prenos na novi hosting."
+          "text": "Moderan izgled za stariji sajt, uz zadržavanje dela sadržaja i siguran prenos na novi hosting.",
+          "short": "Novi izgled i siguran prenos sajta"
         },
         "4": {
           "title": "SEO optimizacija",
-          "text": "Optimizacija sadržaja, ključnih reči i tehničkih delova sajta za bolju poziciju u pretrazi."
+          "text": "Optimizacija sadržaja, ključnih reči i tehničkih delova sajta za bolju poziciju u pretrazi.",
+          "short": "Bolja pozicija u Google pretrazi"
         },
         "5": {
           "title": "Google oglašavanje",
-          "text": "Kampanje koje vas prikazuju ljudima koji već traže vašu uslugu."
+          "text": "Kampanje koje vas prikazuju ljudima koji već traže vašu uslugu.",
+          "short": "Kampanje za ljude koji vas traže"
         },
         "6": {
           "title": "Društvene mreže",
-          "text": "Vođenje profila i sadržaj za Instagram i Facebook."
+          "text": "Vođenje profila i sadržaj za Instagram i Facebook.",
+          "short": "Instagram i Facebook profili"
         },
         "7": {
           "title": "Održavanje i hosting",
-          "text": "Redovno održavanje sajta i hosting sa domenom u saradnji sa partnerima."
+          "text": "Redovno održavanje sajta i hosting sa domenom u saradnji sa partnerima.",
+          "short": "Održavanje sajta i hosting"
         }
       }
     },

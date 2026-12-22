@@ -16,35 +16,43 @@
       "items": {
         "0": {
           "title": "Website development",
-          "text": "Websites programmed in Next.js, from presentation sites to custom solutions, ready for Google and phones."
+          "text": "Websites programmed in Next.js, from presentation sites to custom solutions, ready for Google and phones.",
+          "short": "Custom-coded websites"
         },
         "1": {
           "title": "Webshop development",
-          "text": "An online store tailored to your products, with options that make selling easier."
+          "text": "An online store tailored to your products, with options that make selling easier.",
+          "short": "Online store for your products"
         },
         "2": {
           "title": "Software development",
-          "text": "Software built around how you work, from idea to implementation, so you do less by hand."
+          "text": "Software built around how you work, from idea to implementation, so you do less by hand.",
+          "short": "Software tailored to your work"
         },
         "3": {
           "title": "Website redesign and migration",
-          "text": "A modern look for an older site, keeping part of the content and moving safely to new hosting."
+          "text": "A modern look for an older site, keeping part of the content and moving safely to new hosting.",
+          "short": "New look and safe site migration"
         },
         "4": {
           "title": "SEO optimization",
-          "text": "Optimization of content, keywords and technical parts of your site for a better search position."
+          "text": "Optimization of content, keywords and technical parts of your site for a better search position.",
+          "short": "Better ranking in Google search"
         },
         "5": {
           "title": "Google Ads",
-          "text": "Campaigns that show you to people who are already searching for your service."
+          "text": "Campaigns that show you to people who are already searching for your service.",
+          "short": "Campaigns for people already searching"
         },
         "6": {
           "title": "Social media",
-          "text": "Profile management and content for Instagram and Facebook."
+          "text": "Profile management and content for Instagram and Facebook.",
+          "short": "Instagram and Facebook profiles"
         },
         "7": {
           "title": "Maintenance and hosting",
-          "text": "Regular site maintenance and hosting with a domain, through our partners."
+          "text": "Regular site maintenance and hosting with a domain, through our partners.",
+          "short": "Website maintenance and hosting"
         }
       }
     },

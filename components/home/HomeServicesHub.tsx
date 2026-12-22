@@ -125,7 +125,7 @@ export default function HomeServicesHub() {
                 setTouched(true);
                 setActive(i);
               }}
-              className={`group flex w-[205px] items-center gap-3 rounded-2xl border px-3.5 py-3 text-left backdrop-blur transition duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
+              className={`group flex w-[225px] items-center gap-3 rounded-2xl border px-3.5 py-3 text-left backdrop-blur transition duration-200 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
                 on
                   ? "scale-[1.06] border-orange-500/70 bg-[#1a1612]/95 shadow-xl shadow-orange-600/25"
                   : "border-white/10 bg-[#12141a]/85"
@@ -134,7 +134,10 @@ export default function HomeServicesHub() {
               <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg text-white transition-colors duration-200 ${on ? "bg-gradient-to-br from-orange-600 to-orange-400" : "bg-white/10"}`}>
                 <Icon aria-hidden="true" />
               </span>
-              <span className="min-w-0 flex-1 text-sm font-bold leading-tight text-white">{m(`services.items.${i}.title`)}</span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold leading-tight text-white">{m(`services.items.${i}.title`)}</span>
+                <span className="mt-0.5 block text-xs leading-snug text-gray-400">{m(`services.items.${i}.short`)}</span>
+              </span>
               <FaArrowRight className={`h-3 w-3 shrink-0 text-orange-400 transition duration-200 ${on ? "translate-x-0 opacity-100" : "-translate-x-1 opacity-0"}`} aria-hidden="true" />
             </Link>
           </motion.div>
