@@ -72,20 +72,20 @@ function ServiceCard({ index, total, href, title, text, more, Icon, progress }: 
           ev.currentTarget.style.setProperty("--mx", `${ev.clientX - r.left}px`);
           ev.currentTarget.style.setProperty("--my", `${ev.clientY - r.top}px`);
         }}
-        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12141a]/90 p-6 backdrop-blur transition duration-200 ease-out active:scale-[0.98] ${HOVER}:hover:-translate-y-1 ${HOVER}:hover:border-orange-500/50`}
+        className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#12141a]/90 p-4 backdrop-blur transition duration-200 sm:p-5 ease-out active:scale-[0.98] ${HOVER}:hover:-translate-y-1 ${HOVER}:hover:border-orange-500/50`}
       >
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 ${HOVER}:group-hover:opacity-100`}
           style={{ background: "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(249,115,22,0.22), transparent 70%)" }}
         />
-        <div className="relative mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-xl text-white shadow-lg shadow-orange-600/25">
+        <div className="relative mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-lg text-white shadow-lg shadow-orange-600/25">
           <Icon aria-hidden="true" />
         </div>
-        <h3 className="relative mb-2 text-lg font-bold text-white">{title}</h3>
-        <p className="relative flex-1 text-sm leading-relaxed text-gray-400">{text}</p>
-        <span className="relative mt-5 inline-flex items-center gap-2 text-sm font-semibold text-orange-400">
-          {more}
+        <h3 className="relative mb-1 text-[15px] font-bold leading-tight text-white sm:text-base">{title}</h3>
+        <p className="relative flex-1 text-xs leading-snug text-gray-400 sm:text-sm">{text}</p>
+        <span className="relative mt-3 inline-flex items-center gap-2 text-xs font-semibold text-orange-400 sm:text-sm">
+          <span className="max-[400px]:sr-only">{more}</span>
           <FaArrowRight
             className={`h-3 w-3 transition-transform duration-200 ease-out ${HOVER}:group-hover:translate-x-1`}
             aria-hidden="true"
@@ -113,7 +113,7 @@ export default function HomeServices() {
       <div className="hidden lg:block">
         <HomeServicesHub />
       </div>
-      <ul ref={ulRef} className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 md:gap-5 lg:hidden">
+      <ul ref={ulRef} className="relative grid grid-cols-2 gap-3 md:gap-5 lg:hidden">
         {hrefs.map((href, i) => (
           <ServiceCard
             key={href}
@@ -121,7 +121,7 @@ export default function HomeServices() {
             total={hrefs.length}
             href={href}
             title={m(`services.items.${i}.title`)}
-            text={m(`services.items.${i}.text`)}
+            text={m(`services.items.${i}.short`)}
             more={m("services.more")}
             Icon={SERVICE_ICONS[i]}
             progress={reduce ? undefined : progress}
