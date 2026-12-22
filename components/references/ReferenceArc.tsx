@@ -38,8 +38,9 @@ function Card({
         <Image
           src={item.image}
           fill
-          sizes="520px"
+          sizes="(max-width: 640px) 70vw, 520px"
           quality={70}
+          loading={isCenter ? "eager" : "lazy"}
           alt={`${item.title} - Manikam Web Solutions`}
           draggable={false}
           className="object-cover object-top"

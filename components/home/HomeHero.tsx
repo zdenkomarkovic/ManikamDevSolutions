@@ -174,13 +174,13 @@ export default function HomeHero() {
 
       <div className="container relative z-10 mx-auto flex min-h-[100dvh] flex-col justify-end gap-8 px-4 pb-10 pt-28 md:px-16 md:pb-16 lg:grid lg:grid-cols-[1.1fr_1fr] lg:items-end lg:gap-6">
         <div>
-          <motion.p {...up(0)} className="mb-3 text-base font-extrabold tracking-tight text-orange-400 md:text-2xl">
+          <motion.p initial={false} className="mb-3 text-base font-extrabold tracking-tight text-orange-400 md:text-2xl">
             {m("hero.eyebrow")}
           </motion.p>
-          <motion.h1 {...up(0.07)} className="text-3xl font-black leading-[1.05] tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] sm:text-4xl md:text-5xl xl:text-6xl">
+          <motion.h1 initial={false} className="text-3xl font-black leading-[1.05] tracking-tight [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] sm:text-4xl md:text-5xl xl:text-6xl">
             {m("hero.title")}
           </motion.h1>
-          <motion.p {...up(0.14)} className="mt-5 max-w-2xl text-base text-gray-200 md:text-xl">
+          <motion.p initial={false} className="mt-5 max-w-2xl text-base text-gray-200 md:text-xl">
             {m("hero.subtitle")}
           </motion.p>
 

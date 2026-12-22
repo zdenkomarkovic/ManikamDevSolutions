@@ -1,3 +1,4 @@
+import GoogleTagLoader from "@/components/GoogleTagLoader";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/app/globals.css";
 import Header from "@/components/Header";
@@ -182,20 +183,7 @@ export default async function RootShell({
         {" "}
         <GoogleAdsPhoneConversion />
         <ContactClickTracker />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          src="https://www.googletagmanager.com/gtag/js?id=AW-17745015417"
-        />
-        <Script id="google-analytics-init" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'AW-17745015417');
-            gtag('config', 'G-E5DEDZ9E2H');
-          `}
-        </Script>
+        <GoogleTagLoader />
         <Script id="meta-pixel" strategy="lazyOnload">
           {`
     !function(f,b,e,v,n,t,s)
