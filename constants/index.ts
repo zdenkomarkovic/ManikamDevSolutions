@@ -151,21 +151,6 @@ export const reference2: Reference[] = [
     link: "https://microhairclinic.si/en",
   },
   {
-    title: "ketering.rs",
-    image: "/images/ref/ketering-rs.jpg",
-    link: "https://ketering-two.vercel.app/",
-  },
-  {
-    title: "pustolovi.rs",
-    image: "/images/ref/pustolovi-rs.jpg",
-    link: "https://pustolovi.vercel.app/",
-  },
-  {
-    title: "aluipvcstolarija.com",
-    image: "/images/ref/aluipvcstolarija-com.jpg",
-    link: "https://aluipvcstolarija.com/",
-  },
-  {
     title: "ciscenjenovisad.rs",
     image: "/images/ref/ciscenjenovisad-rs.jpg",
     link: "https://www.ciscenjenovisad.rs/",
