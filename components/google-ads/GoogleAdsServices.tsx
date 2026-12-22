@@ -38,7 +38,7 @@ const GoogleAdsServices = () => {
         </p>
       </div>
       <DealGrid className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {SERVICES.map(({ id, Icon }, index) => (
+        {SERVICES.map(({ id, Icon }) => (
           <div
             key={id}
             className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"

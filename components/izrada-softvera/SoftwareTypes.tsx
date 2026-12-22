@@ -22,7 +22,7 @@ export default function SoftwareTypes() {
         {intl.formatMessage({ id: "software.types.title" })}
       </h2>
       <DealGrid className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-        {TYPES.map(({ icon: Icon, key }, i) => (
+        {TYPES.map(({ icon: Icon, key }) => (
           <div
             key={key}
             className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
