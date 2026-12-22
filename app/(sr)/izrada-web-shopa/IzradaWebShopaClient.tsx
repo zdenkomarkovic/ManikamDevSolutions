@@ -1,5 +1,6 @@
 "use client";
 
+import WebshopReferences from "@/components/web-shop/WebshopReferences";
 import { BrandBackdrop } from "@/components/dark/DarkKit";
 import React from "react";
 import { motion } from "framer-motion";
@@ -66,6 +67,10 @@ const IzradaWebShopaClient = ({ locale, messages }: Props) => {
 
             <Reveal>
               <PaketeWebshop />
+            </Reveal>
+
+            <Reveal>
+              <WebshopReferences />
             </Reveal>
 
             <Reveal>

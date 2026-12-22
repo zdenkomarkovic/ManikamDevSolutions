@@ -197,6 +197,13 @@
         "question": "Which is better: a custom webshop or WooCommerce and Shopify?",
         "answer": "It depends on your needs. WooCommerce and Shopify are a good choice for a quick start with standard features, but they often require paid add-ons or monthly subscriptions, and speed depends on how many plugins you use. A custom Next.js webshop is usually a larger upfront investment, but it is faster, fits the way you sell and is not limited by a template. Tell us about your business and we will work out together what you need."
       }
+    },
+    "references": {
+      "title": "Online stores we have built",
+      "subtitle": "Web shops built for our clients. Click a store to open it.",
+      "visit": "Visit the store",
+      "prev": "Previous store",
+      "next": "Next store"
     }
   }
 }

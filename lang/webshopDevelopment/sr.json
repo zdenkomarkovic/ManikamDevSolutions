@@ -197,6 +197,13 @@
         "question": "Šta je bolje: web shop po meri ili WooCommerce i Shopify?",
         "answer": "Zavisi od vaših potreba. WooCommerce i Shopify su dobar izbor za brz start sa standardnim funkcijama, ali često traže plaćene dodatke ili mesečne pretplate, a brzina zavisi od broja dodataka. Web shop po meri u Next.js-u je obično veće ulaganje na početku, ali je brži, prilagođen vašem načinu prodaje i bez ograničenja šablona. Opišite nam biznis i zajedno ćemo proceniti šta vam treba."
       }
+    },
+    "references": {
+      "title": "Prodavnice koje smo izradili",
+      "subtitle": "Online prodavnice naših klijenata. Kliknite na prodavnicu da je otvorite.",
+      "visit": "Posetite prodavnicu",
+      "prev": "Prethodna prodavnica",
+      "next": "Sledeća prodavnica"
     }
   }
 }
