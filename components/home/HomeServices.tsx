@@ -8,6 +8,7 @@ import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
 import { SERVICE_ICONS, serviceHrefs } from "./homeData";
 import HomeServicesHub from "./HomeServicesHub";
+import { useWide } from "@/components/dark/DealGrid";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
 const ROTATIONS = [-11, 8, -6, 12, -9, 7, -13, 10];
@@ -22,9 +23,10 @@ type CardProps = {
   more: string;
   Icon: (typeof SERVICE_ICONS)[number];
   progress?: MotionValue<number>;
+  reveal?: boolean;
 };
 
-function ServiceCard({ index, total, href, title, text, more, Icon, progress }: CardProps) {
+function ServiceCard({ index, total, href, title, text, more, Icon, progress, reveal }: CardProps) {
   const liRef = useRef<HTMLLIElement>(null);
   const dx = useMotionValue(0);
   const dy = useMotionValue(0);
@@ -63,6 +65,14 @@ function ServiceCard({ index, total, href, title, text, more, Icon, progress }: 
     <motion.li
       ref={liRef}
       style={progress ? { x, y, rotate, scale, zIndex: index, opacity: ready ? 1 : 0 } : undefined}
+      {...(!progress && reveal
+        ? {
+            initial: { opacity: 0, y: 22 },
+            whileInView: { opacity: 1, y: 0 },
+            viewport: { once: true, amount: 0.15 },
+            transition: { duration: 0.4, delay: (index % 2) * 0.06, ease: [0.23, 1, 0.32, 1] as const },
+          }
+        : {})}
     >
       <Link
         href={href}
@@ -100,6 +110,7 @@ export default function HomeServices() {
   const intl = useMessages();
   const locale = useCurrentLocale();
   const reduce = useReducedMotion();
+  const wide = useWide();
   const m = (k: string) => intl.formatMessage({ id: `home.${k}` });
   const hrefs = serviceHrefs(locale);
   const ulRef = useRef<HTMLUListElement>(null);
@@ -124,7 +135,8 @@ export default function HomeServices() {
             text={m(`services.items.${i}.short`)}
             more={m("services.more")}
             Icon={SERVICE_ICONS[i]}
-            progress={reduce ? undefined : progress}
+            progress={reduce || !wide ? undefined : progress}
+            reveal={!reduce && !wide}
           />
         ))}
       </ul>
