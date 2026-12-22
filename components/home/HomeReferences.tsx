@@ -109,7 +109,7 @@ export default function HomeReferences() {
   const ch0 = Math.round(460 * f * 0.625);
   const ch = Math.round(ch0 * SIZE);
   const g: Geom = { cw: Math.round(460 * f * SIZE), ch, R: Math.round(1500 * f), extra: Math.round(112 * f), grow: Math.round((ch - ch0) / 2) };
-  const stageH = ch0 + Math.round(g.R * (1 - Math.cos(2.4 * STEP * RAD))) + 6 + g.grow;
+  const stageH = ch0 + Math.round(g.R * (1 - Math.cos(1.9 * STEP * RAD))) + g.grow - 4;
 
   useEffect(() => pos.on("change", (v) => setCenter(mod(Math.round(v), n))), [pos, n]);
 
@@ -214,7 +214,7 @@ export default function HomeReferences() {
         </ul>
       </div>
 
-      <div className="mt-2 flex items-center justify-center gap-5">
+      <div className="flex items-center justify-center gap-5">
         <button type="button" onClick={() => step(-1)} aria-label={m("prev")} className={navBtn}>
           <FaChevronLeft className="h-4 w-4" aria-hidden="true" />
         </button>
