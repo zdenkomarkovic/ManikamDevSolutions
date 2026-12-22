@@ -79,6 +79,7 @@ function Content() {
         <div>
           <SectionHeading title={m("services.title")} />
           <CardGrid
+            deal
             cols={4}
             items={SERVICE_ICONS.map((Icon, i) => ({
               Icon,

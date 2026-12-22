@@ -71,6 +71,7 @@ function Content() {
         <div>
           <SectionHeading title={m("services.title")} subtitle={m("services.subtitle")} />
           <CardGrid
+            deal
             cols={2}
             items={groups.map(([id, Icon, n]) => ({
               Icon,

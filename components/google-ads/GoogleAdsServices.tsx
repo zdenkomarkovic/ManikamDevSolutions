@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import DealGrid from "@/components/dark/DealGrid";
 import type { IconType } from "react-icons";
 import {
   FaSearch,
@@ -37,15 +37,11 @@ const GoogleAdsServices = () => {
           {intl.formatMessage({ id: "googleAds.services.subtitle" })}
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+      <DealGrid className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {SERVICES.map(({ id, Icon }, index) => (
-          <motion.div
+          <div
             key={id}
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: (index % 3) * 0.1, ease: "easeOut" }}
-            viewport={{ once: true, amount: 0.25 }}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
+            className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
           >
             <div
               aria-hidden="true"
@@ -62,9 +58,9 @@ const GoogleAdsServices = () => {
                 {intl.formatMessage({ id: `googleAds.services.${id}.description` })}
               </p>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </div>
+      </DealGrid>
     </div>
   );
 };

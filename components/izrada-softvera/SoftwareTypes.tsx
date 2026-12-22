@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import DealGrid from "@/components/dark/DealGrid";
 import { FaLaptopCode, FaMobileAlt, FaCloud, FaCogs, FaDatabase, FaChartLine } from "react-icons/fa";
 import { useMessages } from "@/lib/MessagesContext";
 
@@ -21,15 +21,11 @@ export default function SoftwareTypes() {
       <h2 className="mb-10 md:mb-14 text-center text-2xl md:text-5xl font-extrabold tracking-tight text-white">
         {intl.formatMessage({ id: "software.types.title" })}
       </h2>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+      <DealGrid className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
         {TYPES.map(({ icon: Icon, key }, i) => (
-          <motion.div
+          <div
             key={key}
-            initial={{ opacity: 0, y: 36 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.45, delay: (i % 3) * 0.1, ease: "easeOut" }}
-            className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
+            className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
           >
             <div
               aria-hidden="true"
@@ -49,9 +45,9 @@ export default function SoftwareTypes() {
                 {intl.formatMessage({ id: `software.types.${key}.examples` })}
               </p>
             </div>
-          </motion.div>
+          </div>
         ))}
-      </div>
+      </DealGrid>
     </div>
   );
 }

@@ -5,38 +5,13 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useMessages, useCurrentLocale } from "@/lib/MessagesContext";
 import { sectionHref } from "@/locales/localeLinks";
+import DealGrid from "@/components/dark/DealGrid";
+
+const INDUSTRIES = ["hospitality", "medical", "ecommerce", "realEstate", "legal", "fitness", "education", "construction", "agency"];
 
 const IndustrijeSajt = () => {
   const intl = useMessages();
   const locale = useCurrentLocale();
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const cardVariants = {
-    hidden: {
-      opacity: 0,
-      y: 50,
-      scale: 0.9,
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
     <div className="rounded-3xl border border-white/10 bg-white/[0.03] p-5 md:p-10">
       <div className="flex justify-center mb-8">
@@ -59,175 +34,21 @@ const IndustrijeSajt = () => {
       >
         {intl.formatMessage({ id: "websiteDevelopment.industries.subtitle" })}
       </motion.p>
-      <motion.div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.hospitality.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.hospitality.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.medical.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.medical.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.ecommerce.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.ecommerce.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.realEstate.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.realEstate.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.legal.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.legal.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.fitness.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.fitness.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.education.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.education.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.construction.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.construction.text" })}
-          </p>
-        </motion.div>
-
-        <motion.div
-          className="p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur hover:border-orange-500/50 hover:bg-white/[0.07] transition-colors"
-          variants={cardVariants}
-          whileHover={{
-            scale: 1.02,
-            y: -5,
-            boxShadow: "0 15px 30px rgba(249, 115, 22, 0.2)",
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.agency.title" })}
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            {intl.formatMessage({ id: "websiteDevelopment.industries.agency.text" })}
-          </p>
-        </motion.div>
-      </motion.div>
+      <DealGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+        {INDUSTRIES.map((k) => (
+          <div
+            key={k}
+            className="h-full p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
+          >
+            <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
+              {intl.formatMessage({ id: `websiteDevelopment.industries.${k}.title` })}
+            </h3>
+            <p className="text-sm leading-relaxed text-gray-400">
+              {intl.formatMessage({ id: `websiteDevelopment.industries.${k}.text` })}
+            </p>
+          </div>
+        ))}
+      </DealGrid>
 
       <motion.div
         className="flex justify-center mt-8"

@@ -79,6 +79,7 @@ function Content() {
         <div>
           <SectionHeading title={m("why.title")} subtitle={m("why.subtitle")} />
           <CardGrid
+            deal
             items={WHY_ICONS.map((Icon, i) => ({
               Icon,
               title: m(`why.items.${i}.title`),
