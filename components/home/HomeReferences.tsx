@@ -9,7 +9,7 @@ import { useMessages } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
-const STEP = 18.5; // ugao između susednih kartica na luku (stepeni)
+const STEP = 11; // ugao između susednih kartica na luku (stepeni)
 const RAD = Math.PI / 180;
 const VISIBLE = 4; // koliko kartica sa svake strane se iscrtava
 
@@ -105,7 +105,7 @@ export default function HomeReferences() {
   }, []);
 
   const f = Math.min(1, Math.max(0.5, w / 1000));
-  const g: Geom = { cw: Math.round(460 * f), ch: Math.round(460 * f * 0.625), R: Math.round(880 * f), extra: Math.round(112 * f) };
+  const g: Geom = { cw: Math.round(460 * f), ch: Math.round(460 * f * 0.625), R: Math.round(1500 * f), extra: Math.round(112 * f) };
   const stageH = g.ch + Math.round(g.R * (1 - Math.cos(3 * STEP * RAD))) + 24;
 
   useEffect(() => pos.on("change", (v) => setCenter(mod(Math.round(v), n))), [pos, n]);
