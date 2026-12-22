@@ -196,23 +196,23 @@ export function CardGrid({ items, cols = 3, deal = false }: { items: CardItem[];
   const colClass =
     cols === 4 ? "md:grid-cols-2 lg:grid-cols-4" : cols === 2 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3";
   const renderCard = ({ Icon, title, text, bullets }: CardItem) => (
-    <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]">
+    <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-3.5 backdrop-blur md:p-6 transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]">
       <div
         aria-hidden="true"
         className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-orange-500/0 blur-2xl transition-colors duration-300 group-hover:bg-orange-500/25"
       />
       <div className="relative">
         {Icon && (
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-xl text-white shadow-lg shadow-orange-600/25">
+          <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-orange-600 to-orange-400 text-lg md:mb-4 md:h-12 md:w-12 md:text-xl text-white shadow-lg shadow-orange-600/25">
             <Icon />
           </div>
         )}
-        <h3 className="mb-2 text-lg font-bold text-white">{title}</h3>
-        {text && <p className="text-sm leading-relaxed text-gray-400">{text}</p>}
+        <h3 className="mb-1.5 text-[15px] font-bold leading-tight text-white md:mb-2 md:text-lg">{title}</h3>
+        {text && <p className="text-xs leading-snug text-gray-400 md:text-sm md:leading-relaxed">{text}</p>}
         {bullets && (
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2 space-y-1.5 md:mt-3 md:space-y-2">
             {bullets.map((b) => (
-              <li key={b} className="flex items-start gap-2 text-sm text-gray-300">
+              <li key={b} className="flex items-start gap-1.5 text-xs text-gray-300 md:gap-2 md:text-sm">
                 <FaCheck className="mt-1 shrink-0 text-xs text-orange-400" />
                 <span>{b}</span>
               </li>
@@ -225,7 +225,7 @@ export function CardGrid({ items, cols = 3, deal = false }: { items: CardItem[];
 
   if (deal) {
     return (
-      <DealGrid className={`grid grid-cols-1 gap-4 md:gap-6 ${colClass}`}>
+      <DealGrid className={`grid grid-cols-2 gap-3 md:gap-6 ${colClass}`}>
         {items.map((it) => (
           <React.Fragment key={it.title}>{renderCard(it)}</React.Fragment>
         ))}

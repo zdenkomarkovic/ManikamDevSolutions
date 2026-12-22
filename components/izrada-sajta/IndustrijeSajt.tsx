@@ -34,16 +34,16 @@ const IndustrijeSajt = () => {
       >
         {intl.formatMessage({ id: "websiteDevelopment.industries.subtitle" })}
       </motion.p>
-      <DealGrid className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+      <DealGrid className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
         {INDUSTRIES.map((k) => (
           <div
             key={k}
-            className="h-full p-5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
+            className="h-full p-3.5 md:p-6 rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur transition duration-300 hover:-translate-y-1 hover:border-orange-500/50 hover:bg-white/[0.07]"
           >
-            <h3 className="text-lg md:text-xl font-bold mb-2 text-white">
+            <h3 className="text-[15px] md:text-xl font-bold mb-1.5 md:mb-2 leading-tight text-white">
               {intl.formatMessage({ id: `websiteDevelopment.industries.${k}.title` })}
             </h3>
-            <p className="text-sm leading-relaxed text-gray-400">
+            <p className="text-xs md:text-sm leading-snug md:leading-relaxed text-gray-400">
               {intl.formatMessage({ id: `websiteDevelopment.industries.${k}.text` })}
             </p>
           </div>
