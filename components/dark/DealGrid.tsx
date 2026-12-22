@@ -64,10 +64,10 @@ function DealItem({
       style={progress ? { x, y, rotate, scale, zIndex: index, opacity: ready ? 1 : 0 } : undefined}
       {...(!progress && reveal
         ? {
-            initial: { opacity: 0, y: 22 },
+            initial: { opacity: 0, y: 36 },
             whileInView: { opacity: 1, y: 0 },
-            viewport: { once: true, amount: 0.15 },
-            transition: { duration: 0.4, ease: [0.23, 1, 0.32, 1] as const },
+            viewport: { once: true, amount: 0.1, margin: "0px 0px -40px 0px" },
+            transition: { duration: 0.5, ease: [0.23, 1, 0.32, 1] as const },
           }
         : {})}
     >
@@ -81,6 +81,7 @@ export default function DealGrid({ className, children }: { className: string; c
   const reduce = useReducedMotion();
   const wide = useWide();
   const ref = useRef<HTMLDivElement>(null);
+  const animated = !reduce && wide;
   const items = React.Children.toArray(children);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 90%", "start 30%"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 26, restDelta: 0.001 });
@@ -88,7 +89,7 @@ export default function DealGrid({ className, children }: { className: string; c
   return (
     <div ref={ref} className={`relative ${className}`}>
       {items.map((child, i) => (
-        <DealItem key={(child as React.ReactElement).key ?? i} index={i} total={items.length} progress={reduce || !wide ? undefined : progress} reveal={!reduce && !wide}>
+        <DealItem key={`${animated ? "deal" : "plain"}-${(child as React.ReactElement).key ?? i}`} index={i} total={items.length} progress={animated ? progress : undefined} reveal={!reduce && !wide}>
           {child}
         </DealItem>
       ))}

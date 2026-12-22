@@ -67,10 +67,10 @@ function ServiceCard({ index, total, href, title, text, more, Icon, progress, re
       style={progress ? { x, y, rotate, scale, zIndex: index, opacity: ready ? 1 : 0 } : undefined}
       {...(!progress && reveal
         ? {
-            initial: { opacity: 0, y: 22 },
+            initial: { opacity: 0, y: 36 },
             whileInView: { opacity: 1, y: 0 },
-            viewport: { once: true, amount: 0.15 },
-            transition: { duration: 0.4, delay: (index % 2) * 0.06, ease: [0.23, 1, 0.32, 1] as const },
+            viewport: { once: true, amount: 0.1, margin: "0px 0px -40px 0px" },
+            transition: { duration: 0.5, delay: (index % 2) * 0.08, ease: [0.23, 1, 0.32, 1] as const },
           }
         : {})}
     >
@@ -127,7 +127,7 @@ export default function HomeServices() {
       <ul ref={ulRef} className="relative grid grid-cols-2 gap-3 md:gap-5 lg:hidden">
         {hrefs.map((href, i) => (
           <ServiceCard
-            key={href}
+            key={`${reduce || !wide ? "plain" : "deal"}-${href}`}
             index={i}
             total={hrefs.length}
             href={href}
