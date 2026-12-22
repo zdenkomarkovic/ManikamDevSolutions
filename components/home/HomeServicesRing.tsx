@@ -12,7 +12,7 @@ const CY = 47; // vertikalni centar prstena u % (malo iznad sredine, da ispod st
 const EASE = [0.23, 1, 0.32, 1] as const;
 
 // Verzija "sazvežđa" za telefon i tablet: usluge su ikonice na prstenu,
-// dodir na ikonicu prikazuje opis u sredini, a sredina vodi na stranicu usluge.
+// dodir na ikonicu otvara stranicu usluge, a sredina vodi na stranicu usluge koja je trenutno prikazana.
 export default function HomeServicesRing() {
   const intl = useMessages();
   const locale = useCurrentLocale();
@@ -100,34 +100,41 @@ export default function HomeServicesRing() {
         const Icon = SERVICE_ICONS[i];
         const on = i === active;
         return (
-          <motion.button
+          <motion.div
             key={href}
-            type="button"
-            aria-label={m(`services.items.${i}.title`)}
-            aria-pressed={on}
-            onClick={() => {
-              setTouched(true);
-              setActive(i);
-            }}
-            className={`absolute z-20 flex h-[13%] w-[13%] min-h-[40px] min-w-[40px] items-center justify-center rounded-full border text-lg backdrop-blur transition-colors duration-200 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
-              on
-                ? "border-orange-400 bg-gradient-to-br from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-600/40"
-                : "border-white/15 bg-[#12141a]/90 text-orange-300"
-            }`}
+            className="absolute z-20 h-[13%] min-h-[40px] w-[13%] min-w-[40px]"
             style={{ x: "-50%", y: "-50%" }}
             initial={{ left: "50%", top: `${CY}%`, opacity: 0, scale: 0.4 }}
             animate={inView ? { left: `${pts[i].x}%`, top: `${pts[i].y}%`, opacity: 1, scale: on ? 1.15 : 1 } : undefined}
             transition={{ type: "spring", duration: reduce ? 0.01 : 0.7, bounce: 0.25, delay: reduce ? 0 : 0.2 + i * 0.07 }}
           >
-            <Icon aria-hidden="true" />
-            <span
-              className={`pointer-events-none absolute left-1/2 w-[76px] -translate-x-1/2 text-center text-[10px] font-semibold leading-tight ${
-                i === 1 || i === n - 1 ? "bottom-full mb-1.5" : "top-full mt-1.5"
-              } ${on ? "text-white" : "text-gray-400"}`}
+            <Link
+              href={href}
+              aria-label={m(`services.items.${i}.title`)}
+              onMouseEnter={() => {
+                setTouched(true);
+                setActive(i);
+              }}
+              onFocus={() => {
+                setTouched(true);
+                setActive(i);
+              }}
+              className={`relative flex h-full w-full items-center justify-center rounded-full border text-lg backdrop-blur transition-colors duration-200 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 ${
+                on
+                  ? "border-orange-400 bg-gradient-to-br from-orange-600 to-orange-400 text-white shadow-lg shadow-orange-600/40"
+                  : "border-white/15 bg-[#12141a]/90 text-orange-300"
+              }`}
             >
-              {m(`services.items.${i}.title`)}
-            </span>
-          </motion.button>
+              <Icon aria-hidden="true" />
+              <span
+                className={`pointer-events-none absolute left-1/2 w-[76px] -translate-x-1/2 text-center text-[10px] font-semibold leading-tight ${
+                  i === 1 || i === n - 1 ? "bottom-full mb-1.5" : "top-full mt-1.5"
+                } ${on ? "text-white" : "text-gray-400"}`}
+              >
+                {m(`services.items.${i}.title`)}
+              </span>
+            </Link>
+          </motion.div>
         );
       })}
     </div>
