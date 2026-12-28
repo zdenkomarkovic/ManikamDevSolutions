@@ -241,7 +241,7 @@ export default function HomeHero() {
             gy.set(0);
           }}
         >
-          <div className="origin-right lg:translate-x-6 lg:scale-[0.92] xl:translate-x-10 xl:scale-[1.15]">
+          <div className="origin-right lg:translate-x-[72px] lg:scale-[0.92] xl:translate-x-[120px] xl:scale-[1.15]">
           <motion.ul
             className="relative h-[500px] origin-right"
             style={{
