@@ -10,7 +10,11 @@ export default function GoogleAdsClients({ logos }: { logos: string[] }) {
     <ReferencePlanet
       id="klijenti"
       logos
-      items={logos.map((image) => ({ title: image.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "", image }))}
+      items={logos.map((image) => ({
+        title: image.split("/").pop()?.replace(/\.[^.]+$/, "") ?? "",
+        image,
+        dark: /-dark\./i.test(image),
+      }))}
       text={{ title: m("title"), subtitle: m("subtitle"), visit: m("visit"), hint: m("hint") }}
     />
   );
