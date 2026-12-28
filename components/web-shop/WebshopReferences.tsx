@@ -8,7 +8,6 @@ import ReferenceArc from "@/components/references/ReferenceArc";
 
 // Samo online prodavnice iz liste referenci
 const SHOPS = [
-  "dekorativneciglice.rs",
   "zenskecarapebg.rs",
   "patikezatrcanje.rs",
   "karseellsrbija.rs",
