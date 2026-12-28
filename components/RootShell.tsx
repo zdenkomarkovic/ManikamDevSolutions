@@ -100,6 +100,7 @@ export default async function RootShell({
           name="viewport"
           content="width=device-width, initial-scale=1"
         />
+        <meta name="theme-color" content="#0b0d12" />
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.google-analytics.com" />
@@ -177,7 +178,7 @@ export default async function RootShell({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased text-gray-900 bg-gray-50 text-base md:text-xl`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased text-gray-900 bg-[#0b0d12] text-base md:text-xl`}
         suppressHydrationWarning={true}
       >
         {" "}
