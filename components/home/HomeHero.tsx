@@ -172,7 +172,7 @@ export default function HomeHero() {
         className="pointer-events-none absolute -bottom-40 -left-32 h-[480px] w-[480px] rounded-full bg-orange-600/25 blur-[140px]"
       />
 
-      <div className="container relative z-10 mx-auto flex min-h-[100dvh] flex-col justify-end gap-8 px-4 pb-10 pt-28 md:px-16 md:pb-16 lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-6">
+      <div className="container relative z-10 mx-auto flex min-h-[100dvh] flex-col justify-center gap-8 px-4 pb-10 pt-28 md:px-16 md:pb-16 lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-6">
         <div>
           <motion.p initial={false} className="mb-4 text-[clamp(18px,5.6vw,22px)] font-black leading-[1.2] tracking-tight text-orange-400 sm:text-lg md:text-2xl xl:text-3xl">
             {m("hero.eyebrow")
