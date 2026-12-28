@@ -174,12 +174,12 @@ export default function HomeHero() {
 
       <div className="container relative z-10 mx-auto flex min-h-[100dvh] flex-col justify-end gap-8 px-4 pb-10 pt-28 md:px-16 md:pb-16 lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-6">
         <div>
-          <motion.p initial={false} className="mb-4 text-[clamp(13px,3.6vw,15px)] font-black leading-[1.2] tracking-tight text-orange-400 sm:text-lg md:text-2xl xl:text-3xl">
+          <motion.p initial={false} className="mb-4 text-[clamp(16px,4.7vw,19px)] font-black leading-[1.2] tracking-tight text-orange-400 sm:text-lg md:text-2xl xl:text-3xl">
             {m("hero.eyebrow")
               .split(/,\s*(.+)/, 2)
-              .map((part, i, all) => (
+              .map((part, i) => (
                 <span key={i} className={i === 0 ? "block whitespace-nowrap" : "block whitespace-nowrap text-white"}>
-                  {i < all.length - 1 ? `${part},` : part}
+                  {part}
                 </span>
               ))}
           </motion.p>
