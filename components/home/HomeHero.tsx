@@ -178,7 +178,7 @@ export default function HomeHero() {
             {m("hero.eyebrow")
               .split(/,\s*(.+)/, 2)
               .map((part, i, all) => (
-                <span key={i} className="block whitespace-nowrap">
+                <span key={i} className={i === 0 ? "block whitespace-nowrap" : "block whitespace-nowrap text-white"}>
                   {i < all.length - 1 ? `${part},` : part}
                 </span>
               ))}
