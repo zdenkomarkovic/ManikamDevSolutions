@@ -178,7 +178,7 @@ export default async function RootShell({
       </head>
 
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased text-gray-900 bg-[#0b0d12] text-base md:text-xl`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased text-gray-900 text-base md:text-xl`}
         suppressHydrationWarning={true}
       >
         {" "}
