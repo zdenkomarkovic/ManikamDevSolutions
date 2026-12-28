@@ -60,7 +60,11 @@ const GoogleAdsPackages = () => {
                   </span>
                 )}
                 <h3 className="mb-2 text-2xl font-bold text-white">{m(`${pkg.id}.name`)}</h3>
-                <p className="mb-6 text-sm md:text-base text-gray-400">{m(`${pkg.id}.tagline`)}</p>
+                <p className="mb-5 text-sm md:text-base text-gray-400">{m(`${pkg.id}.tagline`)}</p>
+                <div className="mb-6">
+                  <div className="text-3xl md:text-4xl font-extrabold tracking-tight text-white">{m(`${pkg.id}.price`)}</div>
+                  <p className="mt-2 text-sm text-gray-400">{m(`${pkg.id}.priceNote`)}</p>
+                </div>
                 <div className="mb-6 h-px w-full bg-gradient-to-r from-orange-500/60 via-white/10 to-transparent" />
 
                 <div className="mb-3 text-xs font-semibold uppercase tracking-widest text-orange-400">

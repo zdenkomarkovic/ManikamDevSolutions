@@ -173,35 +173,41 @@
       "included": "Šta je uključeno:",
       "starter": {
         "name": "Starter Paket",
-        "tagline": "Savršen za početak vaše Google Ads avanture",
+        "tagline": "Sve što je potrebno da vaši oglasi rade, za budžete do 70.000 RSD mesečno",
         "campaigns": "1 kampanja",
         "cta": "Započnite kampanju",
         "feature1": "Google Search kampanje prilagođene vašem biznisu",
         "feature2": "Kompletno postavljanje kampanja i podešavanja",
         "feature3": "Istraživanje ključnih reči i analiza tržišta",
         "feature4": "Mesečni izveštaj o rezultatima kampanje",
-        "feature5": "Redovna optimizacija budžeta i kampanja"
+        "feature5": "Redovna optimizacija budžeta i kampanja",
+        "price": "80 €",
+        "priceNote": "mesečno. Budžet za oglase plaća se direktno Google-u, odvojeno."
       },
       "professional": {
         "name": "Professional Paket",
-        "tagline": "Za biznise koji ozbiljno shvataju digitalno oglašavanje",
+        "tagline": "Za biznise koji ulažu veći budžet u oglašavanje",
         "campaigns": "3 kampanje",
         "cta": "Pređite na profesionalni nivo",
         "feature1": "Multi-platform strategija (Search, Display, Remarketing)",
         "feature2": "Istraživanje ključnih reči i konkurentske analize",
         "feature3": "Napredno targetiranje publike i segmentacija",
         "feature4": "Nedeljne strateške konsultacije i preporuke",
-        "feature5": "Mesečni izveštaj o rezultatima kampanje"
+        "feature5": "Mesečni izveštaj o rezultatima kampanje",
+        "price": "80 € + 10%",
+        "priceNote": "10% od mesečnog budžeta oglasa, za budžete preko 70.000 RSD. Budžet za oglase plaća se direktno Google-u."
       },
       "premium": {
         "name": "Premium Paket",
-        "tagline": "Za lidere tržišta koji žele da dominiraju",
+        "tagline": "Za veće biznise koji žele oglašavanje na više kanala",
         "campaigns": "Neograničen broj kampanja",
-        "cta": "Zakažite konsultacije",
+        "cta": "Zatražite ponudu",
         "feature1": "Kompletna multi-channel strategija (Search, Display, YouTube, Shopping)",
         "feature2": "Optimizacija landing stranica",
         "feature3": "Redovan monitoring kampanja i brze optimizacije",
-        "feature4": "A/B testiranje oglasa i kreativa za bolje performanse"
+        "feature4": "A/B testiranje oglasa i kreativa za bolje performanse",
+        "price": "Po dogovoru",
+        "priceNote": "Cena zavisi od obima posla i budžeta. Dogovaramo je posle kratkog razgovora."
       }
     },
     "references": {

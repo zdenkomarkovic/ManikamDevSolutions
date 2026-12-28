@@ -173,35 +173,41 @@
       "included": "What's included:",
       "starter": {
         "name": "Starter Package",
-        "tagline": "Perfect for starting your Google Ads journey",
+        "tagline": "Everything you need to get your ads working, for budgets up to 70,000 RSD per month",
         "campaigns": "1 campaign",
         "cta": "Start your campaign",
         "feature1": "Google Search campaigns tailored to your business",
         "feature2": "Complete campaign setup and configuration",
         "feature3": "Keyword research and market analysis",
         "feature4": "Monthly campaign performance report",
-        "feature5": "Regular budget and campaign optimization"
+        "feature5": "Regular budget and campaign optimization",
+        "price": "€80",
+        "priceNote": "per month. The ad budget is paid directly to Google, separately."
       },
       "professional": {
         "name": "Professional Package",
-        "tagline": "For businesses that take digital advertising seriously",
+        "tagline": "For businesses investing a larger budget in advertising",
         "campaigns": "3 campaigns",
         "cta": "Move up to the professional level",
         "feature1": "Multi-platform strategy (Search, Display, Remarketing)",
         "feature2": "Keyword research and competitor analysis",
         "feature3": "Advanced audience targeting and segmentation",
         "feature4": "Weekly strategic consultations and recommendations",
-        "feature5": "Monthly campaign performance report"
+        "feature5": "Monthly campaign performance report",
+        "price": "€80 + 10%",
+        "priceNote": "10% of the monthly ad budget, for budgets above 70,000 RSD. The ad budget is paid directly to Google."
       },
       "premium": {
         "name": "Premium Package",
-        "tagline": "For market leaders who want to dominate",
+        "tagline": "For larger businesses that want to advertise on multiple channels",
         "campaigns": "Unlimited campaigns",
-        "cta": "Book a consultation",
+        "cta": "Request a quote",
         "feature1": "Complete multi-channel strategy (Search, Display, YouTube, Shopping)",
         "feature2": "Landing page optimization",
         "feature3": "Regular campaign monitoring and fast optimizations",
-        "feature4": "A/B testing of ads and creatives for better performance"
+        "feature4": "A/B testing of ads and creatives for better performance",
+        "price": "Custom",
+        "priceNote": "The price depends on scope and budget. We agree on it after a short conversation."
       }
     },
     "references": {
