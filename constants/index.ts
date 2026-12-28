@@ -346,4 +346,79 @@ export const reference2: Reference[] = [
     image: "/images/ref/iznajmljivanjeskelanis-rs.jpg",
     link: "https://www.iznajmljivanjeskelanis.rs/",
   },
+  {
+    title: "apartmanidivcibare.rs",
+    image: "/images/ref/apartmanidivcibare-rs.jpg",
+    link: "https://www.apartmanidivcibare.rs/",
+  },
+  {
+    title: "montaznikrovovi.rs",
+    image: "/images/ref/montaznikrovovi-rs.jpg",
+    link: "https://www.montaznikrovovi.rs/",
+  },
+  {
+    title: "ledplus.rs",
+    image: "/images/ref/ledplus-rs.jpg",
+    link: "https://www.ledplus.rs/",
+  },
+  {
+    title: "sanitetskiprevoz-beograd.rs",
+    image: "/images/ref/sanitetskiprevoz-beograd-rs.jpg",
+    link: "https://www.sanitetskiprevoz-beograd.rs/",
+  },
+  {
+    title: "advokatveselinovic.rs",
+    image: "/images/ref/advokatveselinovic-rs.jpg",
+    link: "https://www.advokatveselinovic.rs/",
+  },
+  {
+    title: "uslugeciscenjabeograd.rs",
+    image: "/images/ref/uslugeciscenjabeograd-rs.jpg",
+    link: "https://www.uslugeciscenjabeograd.rs/",
+  },
+  {
+    title: "perionicatepiha.rs",
+    image: "/images/ref/perionicatepiha-rs.jpg",
+    link: "https://www.perionicatepiha.rs/",
+  },
+  {
+    title: "papirustemerin.rs",
+    image: "/images/ref/papirustemerin-rs.jpg",
+    link: "https://www.papirustemerin.rs/",
+  },
+  {
+    title: "panelneogradealek.rs",
+    image: "/images/ref/panelneogradealek-rs.jpg",
+    link: "https://www.panelneogradealek.rs/",
+  },
+  {
+    title: "cvecaradekor.rs",
+    image: "/images/ref/cvecaradekor-rs.jpg",
+    link: "https://www.cvecaradekor.rs/",
+  },
+  {
+    title: "slepsluzbamb.rs",
+    image: "/images/ref/slepsluzbamb-rs.jpg",
+    link: "https://www.slepsluzbamb.rs/",
+  },
+  {
+    title: "termovizija034.rs",
+    image: "/images/ref/termovizija034-rs.jpg",
+    link: "https://www.termovizija034.rs/",
+  },
+  {
+    title: "trubacismederevo.rs",
+    image: "/images/ref/trubacismederevo-rs.jpg",
+    link: "https://www.trubacismederevo.rs/",
+  },
+  {
+    title: "duhovnikod.rs",
+    image: "/images/ref/duhovnikod-rs.jpg",
+    link: "https://www.duhovnikod.rs/",
+  },
+  {
+    title: "bonafides-nova.rs",
+    image: "/images/ref/bonafides-nova-rs.jpg",
+    link: "https://www.bonafides-nova.rs/",
+  },
 ];
