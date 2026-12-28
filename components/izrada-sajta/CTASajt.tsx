@@ -244,7 +244,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
               href={`tel:${intl
                 .formatMessage({ id: "websiteDevelopment.cta.phone" })
                 .replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-4 py-2 rounded-xl text-base md:text-xl font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-xl text-base font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               variants={buttonVariants}
               whileHover={{
                 scale: 1.05,
@@ -270,7 +270,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
 
             <motion.a
               href="mailto:manikamwebsolutions@gmail.com"
-              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-4 py-2 rounded-xl text-base md:text-xl font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-xl text-base font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
               variants={buttonVariants}
               whileHover={{
                 scale: 1.05,

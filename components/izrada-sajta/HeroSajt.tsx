@@ -67,7 +67,7 @@ const HeroSajt = () => {
       >
         <a
           href="#kontakt-forma"
-          className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-8 py-3 text-base md:text-lg font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
+          className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
         >
           {intl.formatMessage({ id: "websiteDevelopment.hero.ctaButton" })}
         </a>

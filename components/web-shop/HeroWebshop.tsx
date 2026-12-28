@@ -63,14 +63,14 @@ const HeroWebshop = () => {
       >
         <a
           href="#kontakt"
-          className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-8 py-3 text-base md:text-lg font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
+          className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
         >
           {intl.formatMessage({ id: "webshopDevelopment.hero.cta" })}
         </a>
         <a
           href={`tel:${phone}`}
           onClick={() => window.gtag_report_conversion?.(`tel:${phone}`)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-8 py-3 text-base md:text-lg font-semibold text-white backdrop-blur transition hover:border-orange-400/60 hover:bg-white/[0.09]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-6 py-3 text-base font-semibold text-white backdrop-blur transition hover:border-orange-400/60 hover:bg-white/[0.09]"
         >
           <FaPhone className="text-orange-400" />
           {phone}

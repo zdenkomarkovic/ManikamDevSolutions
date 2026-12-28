@@ -294,7 +294,7 @@ export default function ContactForm() {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className={`flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-4 text-lg font-bold text-white shadow-lg shadow-orange-600/25 transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 ${HOVER}:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300`}
+                    className={`flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/25 transition duration-150 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 ${HOVER}:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300`}
                   >
                     {isLoading
                       ? intl.formatMessage({ id: "contact.form.submitting" })

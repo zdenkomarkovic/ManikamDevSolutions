@@ -72,7 +72,7 @@ export default function HomeAbout() {
           </ul>
           <a
             href="#kontakt"
-            className={`mt-8 inline-block rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-7 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition-transform duration-150 ease-out active:scale-[0.97] ${HOVER}:hover:-translate-y-0.5`}
+            className={`mt-8 inline-block rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition-transform duration-150 ease-out active:scale-[0.97] ${HOVER}:hover:-translate-y-0.5`}
           >
             {m("cta")}
           </a>

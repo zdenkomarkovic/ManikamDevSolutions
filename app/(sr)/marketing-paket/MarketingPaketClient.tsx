@@ -86,7 +86,7 @@ function Content() {
             </div>
             <a
               href={contactHref(locale)}
-              className="mt-8 block rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-4 text-center text-lg font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5"
+              className="mt-8 block rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-center text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5"
             >
               {m("package.cta")}
             </a>

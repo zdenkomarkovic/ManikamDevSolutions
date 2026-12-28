@@ -194,7 +194,7 @@ export default function HomeHero() {
             <a
               href={`tel:${phone}`}
               onClick={() => window.gtag_report_conversion?.(`tel:${phone}`)}
-              className={`inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-5 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition-transform duration-150 ease-out active:scale-[0.97] md:px-7 md:py-4 md:text-xl ${HOVER}:hover:-translate-y-0.5`}
+              className={`inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 transition-transform duration-150 ease-out active:scale-[0.97] ${HOVER}:hover:-translate-y-0.5`}
             >
               <FaPhone className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
               <span>{m("hero.cta")}</span>
@@ -202,7 +202,7 @@ export default function HomeHero() {
             </a>
             <a
               href="#kontakt"
-              className={`inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/[0.06] px-5 py-3 text-base font-semibold text-white backdrop-blur transition duration-150 ease-out active:scale-[0.97] md:px-7 md:py-4 md:text-xl ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/10`}
+              className={`inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/[0.06] px-6 py-3 text-base font-semibold text-white backdrop-blur transition duration-150 ease-out active:scale-[0.97] ${HOVER}:hover:border-orange-400/70 ${HOVER}:hover:bg-white/10`}
             >
               {m("hero.cta2")}
             </a>

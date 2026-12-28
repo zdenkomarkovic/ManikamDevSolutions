@@ -174,7 +174,7 @@ export default function ThankYouClient({ messages, locale = "sr" }: ThankYouClie
             <div className="flex flex-col md:flex-row gap-4 justify-center">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link href={homeHref(locale)}>
-                  <Button className="w-full md:w-auto bg-gradient-to-r from-orange-600 to-orange-400 hover:from-orange-700 hover:to-orange-500 text-white font-semibold px-8 py-6 text-lg">
+                  <Button className="w-full md:w-auto bg-gradient-to-r from-orange-600 to-orange-400 hover:from-orange-700 hover:to-orange-500 text-white font-semibold px-6 py-3 text-base">
                     <FaHome className="mr-2" />
                     {thankYouMessages.thankYou.cta.homeButton}
                   </Button>
@@ -183,7 +183,7 @@ export default function ThankYouClient({ messages, locale = "sr" }: ThankYouClie
 
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Link href={sectionHref(locale, "#services")}>
-                  <Button className="w-full md:w-auto bg-white text-orange-600 hover:bg-gray-100 font-semibold px-8 py-6 text-lg border-2 border-orange-600">
+                  <Button className="w-full md:w-auto bg-white text-orange-600 hover:bg-gray-100 font-semibold px-6 py-3 text-base border-2 border-orange-600">
                     <FaServicestack className="mr-2" />
                     {thankYouMessages.thankYou.cta.servicesButton}
                   </Button>
