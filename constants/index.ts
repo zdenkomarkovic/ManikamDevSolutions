@@ -23,11 +23,6 @@ export const reference1: Reference[] = [
   },
 
   {
-    title: "dekorativneciglice.rs",
-    image: "/images/ref/dekorativneciglice-rs.jpg",
-    link: "https://www.dekorativneciglice.rs/",
-  },
-  {
     title: "taxinis.rs",
     image: "/images/ref/taxinis-rs.jpg",
     link: "https://www.taxinis.rs/",
@@ -327,19 +322,9 @@ export const reference2: Reference[] = [
     link: "https://www.logoterapeut.rs/",
   },
   {
-    title: "majstornis.rs",
-    image: "/images/ref/majstornis-rs.jpg",
-    link: "https://majstornis.rs/",
-  },
-  {
     title: "svinavagu.rs",
     image: "/images/ref/svinavagu-rs.jpg",
     link: "https://www.svinavagu.rs/",
-  },
-  {
-    title: "servisracunara.rs",
-    image: "/images/ref/servisracunara-rs.jpg",
-    link: "https://servisracunara.rs/",
   },
   {
     title: "iznajmljivanjeskelanis.rs",
