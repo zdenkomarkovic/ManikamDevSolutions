@@ -12,6 +12,7 @@ import GoogleAdsProcess from "@/components/google-ads/GoogleAdsProcess";
 import GoogleAdsWhy from "@/components/google-ads/GoogleAdsWhy";
 import GoogleAdsFAQ from "@/components/google-ads/GoogleAdsFAQ";
 import GoogleAdsCTA from "@/components/google-ads/GoogleAdsCTA";
+import GoogleAdsClients from "@/components/google-ads/GoogleAdsClients";
 import { MessagesProvider } from "@/lib/MessagesContext";
 import type { Locale } from "@/i18n-config";
 
@@ -22,6 +23,7 @@ type Messages = Record<string, MessageValue>;
 type Props = {
   locale: Locale;
   messages: Messages;
+  adsLogos?: string[];
 };
 
 const Reveal = ({ children }: { children: React.ReactNode }) => (
@@ -35,7 +37,7 @@ const Reveal = ({ children }: { children: React.ReactNode }) => (
   </motion.div>
 );
 
-export default function GoogleAdsClient({ locale, messages }: Props) {
+export default function GoogleAdsClient({ locale, messages, adsLogos = [] }: Props) {
   return (
     <MessagesProvider locale={locale} messages={messages}>
       <div className="relative overflow-x-clip text-gray-300">
@@ -65,6 +67,11 @@ export default function GoogleAdsClient({ locale, messages }: Props) {
             <Reveal>
               <GoogleAdsPackages />
             </Reveal>
+            {adsLogos.length > 0 && (
+              <Reveal>
+                <GoogleAdsClients logos={adsLogos} />
+              </Reveal>
+            )}
             <Reveal>
               <GoogleAdsCTA />
             </Reveal>

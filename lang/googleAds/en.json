@@ -203,6 +203,12 @@
         "feature3": "Regular campaign monitoring and fast optimizations",
         "feature4": "A/B testing of ads and creatives for better performance"
       }
+    },
+    "references": {
+      "title": "Clients whose Google Ads we run",
+      "subtitle": "Businesses that trust us with their advertising. Drag to spin the planet.",
+      "visit": "Visit site",
+      "hint": "Drag to spin"
     }
   }
 }

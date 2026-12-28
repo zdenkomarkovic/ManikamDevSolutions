@@ -203,6 +203,12 @@
         "feature3": "Redovan monitoring kampanja i brze optimizacije",
         "feature4": "A/B testiranje oglasa i kreativa za bolje performanse"
       }
+    },
+    "references": {
+      "title": "Klijenti kojima vodimo Google Ads",
+      "subtitle": "Firme koje su nam poverile svoje oglašavanje. Zavrtite planetu prevlačenjem.",
+      "visit": "Poseti sajt",
+      "hint": "Prevucite da zavrtite"
     }
   }
 }

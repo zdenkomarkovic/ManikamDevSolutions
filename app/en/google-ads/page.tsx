@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getAdsClientLogos } from "@/lib/adsClientLogos";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import GoogleAdsClient from "@/app/(sr)/google-oglasavanje/GoogleAdsClient";
 
@@ -44,12 +45,13 @@ export default async function GoogleAdsPage() {
   const mainMsgs = await import(`@/lang/en.json`);
   const googleAdsMsgs = await import(`@/lang/googleAds/en.json`);
   const messages = { ...mainMsgs.default, ...googleAdsMsgs.default };
+  const adsLogos = await getAdsClientLogos();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <BreadcrumbJsonLd locale="en" name={jsonLd.name} url={jsonLd.url} />
       {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-      <GoogleAdsClient locale={"en"} messages={messages as any} />
+      <GoogleAdsClient locale={"en"} messages={messages as any} adsLogos={adsLogos} />
     </>
   );
 }

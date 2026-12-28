@@ -1,12 +1,10 @@
 "use client";
-// NEKORISTENO: 3D planeta. Sačuvana za reference na stranici Google oglašavanje (sa logotipima firmi).
+// 3D planeta pločica. Koristi se na stranici Google oglašavanje (logotipi klijenata).
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "framer-motion";
 import { FaExternalLinkAlt, FaHandPaper } from "react-icons/fa";
-import { reference1, reference2 } from "@/constants/index";
-import { useMessages } from "@/lib/MessagesContext";
 import { SectionHeading } from "@/components/dark/DarkKit";
 
 const HOVER = "[@media(hover:hover)_and_(pointer:fine)]";
@@ -15,11 +13,45 @@ const MAX_TILT = 38;
 
 // Planeta od referenci: svaki sajt je pločica na površini lopte koja se sama vrti,
 // a može da se zavrti prevlačenjem. Pločice sa zadnje strane su sakrivene.
-export default function ReferencePlanet() {
-  const intl = useMessages();
+function Tile({
+  item, i, visit, setHover, style, children,
+}: {
+  item: PlanetItem; i: number; visit: string; setHover: (i: number | null) => void; style: React.CSSProperties; children: React.ReactNode;
+}) {
+  if (!item.link) {
+    return (
+      <div className="group absolute block" style={style} role="img" aria-label={item.title}>
+        {children}
+      </div>
+    );
+  }
+  return (
+    <a
+      href={item.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${item.title} - ${visit}`}
+      onMouseEnter={() => setHover(i)}
+      onMouseLeave={() => setHover(null)}
+      onFocus={() => setHover(i)}
+      onBlur={() => setHover(null)}
+      draggable={false}
+      className="group absolute block"
+      style={style}
+    >
+      {children}
+    </a>
+  );
+}
+
+
+type PlanetItem = { title: string; image: string; link?: string; dark?: boolean };
+type PlanetText = { title: string; subtitle: string; visit: string; hint: string };
+
+export default function ReferencePlanet({ items, text, logos = false, id }: { items: PlanetItem[]; text: PlanetText; logos?: boolean; id?: string }) {
   const reduce = useReducedMotion();
-  const m = (k: string) => intl.formatMessage({ id: `home.references.${k}` });
-  const all = useMemo(() => [...reference2, ...reference1], []);
+  const m = (k: string) => text[k as keyof PlanetText];
+  const all = items;
   const n = all.length;
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -148,13 +180,6 @@ export default function ReferencePlanet() {
     };
   }, [reduce]);
 
-  // Skok na #reference (link "Reference" u meniju)
-  useEffect(() => {
-    if (window.location.hash === "#reference") {
-      setTimeout(() => document.getElementById("reference")?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
-    }
-  }, []);
-
   const setHover = (i: number | null) => {
     activeRef.current = i;
     setActive(i);
@@ -162,7 +187,7 @@ export default function ReferencePlanet() {
   const current = active !== null ? all[active] : null;
 
   return (
-    <div id="reference" className="scroll-mt-24">
+    <div id={id} className="scroll-mt-24">
       <SectionHeading title={m("title")} subtitle={m("subtitle")} />
 
       <div
@@ -195,18 +220,12 @@ export default function ReferencePlanet() {
           {all.map((item, i) => {
             const t = tiles[i];
             return (
-              <a
-                key={item.link}
-                href={item.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${item.title} - ${m("visit")}`}
-                onMouseEnter={() => setHover(i)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => setHover(i)}
-                onBlur={() => setHover(null)}
-                draggable={false}
-                className="group absolute block"
+              <Tile
+                key={item.link ?? item.image}
+                item={item}
+                i={i}
+                visit={m("visit")}
+                setHover={setHover}
                 style={{
                   width: tileW,
                   height: tileH,
@@ -218,21 +237,21 @@ export default function ReferencePlanet() {
                 }}
               >
                 <span
-                  className={`block h-full w-full overflow-hidden rounded-lg border border-white/15 bg-[#12141a] shadow-lg shadow-black/40 transition duration-200 ease-out ${HOVER}:group-hover:[transform:translateZ(46px)_scale(1.18)] ${HOVER}:group-hover:border-orange-400 ${HOVER}:group-hover:shadow-orange-500/30 group-focus-visible:[transform:translateZ(46px)_scale(1.18)] group-focus-visible:border-orange-400`}
+                  className={`block h-full w-full overflow-hidden rounded-lg border border-white/15 ${logos ? (item.dark ? "bg-[#1b1e27] p-2.5" : "bg-[#f3f3f6] p-2.5") : "bg-[#12141a]"} shadow-lg shadow-black/40 transition duration-200 ease-out ${item.link ? `${HOVER}:group-hover:[transform:translateZ(46px)_scale(1.18)] ${HOVER}:group-hover:border-orange-400 ${HOVER}:group-hover:shadow-orange-500/30 group-focus-visible:[transform:translateZ(46px)_scale(1.18)] group-focus-visible:border-orange-400` : ""}`}
                   style={{ backfaceVisibility: "hidden" }}
                 >
                   <Image
                     src={item.image}
-                    width={420}
-                    height={320}
+                    width={logos ? 240 : 420}
+                    height={logos ? 180 : 320}
                     quality={60}
-                    alt={`${item.title} - Manikam Web Solutions`}
+                    alt={logos ? `${item.title} logo` : `${item.title} - Manikam Web Solutions`}
                     sizes="200px"
                     draggable={false}
-                    className="h-full w-full object-cover object-top"
+                    className={logos ? "h-full w-full object-contain" : "h-full w-full object-cover object-top"}
                   />
                 </span>
-              </a>
+              </Tile>
             );
           })}
         </div>
@@ -240,7 +259,7 @@ export default function ReferencePlanet() {
 
       {/* Natpis i uputstvo */}
       <div className="mt-2 flex min-h-[64px] flex-col items-center justify-center gap-2 text-center">
-        {current ? (
+        {current && current.link ? (
           <a
             href={current.link}
             target="_blank"
