@@ -176,7 +176,7 @@ export default function HomeHero() {
         <div>
           <motion.p initial={false} className="mb-4 text-[clamp(13px,3.6vw,15px)] font-black leading-[1.2] tracking-tight text-orange-400 sm:text-lg md:text-2xl xl:text-3xl">
             {m("hero.eyebrow")
-              .split(/,\s*/)
+              .split(/,\s*(.+)/, 2)
               .map((part, i, all) => (
                 <span key={i} className="block whitespace-nowrap">
                   {i < all.length - 1 ? `${part},` : part}
