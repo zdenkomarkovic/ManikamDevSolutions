@@ -244,7 +244,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
               href={`tel:${intl
                 .formatMessage({ id: "websiteDevelopment.cta.phone" })
                 .replace(/\s/g, "")}`}
-              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-xl text-base font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-xl text-base font-semibold shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
               variants={buttonVariants}
               whileHover={{
                 scale: 1.05,
@@ -270,7 +270,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
 
             <motion.a
               href="mailto:manikamwebsolutions@gmail.com"
-              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-xl text-base font-semibold hover:scale-105 transition-all duration-300 shadow-lg"
+              className="inline-flex items-center gap-2 md:gap-3 bg-gradient-to-r from-orange-600 to-orange-400 text-white px-6 py-3 rounded-xl text-base font-semibold shadow-lg shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
               variants={buttonVariants}
               whileHover={{
                 scale: 1.05,
@@ -428,7 +428,7 @@ const CTASajt = ({ selectedPaket }: CTASajtProps) => {
               >
                 <Button
                   disabled={isLoading}
-                  className="w-full bg-gradient-to-r from-orange-600 to-orange-400 hover:from-orange-700 hover:to-orange-500 text-white font-semibold py-3 text-sm transition-all"
+                  className="h-auto w-full rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-6 py-3 text-base font-semibold text-white shadow-lg shadow-orange-600/30 hover:from-orange-700 hover:to-orange-500"
                 >
                   {isLoading
                     ? intl.formatMessage({ id: "contact.form.submitting" })

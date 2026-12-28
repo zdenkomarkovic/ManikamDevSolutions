@@ -64,21 +64,21 @@ export default function GoogleAdsCTA() {
           <a
             href={`tel:${phone}`}
             onClick={() => window.gtag_report_conversion?.(`tel:${phone}`)}
-            className="group flex items-center gap-4 rounded-2xl bg-gradient-to-r from-orange-600 to-orange-400 p-5 text-white shadow-xl shadow-orange-600/30 transition hover:-translate-y-1 hover:shadow-orange-500/50"
+            className="group flex items-center gap-3 rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 px-4 py-3 text-white shadow-xl shadow-orange-600/30 transition hover:-translate-y-0.5 hover:shadow-orange-500/50"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 text-xl">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/20 text-base">
               <FaPhone />
             </span>
-            <span className="text-xl md:text-3xl font-bold">{phone}</span>
+            <span className="text-base md:text-lg font-semibold">{phone}</span>
           </a>
           <a
             href={`mailto:${email}`}
-            className="group flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.05] p-5 text-white backdrop-blur transition hover:-translate-y-1 hover:border-orange-400/60"
+            className="group flex items-center gap-3 rounded-xl border border-white/15 bg-white/[0.05] px-4 py-3 text-white backdrop-blur transition hover:-translate-y-0.5 hover:border-orange-400/60"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-orange-500/20 text-xl text-orange-400">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-500/20 text-base text-orange-400">
               <FaEnvelope />
             </span>
-            <span className="break-all text-base md:text-xl font-semibold">{email}</span>
+            <span className="break-all text-base md:text-lg font-semibold">{email}</span>
           </a>
         </div>
       </div>
