@@ -199,15 +199,16 @@
       },
       "premium": {
         "name": "Premium Paket",
-        "tagline": "Za veće biznise koji žele oglašavanje na više kanala",
+        "tagline": "Za biznise sa više proizvoda, usluga ili tržišta, kojima treba više od dve kampanje",
         "campaigns": "Neograničen broj kampanja",
         "cta": "Zatražite ponudu",
-        "feature1": "Kompletna multi-channel strategija (Search, Display, YouTube, Shopping)",
-        "feature2": "Optimizacija landing stranica",
-        "feature3": "Redovan monitoring kampanja i brze optimizacije",
+        "feature1": "Sve što sadrži Professional paket",
+        "feature2": "Pregled i optimizacija naloga i do svakodnevno",
+        "feature3": "Optimizacija landing stranica",
         "feature4": "A/B testiranje oglasa i kreativa za bolje performanse",
         "price": "Po dogovoru",
-        "priceNote": "Cena zavisi od obima posla i budžeta. Dogovaramo je posle kratkog razgovora."
+        "priceNote": "Cena zavisi od obima posla i budžeta. Dogovaramo je posle kratkog razgovora.",
+        "feature5": "Mesečni izveštaj prilagođen vašim ciljevima"
       }
     },
     "references": {

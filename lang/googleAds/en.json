@@ -199,15 +199,16 @@
       },
       "premium": {
         "name": "Premium Package",
-        "tagline": "For larger businesses that want to advertise on multiple channels",
+        "tagline": "For businesses with several products, services or markets that need more than two campaigns",
         "campaigns": "Unlimited campaigns",
         "cta": "Request a quote",
-        "feature1": "Complete multi-channel strategy (Search, Display, YouTube, Shopping)",
-        "feature2": "Landing page optimization",
-        "feature3": "Regular campaign monitoring and fast optimizations",
+        "feature1": "Everything in the Professional package",
+        "feature2": "Account review and optimization up to daily",
+        "feature3": "Landing page optimization",
         "feature4": "A/B testing of ads and creatives for better performance",
         "price": "Custom",
-        "priceNote": "The price depends on scope and budget. We agree on it after a short conversation."
+        "priceNote": "The price depends on scope and budget. We agree on it after a short conversation.",
+        "feature5": "Monthly report tailored to your goals"
       }
     },
     "references": {
