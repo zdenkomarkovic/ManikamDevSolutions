@@ -174,9 +174,9 @@
       "starter": {
         "name": "Starter Package",
         "tagline": "Everything you need to get your ads working, for budgets up to 70,000 RSD per month",
-        "campaigns": "1 campaign",
+        "campaigns": "1 campaign + 1 retargeting campaign",
         "cta": "Start your campaign",
-        "feature1": "Google Search campaigns tailored to your business",
+        "feature1": "All campaign types: Search, Display, YouTube, Shopping, Performance Max",
         "feature2": "Complete campaign setup and configuration",
         "feature3": "Keyword research and market analysis",
         "feature4": "Monthly campaign performance report",
@@ -187,9 +187,9 @@
       "professional": {
         "name": "Professional Package",
         "tagline": "For businesses investing a larger budget in advertising",
-        "campaigns": "3 campaigns",
+        "campaigns": "1 campaign + 1 retargeting campaign",
         "cta": "Move up to the professional level",
-        "feature1": "Multi-platform strategy (Search, Display, Remarketing)",
+        "feature1": "All campaign types: Search, Display, YouTube, Shopping, Performance Max",
         "feature2": "Keyword research and competitor analysis",
         "feature3": "Advanced audience targeting and segmentation",
         "feature4": "Weekly strategic consultations and recommendations",
